@@ -5,4 +5,4 @@
 
 [home]: https://github.com/idaholab/Deep-Lynx/wiki/Home
 [gettingStarted]: https://github.com/idaholab/Deep-Lynx/wiki/Getting-Started
-[ontology]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-An-Ontology
+[ontology]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-an-Ontology
