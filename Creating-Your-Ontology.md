@@ -63,10 +63,12 @@ Now that you've created Metatypes and Metatype Relationships, along with their k
 
 Once you have that relationship information POST it to `{baseURL}/containers/{container-id}/metatype_relationship_pairs`
 ```
+{
 	"name": "Relationship Pair Test",
-	"description": "Relationship Pair Test description",
-	"origin_metatype_id": "566e3862-6853-45af-8a45-3050576dfb9a",
-	"destination_metatype_id": "8bcc0b06-bb44-4176-a581-aa68eafca7f3",
-	"metatype_relationship_id": "885e3fca-5066-4be8-a720-63b3c4744e97",
-	"relationship_type": "many:many"
+	"description": "Relationship Pair Test Description",
+	"origin_metatype_id": "",
+	"destination_metatype_id": "",
+	"metatype_relationship_id": "",
+	"relationship_type": "many:many" // valid values are many:many, one:one, one:many, many:one
 }
+```
