@@ -1,4 +1,4 @@
-# My menu
+# General
 * [Home][home]
 * [Getting Started][gettingStarted]
 * [Creating an Ontology][ontology]
