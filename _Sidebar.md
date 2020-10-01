@@ -7,6 +7,7 @@
 # How To
 * [Creating an Ontology][ontology]
 * [Ingesting Data][ingest]
+* [Exporting Data][exporting]
 
 [home]: https://github.com/idaholab/Deep-Lynx/wiki/Home
 [gettingStarted]: https://github.com/idaholab/Deep-Lynx/wiki/Getting-Started
@@ -14,3 +15,4 @@
 [ingest]:https://github.com/idaholab/Deep-Lynx/wiki/How-to-Ingest-Data
 [authentication]:https://github.com/idaholab/Deep-Lynx/wiki/Authentication
 [authorization]:https://github.com/idaholab/Deep-Lynx/wiki/Authorization
+[exporting]:https://github.com/idaholab/Deep-Lynx/wiki/Exporting-Data
