@@ -1,10 +1,12 @@
 # General
 * [Home][home]
 * [Getting Started][gettingStarted]
-* [Creating an Ontology][ontology]
-* [Ingesting Data][ingest]
 * [Authentication][authentication]
 * [Authorization][authorization]
+
+# How To
+* [Creating an Ontology][ontology]
+* [Ingesting Data][ingest]
 
 [home]: https://github.com/idaholab/Deep-Lynx/wiki/Home
 [gettingStarted]: https://github.com/idaholab/Deep-Lynx/wiki/Getting-Started
