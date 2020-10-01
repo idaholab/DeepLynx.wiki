@@ -1,4 +1,18 @@
-In order to get Deep Lynx set up in a local environment for development and testing purposes, please follow these steps:  
+In order to get Deep Lynx set up in a local environment for development and testing purposes, please follow these steps and requirements:
+
+**Requirements**
+
+- node.js 12.x 
+- Typescript ^3.5.x
+- npm ^6.x
+- Docker ^18.x - *optional* - for ease of use in development
+- Docker Compose ^1.x.x - *optional* - for ease of use in development
+
+***Data Source Requirements***
+
+- **Required** - PostgreSQL ^11.x 
+
+  
 1. Ensure Docker is installed. You can find the download here: https://www.docker.com/products/docker-desktop
 2. NodeJS must also be installed. You can find the download for your platform here: https://nodejs.org/en/download/
 3. Clone the Deep Lynx [repository](https://github.com/idaholab/Deep-Lynx)
