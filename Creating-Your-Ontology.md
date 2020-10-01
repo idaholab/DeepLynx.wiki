@@ -23,7 +23,7 @@ Creating a Metatype is easy, simply POST this required information to `{baseURL}
 }
 ```
 
-Once you've successfully created a Metatype, you can add its properties by adding Metatype Keys to it by POSTing a similar request body below to `{baseURL}/containers/{container-id}/metatype/{metatype-id}/keys`. Please see the API Documentation for more information on the request body and the optional parameters not shown here.
+Once you've successfully created a Metatype, you can add its properties by adding Metatype Keys to it by POSTing a similar request body below to `{baseURL}/containers/{container-id}/metatypes/{metatype-id}/keys`. Please see the API Documentation for more information on the request body and the optional parameters not shown here.
 ```
 {
 	"name": "Quantity",
@@ -34,3 +34,39 @@ Once you've successfully created a Metatype, you can add its properties by addin
 	"defaultValue": 0
 }
 ```
+
+### 3. Create Relationship Types (Metatype Relationships)
+The next step in creating your ontology is uploading your relationship types, or Metatype Relationships. 
+
+Creating a Metatype Relationship is easy, simply POST this required information to `{baseURL}/containers/{container-id}/metatype_relationships`. (keep in mind that you cannot create two Metatype Relationships with the same name.)
+```
+{
+    name: "Test Relationship",
+    description: "Test Relationship Description"
+}
+```
+
+Once you've successfully created a Metatype relationship, you can add its properties by adding Metatype Relationship Keys to it by POSTing a similar request body below to `{baseURL}/containers/{container-id}/metatype_relationships/{metatype-relationship-id}/keys`. Please see the API Documentation for more information on the request body and the optional parameters not shown here.
+```
+{
+	"name": "Quantity",
+	"required": true,
+	"property_name": "quantity", // property_name maps to the json property name of an incoming data object
+	"description":"Name of ",
+	"data_type": "number",
+	"defaultValue": 0
+}
+```
+
+### 4. Associate Metatypes - Metatype Relationship Pairs
+Now that you've created Metatypes and Metatype Relationships, along with their keys, you can start creating relationships between types. In order to do this you must have the three things - the parent Metatype ID, the child Metatype ID, and a Metatype Relationship ID of the type you wish this relationship to be. With this information you can now create a Metatype Relationship Pair
+
+Once you have that relationship information POST it to `{baseURL}/containers/{container-id}/metatype_relationship_pairs`
+```
+	"name": "Relationship Pair Test",
+	"description": "Relationship Pair Test description",
+	"origin_metatype_id": "566e3862-6853-45af-8a45-3050576dfb9a",
+	"destination_metatype_id": "8bcc0b06-bb44-4176-a581-aa68eafca7f3",
+	"metatype_relationship_id": "885e3fca-5066-4be8-a720-63b3c4744e97",
+	"relationship_type": "many:many"
+}
