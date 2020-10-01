@@ -9,6 +9,7 @@
 * [Ingesting Data][ingest]
 * [Exporting Data][exporting]
 * [Querying Data][querying]
+* [Uploading Files][files]
 
 [home]: https://github.com/idaholab/Deep-Lynx/wiki/Home
 [gettingStarted]: https://github.com/idaholab/Deep-Lynx/wiki/Getting-Started
@@ -18,3 +19,4 @@
 [authorization]:https://github.com/idaholab/Deep-Lynx/wiki/Authorization
 [exporting]:https://github.com/idaholab/Deep-Lynx/wiki/Exporting-Data
 [querying]:https://github.com/idaholab/Deep-Lynx/wiki/Querying-Data
+[files]:https://github.com/idaholab/Deep-Lynx/wiki/Uploading-Files
