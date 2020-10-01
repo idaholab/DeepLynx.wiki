@@ -4,9 +4,11 @@
 * [Creating an Ontology][ontology]
 * [Ingesting Data][ingest]
 * [Authentication][authentication]
+* [Authorization][authorization]
 
 [home]: https://github.com/idaholab/Deep-Lynx/wiki/Home
 [gettingStarted]: https://github.com/idaholab/Deep-Lynx/wiki/Getting-Started
 [ontology]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-an-Ontology
 [ingest]:https://github.com/idaholab/Deep-Lynx/wiki/How-to-Ingest-Data
 [authentication]:https://github.com/idaholab/Deep-Lynx/wiki/Authentication
+[authorization]:https://github.com/idaholab/Deep-Lynx/wiki/Authorization
