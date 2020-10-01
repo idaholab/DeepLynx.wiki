@@ -26,7 +26,7 @@ In order to get Deep Lynx set up in a local environment for development and test
 10. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
  
 ### Create Your Ontology
-Now that Deep Lynx is up and running, you must first create an ontology before you can begin storing data. Simply put, ontologies are a formal way to describe taxonomies and classification networks. In Deep Lynx [creating an ontology is easy](https://github.com/idaholab/Deep-Lynx/wiki/Creating-Your-Ontology).
+Now that Deep Lynx is up and running, you must first create an ontology before you can begin storing data. Simply put, ontologies are a formal way to describe taxonomies and classification networks. In Deep Lynx [creating an ontology is easy](https://github.com/idaholab/Deep-Lynx/wiki/Creating-an-Ontology).
 
  
 ### *Optional* - Populating Deep Lynx with the DIAMOND Ontology
