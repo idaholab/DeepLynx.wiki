@@ -12,7 +12,8 @@ In order to get Deep Lynx set up in a local environment for development and test
 
 - **Required** - PostgreSQL ^11.x 
 
-  
+
+**Steps**  
 1. Ensure Docker is installed. You can find the download here: https://www.docker.com/products/docker-desktop
 2. NodeJS must also be installed. You can find the download for your platform here: https://nodejs.org/en/download/
 3. Clone the Deep Lynx [repository](https://github.com/idaholab/Deep-Lynx)
