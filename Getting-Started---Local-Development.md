@@ -7,7 +7,7 @@ In order to get Deep Lynx set up in a local environment for development and test
 6. Update `.env` file. See the `readme` or comments in the file itself for details. 
 7. **optional** Run `npm run docker:postgres:build` to create a docker image containing a Postgres data source
 8. **optional** Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `mac:docker:postgres:run`)
-9. Run `npm run migrate` to create the database and schema within a PostgreSQL database.  
+9. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
 10. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
   
 ### *Optional* - Populating Metatypes with the DIAMOND Ontology
