@@ -24,6 +24,10 @@ In order to get Deep Lynx set up in a local environment for development and test
 8. **optional** Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `mac:docker:postgres:run`)
 9. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
 10. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
-  
-### *Optional* - Populating Metatypes with the DIAMOND Ontology
+ 
+### Create Your Ontology
+Now that Deep Lynx is up and running, you must first create an ontology before you can begin storing data. Simply put, ontologies are a formal way to describe taxonomies and classification networks. In Deep Lynx [creating an ontology is easy](https://github.com/idaholab/Deep-Lynx/wiki/Creating-Your-Ontology).
+
+ 
+### *Optional* - Populating Deep Lynx with the DIAMOND Ontology
 The `tools/ontology_extractor` folder contains code for populating an instance of Deep Lynx with the DIAMOND ontology. First, download the latest version of DIAMOND from [GitHub](https://github.com/idaholab/DIAMOND). Then follow the instructions in `tools/ontology_extractor/readme.md`, running `npm install` within the `tools/ontology_extractor` folder. Please note that you will need to have **Python installed** (Mac users must also have the XCode Command Line Tools installed). Please see this page for additional [details](https://www.npmjs.com/package/node-gyp). You can then run the `extractor.js` script, specifying the path to the `diamond.owl` file you downloaded from GitHub.
