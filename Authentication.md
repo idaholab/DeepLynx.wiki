@@ -57,6 +57,7 @@ ___
 This authentication method is very basic. Submit a users' email and password to the service and you'll receive a JWT if the username and password combination matches a known user. If no such combination exists the service will error.
 1. The application should POST a form to `/login` with the following fields - `username`, `password`, and `redirect`. If `redirect` is left blank the service will not attempt to redirect the user to a third party program.
 2. The user either receives an HTTP response containing the JWT or is redirected to the URL passed in step one with the JWT passed as a query parameter.
+_____
 
 #### API Key/Secret Flow
 This authentication mode should be used if a user needs to query the Deep Lynx service without using the provided UI. A Key/Secret pair can be generated for the user which they can then use to retrieve a token from the service. This token will be used in all subsequent requests as the Bearer token.
