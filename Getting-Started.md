@@ -30,4 +30,8 @@ Now that Deep Lynx is up and running, you must first create an ontology before y
 
  
 ### *Optional* - Populating Deep Lynx with the DIAMOND Ontology
-The `tools/ontology_extractor` folder contains code for populating an instance of Deep Lynx with the DIAMOND ontology. First, download the latest version of DIAMOND from [GitHub](https://github.com/idaholab/DIAMOND). Then follow the instructions in `tools/ontology_extractor/readme.md`, running `npm install` within the `tools/ontology_extractor` folder. Please note that you will need to have **Python installed** (Mac users must also have the XCode Command Line Tools installed). Please see this page for additional [details](https://www.npmjs.com/package/node-gyp). You can then run the `extractor.js` script, specifying the path to the `diamond.owl` file you downloaded from GitHub.
+A container may be created from an existing ontology (.owl) file. This functionality is provided through the Admin user interface. Either a local file or URL pointing to a .owl file may be provided. Please note that if the URL is pointing to a file in GitHub, you must provide the link to the raw version of the file, e.g. https://raw.githubusercontent.com/idaholab/DIAMOND/master/diamond.owl
+
+The ontology must be in a certain format to be properly parsed and stored in Deep Lynx. Please adhere to the following guides:  
+* Each class, relationship, and data property should have at most one definition annotation. It is expected that the `obo:IAO_0000115` annotation is used for class definitions. Please open a GitHub issue if this will not work for your needs.
+* Certain characters cannot be parsed correctly. A container import attempts to remove such characters, but please open a GitHub issue if you are unable to import the ontology file due to this sort of issue.  
