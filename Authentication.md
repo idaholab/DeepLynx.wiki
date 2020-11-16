@@ -34,7 +34,7 @@ $FederationMetatdataUrl = "adfs metadata url"
 Once you have those two pieces you're ready to configure the application. 
 
 
-1. Set `AUTH_STRATEGY` environment variable to `saml-adfs` (either using the `.env` file or the deployment targets own environment, applies to all environment variables listed after this step)
+1. Set `AUTH_STRATEGY` environment variable to `token` (either using the `.env` file or the deployment targets own environment, applies to all environment variables listed after this step)
 2. Set `SAML_ADFS_ISSUER` to the application id assigned when you registered this application with the ADFS service 
 3. Set `SAML_ADFS_CALLBACK` to the URL the Identity Provider will send the user to after a successful authentication (this is generally registered with the Identity Provider beforehand)
 4. Set `SAML_ADFS_PRIVATE_CERT_PATH` to the absolute path for your self-signed certificate's private key
