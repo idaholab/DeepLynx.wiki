@@ -14,10 +14,7 @@ Token authentication relies on the user submitting a JSON Web Token with each re
 1. Set `AUTH_STRATEGY` environment variable to `token` (either using the `.env` file or the deployment targets own environment)
 2. Set all required environment variables for `token` - namely the environment variables for the encryption key path or secret and SAML variables (if using SAML).
 
-____
-## Authentication Methods
-
-#### SAML for Active Directory Federation Services (`saml-adfs`)
+#### SAML for Active Directory Federation Services (`saml-adfs`) Configuration
 
 In order to enable SAML authentication for active directory federation services, the application will need access to a self signed certificate private key (certificate must be previously registered), and the x509 certificate for SAML authentication located in the ADFS's metadata document. Instructions for acquiring each are below.
 
@@ -33,7 +30,6 @@ $FederationMetatdataUrl = "adfs metadata url"
 
 Once you have those two pieces you're ready to configure the application. 
 
-
 1. Set `AUTH_STRATEGY` environment variable to `token` (either using the `.env` file or the deployment targets own environment, applies to all environment variables listed after this step)
 2. Set `SAML_ADFS_ISSUER` to the application id assigned when you registered this application with the ADFS service 
 3. Set `SAML_ADFS_CALLBACK` to the URL the Identity Provider will send the user to after a successful authentication (this is generally registered with the Identity Provider beforehand)
@@ -43,24 +39,8 @@ Once you have those two pieces you're ready to configure the application.
 
 *Note: This document assumes that you have configured the Identity Provider service correctly. It is out of scope to provide information on how to do that here. Contact your Active Directory systems administrator if you need help or information*
 
-
-#### SAML Authentication flow
-
-1. The user would be sent to the `/login-saml` route with a query parameter named `redirect` - `localhost:8090/login?redirect={yoururl}`
-2. The user is redirected by the Deep Lynx program to Identity Service Provider.
-3. The Identity Service Provide redirects the user back to the Deep Lynx application with all relevant authorization information
-4. Deep Lynx validates the authentication and then redirects the user to the URL indicated in step one, adding the `token` query parameter to the request. `token` contains the JWT ready for use.
-___
-
-
-#### Username and Password Authentication Flow
-This authentication method is very basic. Submit a users' email and password to the service and you'll receive a JWT if the username and password combination matches a known user. If no such combination exists the service will error.
-1. The application should POST a form to `/login` with the following fields - `username`, `password`, and `redirect`. If `redirect` is left blank the service will not attempt to redirect the user to a third party program.
-2. The user either receives an HTTP response containing the JWT or is redirected to the URL passed in step one with the JWT passed as a query parameter.
-_____
+#### OAuth Flow
+See [Authenticating with Deep Lynx Apps](https://github.com/idaholab/Deep-Lynx/wiki/Authenticating-with-Deep-Lynx-Apps)
 
 #### API Key/Secret Flow
-This authentication mode should be used if a user needs to query the Deep Lynx service without using the provided UI. A Key/Secret pair can be generated for the user which they can then use to retrieve a token from the service. This token will be used in all subsequent requests as the Bearer token.
-1. User receives a Key/Secret combination either from the application owner or and administrator who generates the key for them.
-2. The user submits a GET request to `/login-token` with the following headers: `x-api-key` - the key from the keypair combo and `x-api-secret` - the secret from the keypair combo. The user will recieve the JWT in the response.
-3. All subsequent requests are made with the retrieved JWT as a Bearer token authorization method.
+See [Generating and Using API Keys](https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys)
