@@ -2,7 +2,7 @@ A user may generate as many API Key/Secret pairs as they choose. These Key/Secre
 
 ## Generating API Key/Secret pairs
 1. Login to Deep Lynx (go to `{yourDeepLynxUrl}/` in your browser) and navigate to the Profile page (should be the page you see on login)
-2. Push the "Create New Key/Pair" button (show image here)
+2. Push the "Create New Key/Pair" button
 3. User is then redirected back to the profile page - if key/secret pair creation is successful a banner will appear on top with the new key and secret pair. WRITE THEM DOWN as this will be the only time you will see a key/secret pair's secret.
 
 ## Using an API Key/Secret pair
