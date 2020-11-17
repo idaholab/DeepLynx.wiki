@@ -7,6 +7,7 @@
 
 # Building Deep Lynx Apps
 * [Create Deep Lynx App][create_app]
+* [Generating and Using API Keys][api_keys]
 
 # How To
 * [Creating an Ontology][ontology]
@@ -25,3 +26,4 @@
 [querying]:https://github.com/idaholab/Deep-Lynx/wiki/Querying-Data
 [files]:https://github.com/idaholab/Deep-Lynx/wiki/Uploading-Files
 [create_app]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-a-Deep-Lynx-App
+[api_keys]:https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys
