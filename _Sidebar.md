@@ -1,11 +1,12 @@
 # General
 * [Home][home]
 * [Getting Started][gettingStarted]
+* [Authentication][authentication]
+* [Authorization][authorization]
 
 
 # Building Deep Lynx Apps
-* [Authentication][authentication]
-* [Authorization][authorization]
+* [Create Deep Lynx App][create_app]
 
 # How To
 * [Creating an Ontology][ontology]
@@ -23,3 +24,4 @@
 [exporting]:https://github.com/idaholab/Deep-Lynx/wiki/Exporting-Data
 [querying]:https://github.com/idaholab/Deep-Lynx/wiki/Querying-Data
 [files]:https://github.com/idaholab/Deep-Lynx/wiki/Uploading-Files
+[create_app]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-a-Deep-Lynx-App
