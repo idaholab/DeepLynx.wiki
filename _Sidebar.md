@@ -7,6 +7,7 @@
 
 # Building Deep Lynx Apps
 * [Create Deep Lynx App][create_app]
+* [Authentication with Deep Lynx App][authenticating_app]
 * [Generating and Using API Keys][api_keys]
 
 # How To
@@ -26,4 +27,5 @@
 [querying]:https://github.com/idaholab/Deep-Lynx/wiki/Querying-Data
 [files]:https://github.com/idaholab/Deep-Lynx/wiki/Uploading-Files
 [create_app]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-a-Deep-Lynx-App
+[authenticating_app]:https://github.com/idaholab/Deep-Lynx/wiki/Authenticating-with-Deep-Lynx-Apps
 [api_keys]:https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys
