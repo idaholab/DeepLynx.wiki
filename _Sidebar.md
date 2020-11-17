@@ -5,7 +5,7 @@
 
 # Building Deep Lynx Apps
 * [Authentication][authentication]
-** [Authorization][authorization]
+* [Authorization][authorization]
 
 # How To
 * [Creating an Ontology][ontology]
