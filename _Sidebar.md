@@ -1,6 +1,9 @@
 # General
 * [Home][home]
 * [Getting Started][gettingStarted]
+
+
+# Building Deep Lynx Apps
 * [Authentication][authentication]
 * [Authorization][authorization]
 
