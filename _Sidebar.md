@@ -3,6 +3,7 @@
 * [Getting Started][gettingStarted]
 * [Authentication][authentication]
 * [Authorization][authorization]
+* [Admin UI][admin_ui]
 
 
 # Building Deep Lynx Apps
@@ -29,3 +30,4 @@
 [create_app]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-a-Deep-Lynx-App
 [authenticating_app]:https://github.com/idaholab/Deep-Lynx/wiki/Authenticating-with-Deep-Lynx-Apps
 [api_keys]:https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys
+[admin_ui]:https://github.com/idaholab/Deep-Lynx/wiki/Admin-UI
