@@ -17,6 +17,7 @@
 * [Exporting Data][exporting]
 * [Querying Data][querying]
 * [Uploading Files][files]
+* [Creating and Listening to Events][events]
 
 [home]: https://github.com/idaholab/Deep-Lynx/wiki/Home
 [gettingStarted]: https://github.com/idaholab/Deep-Lynx/wiki/Getting-Started
@@ -31,3 +32,4 @@
 [authenticating_app]:https://github.com/idaholab/Deep-Lynx/wiki/Authenticating-with-Deep-Lynx-Apps
 [api_keys]:https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys
 [admin_ui]:https://github.com/idaholab/Deep-Lynx/wiki/Admin-UI
+[events]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-and-Listening-to-Events
