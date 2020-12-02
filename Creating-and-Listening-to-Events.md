@@ -3,17 +3,17 @@ Deep Lynx utilizes an event system to allow external applications to listen for 
 ### Available Events
 Events are messages that are automatically added to a queue for certain actions within Deep Lynx. Each event must be associated with an existing container or data source. All events contain a `source_type` (either data_source or container), `source_id`, and possibly a `data` value. The following table lists the types of events available for data sources and containers, along with the data that is sent with the event:
 
-| Event Source | Event Type                     | Data            |
-|--------------|--------------------------------|-----------------|
-| data_source  | data_imported                  | none            |
-| data_source  | data_ingested                  | import ID       |
-| data_source  | file_created                   | file ID         |
-| data_source  | file_modified                  | file ID         |
-| data_source  | type_mapping_created (future)  | type mapping ID |
-| data_source  | type_mapping_modified (future) | type mapping ID |
-| container    | data_source_created            | data source ID  |
-| container    | data_source_modified           | data source ID  |
-| container    | data_exported                  | none            |
+| Event Source | Event Type                     | Data              |
+|--------------|--------------------------------|-------------------|
+| data_source  | data_imported                  | none              |
+| data_source  | data_ingested                  | import ID, status |
+| data_source  | file_created                   | file ID           |
+| data_source  | file_modified                  | file ID           |
+| data_source  | type_mapping_created (future)  | type mapping ID   |
+| data_source  | type_mapping_modified (future) | type mapping ID   |
+| container    | data_source_created            | data source ID    |
+| container    | data_source_modified           | data source ID    |
+| container    | data_exported                  | none              |
 
 ### Setting up Events
 Several config parameters can be set through the `.env` file to determine what queue system is used (`QUEUE_SYSTEM`), the frequency with which the queue is polled for new events (`QUEUE_POLL_INTERVAL`), and the name of the table to be used for the database queue system (`QUEUE_TABLE_NAME`). Deep Lynx will default to using the database queue, which sends events to a table in PostgreSQL. The default poll interval is 1 second.  
