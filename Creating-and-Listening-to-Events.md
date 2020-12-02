@@ -16,7 +16,7 @@ Events are messages that are automatically added to a queue for certain actions 
 | container    | data_exported                  | none              |
 
 ### Setting up Events
-Several config parameters can be set through the `.env` file to determine what queue system is used (`QUEUE_SYSTEM`), the frequency with which the queue is polled for new events (`QUEUE_POLL_INTERVAL`), and the name of the table to be used for the database queue system (`QUEUE_TABLE_NAME`). Deep Lynx will default to using the database queue, which sends events to a table in PostgreSQL. The default poll interval is 1 second.  
+Several config parameters can be set through the `.env` file to determine what queue system is used (`QUEUE_SYSTEM`) and the frequency with which the queue is polled for new events (`QUEUE_POLL_INTERVAL`). Deep Lynx will default to using the database queue, which sends events to a table in PostgreSQL. The default poll interval is 1 second.  
 
 ### Registering for Events
 1. An application should first query to determine the available containers or data sources and to retrieve the desired ID(s). IDs can be determined by calling the `List Containers` and `List Data Sources` APIs (see Postman or Swagger docs).  
