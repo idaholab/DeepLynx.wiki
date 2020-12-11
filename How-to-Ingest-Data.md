@@ -48,87 +48,143 @@ Once an Import has been created and the data stored, automated processes will pa
 Currently, only the JSON processor is active. It will automatically, using database triggers and cron jobs, take and chunk the data from an Import into data_staging.
 
 
-### 3.Create Type Mappings
+### 3.Create Type Mapping Transformations
 
 For the chunked data to be inserted into Deep Lynx, the system must know how to store it. Because Deep Lynx stores data in a structured ontology, you must tell Deep Lynx how your data maps to its known Metatypes, their keys, and Metatype Relationships along with their keys. Think of Type Mapping as teaching Deep Lynx how to interpret and store your data using its known types.
 
-Given the following payload from your Data Source (parsed from an import and stored in data_staging):
-```
-{
-    "RAD": 0.1,
-    "COLOR": "blue",
-    "TYPE": "EQUIP",
-    "TEST": "TEST",
-    "ITEM_ID": "123"
-}
-```
-
- You might create a Type Mapping (by POSTing this information to the proper endpoint) that looks like this:
-```
-{
-    type_key: "TYPE", // indicates what key contains the type name
-    type_value: "EQUIP", // the type name to match
-    unique_identifier_key: "ITEM_ID", // the payloads unique id
-    metatype_id: // known type ID 
-    keys: [
-        {
-            key: "RAD",
-            metatype_key_id: // known type key id
-        },
-        {
-            key: "COLOR",
-            metatype_key_id: // known type key id
-        }
-    ],
-    example_payload: // the payload above
-    ignored keys: []
-}
-```
-
-Relationships between data might look like the following.
-This payload indicates that this is both data and relationship – with PARENT_ID indicating a unique identifier for the parent piece of data.
-```
-{
-    "RAD": 0.1,
-    "COLOR": "blue",
-    "TYPE": "CONNECTION",
-    "TEST": "TEST",
-    "ITEM_ID": "12346",
-    "PARENT_ID": "123",
-}
-```
-
-A type mapping for this might look like:
-```
-{
-    type_key: "TYPE",
-    type_value: "PIPE",
-    relationship_type_key: "TYPE",
-    relationship_type_value: "CONNECTION",
-    metatype_relationship_id: // Metatype Relationship ID
-    origin_key: "PARENT_ID",
-    destination_key: // would be this items's id since this is a Child/Parent relationship
-    unique_identifier_key: "ITEM_ID",
-    metatype_id: metatype2ID,
-    keys: [
-        {
-            key: "RAD",
-            metatype_key_id: // type key id
-        },
-        {
-            key: "COLOR",
-            metatype_key_id: // type key id
-        }
-    ],
-    example_payload: // payload above
-    ignored_keys: ["ITEM_ID", "TYPE"]
-}
-```
-
-A Type Mapping accomplishes its goal by giving Deep Lynx a way to match the payload to an existing type, and to match that type’s properties to the payload properties. Type Mappings are complex and should be created with care.
 
 
 ### 4.Data is transformed and inserted into Deep Lynx
 
 For an Import’s data to be inserted into Deep Lynx, each data chunk must be associated with a Type Mapping created above. Type Mappings are constantly being applied to matching data automatically, and requires no user intervention apart from teaching the system through creation of new Type Mappings. Once an Import’s data is completely mapped, the transformation and insertion process will begin automatically.
 
+#### Data Prepared for Type Mapping
+It is important to understand how Deep Lynx prepares your data for type mapping, and the extent it goes to simplify your data. Currently Deep Lynx will accept either a csv, or an array of JSON objects (see Data Ingestion). Deep Lynx will then break down that data from those formats into individual records (e.g individual JSON objects or individual rows of your .csv document). It is those individual records which will then be assigned type mappings. Deep Lynx does not attempt to flatten your data. (Chris: should we be attempting to do that?)
+For example – given this data, can you tell how many objects will be created for Deep Lynx to map?
+```
+[
+    "11": [
+        {
+            "format": "Text",
+            "core": "_-K3bwTYYEeqPqJ6cXaaMqA",
+            "bookorder": 1,
+            "section": "1",
+            "about": "https://localhost:9443/rm/resources/_-I4ewDYYEeqPqJ6cXaaMqA",
+            "title": "Edited Introductions",
+            "id": 258
+        },
+        {
+            "format": "Text",
+            "core": "_-KSM8DYYEeqPqJ6cXaaMqA",
+            "bookorder": 2,
+            "section": "1.1",
+            "about": "https://localhost:9443/rm/resources/_-I4ewTYYEeqPqJ6cXaaMqA",
+            "title": "Purpose",
+            "id": 169
+        },
+    "17": [
+        {
+            "format": "Text",
+            "core": "_-K3bwTYYEeqPqJ6cXaaMqA",
+            "bookorder": 1,
+            "section": "1",
+            "about": "https://localhost:9443/rm/resources/_-I4ewDYYEeqPqJ6cXaaMqA",
+            "title": "Edited Introductions",
+            "id": 258
+        },
+        {
+            "format": "Text",
+            "core": "_-KSM8DYYEeqPqJ6cXaaMqA",
+            "bookorder": 2,
+            "section": "1.1",
+            "about": "https://localhost:9443/rm/resources/_-I4ewTYYEeqPqJ6cXaaMqA",
+            "title": "Purpose",
+            "id": 169
+        }
+]
+```
+
+The correct answer is two objects, who’s primary keys are “11” and “17”.  If this is not desired behavior, and instead you wish Deep Lynx to work with the objects contained within the “11” and “17” arrays of the object, you might want to rethink how your present that data to Deep Lynx - such as adding a new field to each object which refers to that value and flattening your data. 
+
+Here is another set of data – how many objects do you think will be created for Deep Lynx to map?
+```
+[
+    {
+        "Id": 0,
+        "FullId": "=2013286748/3",
+        "Name": "/AREA01_CABLE",
+        "Type": "GPSET",
+        "Operation": "CREATE",
+        "ParentId": "=2013286748/1",
+        "Transmitted": false,
+        "ExportID": 11,
+        "Attributes": null,
+        "RawAttributes": {
+            "NAME": "/AREA01_CABLE",
+            "TYPE": "GPSET",
+            "LOCK": false,
+            "OWNER": "/ALL_AREA01",
+            "DESC": "",
+            "FUNC": "",
+            "SCOSEL": " ALL ZONE WITH ( ATTRIB DESC OF ZONE  EQ 'AREA01CABLE' )",
+            ":ACCEPT2D3DDIFFERENCE": false,
+            ":MATCHINGENABLED": true,
+            ":AVINT_UPDATE_DATE": "",
+            ":AVINT_COMMENTS": "",
+            ":AVINT_UPDATE_USER": ""
+        }
+    },
+    {
+        "Id": 0,
+        "FullId": "=2013286748/4",
+        "Name": "/AREA01_CIVIL",
+        "Type": "GPSET",
+        "Operation": "CREATE",
+        "ParentId": "=2013286748/1",
+        "Transmitted": false,
+        "ExportID": 11,
+        "Attributes": null,
+        "RawAttributes": {
+            "NAME": "/AREA01_CIVIL",
+            "TYPE": "GPSET",
+            "LOCK": false,
+            "OWNER": "/ALL_AREA01",
+            "DESC": "",
+            "FUNC": "",
+            "SCOSEL": " ALL ZONE WITH ( ATTRIB DESC OF ZONE  EQ 'AREA01CIVIL' )",
+            ":ACCEPT2D3DDIFFERENCE": false,
+            ":MATCHINGENABLED": true,
+            ":AVINT_UPDATE_DATE": "",
+            ":AVINT_COMMENTS": "",
+            ":AVINT_UPDATE_USER": ""
+        }
+    }
+```
+
+The correct answer is two objects.
+
+#### Type Mapping and Transformations
+The Type Mapping record and Transformation records are the workhorses of the type mapping system. 
+
+
+**Type Mapping:** A Type Mapping contains information as to which container and data source the type mapping belongs, a shape hash which is used to determine which objects to apply the type mapping to, and information denoting status.
+
+
+**Transformation:**  A Transformation belongs to a Type Mapping, and a Type Mapping can have as many Transformations as it wants. These are the individual actions that Deep Lynx should perform on an object matching a certain Type Mapping. Transformations are applied to an object to produce either a node or edge record, ready to be inserted into the Deep Lynx database.
+
+
+To learn how these two work together, let us look at what happens once Deep Lynx has accepted and split your data payload up into individual objects it then attempts to process them. The process loop is as follows (see Diagram 1 as well):
+
+1.	Shape of the object calculated – Deep Lynx will compile and hash the “shape” of your object. It does this be compiling all the property keys (including nested keys) and their types into a string, and then hashing it. This give us a unique string identifier for the “shape” of your object. In the example right above, Deep Lynx would create a “shape hash” for each of those objects. 
+2.	Type Mapping record assigned or created – Armed with the shape hash from the previous step, Deep Lynx will then attempt to find a Type Mapping record with a matching shape hash. If none exists, a new Type Mapping (sans any Transformations) will be created.
+3.	Assigned Type Mapping’s Transformations run – Once a Type Mapping record has been found matching the shape of the data, its Transformations are performed on that data. At the end of each Transformation a new node or edge should be generated for insertion into the Deep Lynx database.
+How Transformations work
+
+
+At its core, a Transformation is a set of conditions and actions to be performed if those conditions evaluate to be true. Conditions can be along the lines of “if this key exists” or “if the wheels key equals 2” and are evaluated against the object the Transformation will be running against. If any of the conditions of a Transformation evaluate to false, then the transformation is aborted.
+
+
+Once the conditions are evaluated, and are true, the Transformation is then run against the object. A Transformation consists of whether or not the result should be a node or edge (Metatype or Metatype Relationship) and how to build the properties of that node/edge by mapping keys from the original payload to the new node/edge. There is also a section that will determine what action to take if the node/edge you’re attempting to insert already exists.
+
+
+A Type Mapping can have multiple Transformations, meaning you could potentially end up with multiple node/edge insertions from a single original data object.
