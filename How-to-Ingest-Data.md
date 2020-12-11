@@ -53,11 +53,6 @@ Currently, only the JSON processor is active. It will automatically, using datab
 For the chunked data to be inserted into Deep Lynx, the system must know how to store it. Because Deep Lynx stores data in a structured ontology, you must tell Deep Lynx how your data maps to its known Metatypes, their keys, and Metatype Relationships along with their keys. Think of Type Mapping as teaching Deep Lynx how to interpret and store your data using its known types.
 
 
-
-### 4.Data is transformed and inserted into Deep Lynx
-
-For an Import’s data to be inserted into Deep Lynx, each data chunk must be associated with a Type Mapping created above. Type Mappings are constantly being applied to matching data automatically, and requires no user intervention apart from teaching the system through creation of new Type Mappings. Once an Import’s data is completely mapped, the transformation and insertion process will begin automatically.
-
 #### Data Prepared for Type Mapping
 It is important to understand how Deep Lynx prepares your data for type mapping, and the extent it goes to simplify your data. Currently Deep Lynx will accept either a csv, or an array of JSON objects (see Data Ingestion). Deep Lynx will then break down that data from those formats into individual records (e.g individual JSON objects or individual rows of your .csv document). It is those individual records which will then be assigned type mappings. Deep Lynx does not attempt to flatten your data. (Chris: should we be attempting to do that?)
 For example – given this data, can you tell how many objects will be created for Deep Lynx to map?
@@ -188,3 +183,9 @@ Once the conditions are evaluated, and are true, the Transformation is then run 
 
 
 A Type Mapping can have multiple Transformations, meaning you could potentially end up with multiple node/edge insertions from a single original data object.
+
+
+
+### 4.Data is transformed and inserted into Deep Lynx
+
+For an Import’s data to be inserted into Deep Lynx, each data chunk must be associated with a Type Mapping created above. Type Mappings are constantly being applied to matching data automatically, and requires no user intervention apart from teaching the system through creation of new Type Mappings. Once an Import’s data is completely mapped, the transformation and insertion process will begin automatically.
