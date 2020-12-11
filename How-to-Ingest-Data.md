@@ -173,7 +173,9 @@ To learn how these two work together, let us look at what happens once Deep Lynx
 1.	Shape of the object calculated – Deep Lynx will compile and hash the “shape” of your object. It does this be compiling all the property keys (including nested keys) and their types into a string, and then hashing it. This give us a unique string identifier for the “shape” of your object. In the example right above, Deep Lynx would create a “shape hash” for each of those objects. 
 2.	Type Mapping record assigned or created – Armed with the shape hash from the previous step, Deep Lynx will then attempt to find a Type Mapping record with a matching shape hash. If none exists, a new Type Mapping (sans any Transformations) will be created.
 3.	Assigned Type Mapping’s Transformations run – Once a Type Mapping record has been found matching the shape of the data, its Transformations are performed on that data. At the end of each Transformation a new node or edge should be generated for insertion into the Deep Lynx database.
-How Transformations work
+
+
+#### How Transformations work
 
 
 At its core, a Transformation is a set of conditions and actions to be performed if those conditions evaluate to be true. Conditions can be along the lines of “if this key exists” or “if the wheels key equals 2” and are evaluated against the object the Transformation will be running against. If any of the conditions of a Transformation evaluate to false, then the transformation is aborted.
