@@ -23,7 +23,7 @@ In order to get Deep Lynx set up in a local environment for development and test
 7. **optional** - If you would like to use Docker rather than a dedicated PostgreSQL database, please follow these steps:  
      - Ensure Docker is installed. You can find the download here: https://www.docker.com/products/docker-desktop  
      - Run `npm run docker:postgres:build` to create a docker image containing a Postgres data source  
-     - Mac users may need to create the directory to mount to the docker container at `/prviate/var/lib/docker/basedata`. If this directory does not exist, please create it (you may need to use `sudo` as in `sudo mkdir /prviate/var/lib/docker/basedata`)  
+     - Mac users may need to create the directory to mount to the docker container at `/private/var/lib/docker/basedata`. If this directory does not exist, please create it (you may need to use `sudo` as in `sudo mkdir /private/var/lib/docker/basedata`)  
      - Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `npm run mac:docker:postgres:run`)  
 8. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
 9. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
