@@ -14,17 +14,19 @@ In order to get Deep Lynx set up in a local environment for development and test
 
 
 **Steps**  
-1. (optional) Ensure Docker is installed. You can find the download here: https://www.docker.com/products/docker-desktop (Optional)
-2. NodeJS must also be installed. You can find the download for your platform here: https://nodejs.org/en/download/
-3. Clone the Deep Lynx [repository](https://github.com/idaholab/Deep-Lynx)
-4. Run `npm upgrade && npm install` in your local Deep Lynx directory
-5. Copy and rename `.env-sample` to `.env` 
-6. Update `.env` file. See the `readme` or comments in the file itself for details. 
-7. Run `npm run build:dev` to build the internal modules.
-8. **optional** Run `npm run docker:postgres:build` to create a docker image containing a Postgres data source
-9. **optional** Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `npm run mac:docker:postgres:run`)
-10. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
-11. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
+1. NodeJS must be installed. You can find the download for your platform here: https://nodejs.org/en/download/
+2. Clone the Deep Lynx [repository](https://github.com/idaholab/Deep-Lynx)
+3. Run `npm upgrade && npm install` in your local Deep Lynx directory
+4. Copy and rename `.env-sample` to `.env` 
+5. Update `.env` file. See the `readme` or comments in the file itself for details. 
+6. Run `npm run build:dev` to build the internal modules.  
+7. **optional** - If you would like to use Docker rather than a dedicated PostgreSQL database, please follow these steps:  
+     - Ensure Docker is installed. You can find the download here: https://www.docker.com/products/docker-desktop  
+     - Run `npm run docker:postgres:build` to create a docker image containing a Postgres data source  
+     - Mac users may need to create the directory to mount to the docker container at `/prviate/var/lib/docker/basedata`. If this directory does not exist, please create it (you may need to use `sudo` as in `sudo mkdir /prviate/var/lib/docker/basedata`)  
+     - Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `npm run mac:docker:postgres:run`)  
+8. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
+9. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
  
 ### Create Your Ontology
 Now that Deep Lynx is up and running, you must first create an ontology before you can begin storing data. Simply put, ontologies are a formal way to describe taxonomies and classification networks. In Deep Lynx [creating an ontology is easy](https://github.com/idaholab/Deep-Lynx/wiki/Creating-an-Ontology).
