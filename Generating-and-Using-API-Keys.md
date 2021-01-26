@@ -6,7 +6,7 @@ A user may generate as many API Key/Secret pairs as they choose. These Key/Secre
 3. User is then redirected back to the profile page - if key/secret pair creation is successful a banner will appear on top with the new key and secret pair. WRITE THEM DOWN as this will be the only time you will see a key/secret pair's secret.
 
 ## Using an API Key/Secret pair
-Now that you have a valid key/secret pair you can now request an access token (see TODO ADD LINK TO ACCESS TOKEN).
+Now that you have a valid key/secret pair you can now request an access token.
 
 1. Create and send a POST request to `/oauth/token`. The POST request must have the following headers set
 
