@@ -8,7 +8,7 @@ A user may generate as many API Key/Secret pairs as they choose. These Key/Secre
 ## Using an API Key/Secret pair
 Now that you have a valid key/secret pair you can now request an access token.
 
-1. Create and send a POST request to `/oauth/token`. The POST request must have the following headers set
+1. Create and send a GET request to `/oauth/token`. The POST request must have the following headers set
 
 | | |
 | ------------- | ------------- |
