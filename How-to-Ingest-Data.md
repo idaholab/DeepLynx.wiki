@@ -21,7 +21,8 @@ Here is an example:
         "endpoint":"",
         "auth_method":"basic",
         "username": "test",
-        "password": "test"
+        "password": "test",
+        "data_type": "json" // or "csv"
     }
 }
 ```
