@@ -68,7 +68,7 @@ Once you have that relationship information POST it to `{baseURL}/containers/{co
 	"description": "Relationship Pair Test Description",
 	"origin_metatype_id": "",
 	"destination_metatype_id": "",
-	"metatype_relationship_id": "",
+	"relationship_id": "",
 	"relationship_type": "many:many" // valid values are many:many, one:one, one:many, many:one
 }
 ```
