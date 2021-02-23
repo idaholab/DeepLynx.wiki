@@ -43,4 +43,10 @@ The ontology must be in a certain format to be properly parsed and stored in Dee
 ### *Optional* - Populating Deep Lynx with the DIAMOND Ontology
 There is an active ontology used for nuclear applications that can serve as a functional example. This below example points to the raw version of the DIAMOND ontology: https://raw.githubusercontent.com/idaholab/DIAMOND/master/diamond.owl
 
+In your .env you should be able to determine your end point. Following our configuration included in the repo it would be: localhost:8090/containers/import
+
+A tool that would allow you to test your locally hosted install would be Postman located at: https://www.postman.com/downloads/
+
+In api_documentation there is an up-to-date postman .json file you can use to import the collection to your local Postman
+
 
