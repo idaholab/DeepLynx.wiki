@@ -20,18 +20,18 @@
 * [Uploading Files][files]
 * [Creating and Listening to Events][events]
 
-[home]: https://github.com/idaholab/Deep-Lynx/wiki/Home
-[versionHistory]: https://github.com/idaholab/Deep-Lynx/wiki/Version-History
-[gettingStarted]: https://github.com/idaholab/Deep-Lynx/wiki/Getting-Started
-[ontology]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-an-Ontology
-[ingest]:https://github.com/idaholab/Deep-Lynx/wiki/How-to-Ingest-Data
-[authentication]:https://github.com/idaholab/Deep-Lynx/wiki/Authentication
-[authorization]:https://github.com/idaholab/Deep-Lynx/wiki/Authorization
-[exporting]:https://github.com/idaholab/Deep-Lynx/wiki/Exporting-Data
-[querying]:https://github.com/idaholab/Deep-Lynx/wiki/Querying-Data
-[files]:https://github.com/idaholab/Deep-Lynx/wiki/Uploading-Files
-[create_app]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-a-Deep-Lynx-App
-[authenticating_app]:https://github.com/idaholab/Deep-Lynx/wiki/Authenticating-with-Deep-Lynx-Apps
-[api_keys]:https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys
-[admin_ui]:https://github.com/idaholab/Deep-Lynx/wiki/Admin-UI
-[events]:https://github.com/idaholab/Deep-Lynx/wiki/Creating-and-Listening-to-Events
+[home]: https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Home
+[versionHistory]: https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Version-History
+[gettingStarted]: https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Getting-Started
+[ontology]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-an-Ontology
+[ingest]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/How-to-Ingest-Data
+[authentication]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Authentication
+[authorization]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Authorization
+[exporting]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Exporting-Data
+[querying]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Querying-Data
+[files]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Uploading-Files
+[create_app]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-a-Deep-Lynx-App
+[authenticating_app]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Authenticating-with-Deep-Lynx-Apps
+[api_keys]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Generating-and-Using-API-Keys
+[admin_ui]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Admin-UI
+[events]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-and-Listening-to-Events
