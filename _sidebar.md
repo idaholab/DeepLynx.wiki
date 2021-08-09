@@ -30,6 +30,7 @@
 * [Documentation Structure][#]
 * [Collaboration Guidelines][#]
 
+---------
 
 ## [Developing Deep Lynx][#]
 * [Requirements][#]
@@ -63,11 +64,14 @@
 * [Functionality and Pages][#]
 * [Generating and using API Keys][api_keys]
 
+---------
 
 ## [Integrating With Deep Lynx][#]
 * [Getting Data Into Deep Lynx][#]
 * [Creating Custom Data Sources][#]
 * [Listening to Events][#]
+
+---------
 
 ## [Interacting With Deep Lynx][#]
 #### REST API
