@@ -5,7 +5,7 @@ Querying data from Deep Lynx is possible through the use of a GraphQL enabled en
 <br>
 
 #### _Note on Manual Querying_
-When querying the GraphQL enabled endpoint manually, using tools such as Postman or cURL, your "query" must be wrapped in a json payload. The payload must have a parameter named "query" who's value is an escaped string representing your GraphQL query. Most tools do this formatting, but so you can see how this would be done if you had to do it all by hand here's an example.
+When querying the GraphQL enabled endpoint manually, using tools such as Postman or cURL, your "query" must be wrapped in a json payload. The payload must have a parameter named "query" who's value is an escaped string representing your GraphQL query. Most tools do this formatting automatically, but so you can see how this would be done if you had to do it all by hand here's an example.
 
 ```
 {
