@@ -13,6 +13,8 @@ When querying the GraphQL enabled endpoint manually, using tools such as Postman
 }
 ```
 
+While you _could_ send a raw body of text you must insure that the content type is not set to `application/json` or `application/graphql` if you expect this to work correctly.
+
 
 #### Fetching nodes or an individual node
 ______
