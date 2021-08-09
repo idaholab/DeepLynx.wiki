@@ -38,13 +38,13 @@
 * [Administration Web App Installation][#]
 * [Gotchas][#]
 * [Testing][#]
-### Authentication
+#### Authentication
 * [Generating and using API Keys][api_keys]
 * [App Authentication][#]
-### Authorization
+#### Authorization
 * [RBACD][#]
 * [Casbin][#]
-### Project Structure and Patterns
+#### Project Structure and Patterns
 * [Domain Object Pattern][#]
 * [src/access_management][#]
 * [src/data_warehouse][#]
@@ -52,13 +52,13 @@
 * [src/http_server][#]
 * [src/services][#]
 * [src/tests][#]
-### Data Access Layer
+#### Data Access Layer
 * [Migrations][#]
 * [Repository Pattern][#]
 * [Data Mapper Pattern][#]
 * [Adding New Data Structures and Storage][#]
-### GraphQL
-### HTTP Server
+#### GraphQL
+#### HTTP Server
 * [Common Tools][#]
 * [Functionality and Pages][#]
 * [Generating and using API Keys][api_keys]
@@ -70,7 +70,7 @@
 * [Listening to Events][#]
 
 ## [Interacting With Deep Lynx][#]
-### REST API
+#### REST API
 * [Common Tools][#]
 * [GraphQL][#]
 * [Creating an Ontology][ontology]
@@ -79,7 +79,7 @@
 * [Querying Data][querying]
 * [Uploading Files][files]
 * [Creating and Listening to Events][events]
-### Administration Web App
+#### Administration Web App
 * [Requirements][#]
 * [Installation and Setup][#]
 
