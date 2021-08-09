@@ -1,4 +1,6 @@
-# General
+# CURRENT WIKI
+
+## General
 * [Home][home]
 * [Version History][versionHistory]
 * [Getting Started][gettingStarted]
@@ -8,18 +10,78 @@
 * [April 2021 Refactor][refactor]
 
 
-# Building Deep Lynx Apps
+## Building Deep Lynx Apps
 * [Create Deep Lynx App][create_app]
 * [Authentication with Deep Lynx App][authenticating_app]
 * [Generating and Using API Keys][api_keys]
 
-# How To
+## How To
 * [Creating an Ontology][ontology]
 * [Ingesting Data][ingest]
 * [Exporting Data][exporting]
 * [Querying Data][querying]
 * [Uploading Files][files]
 * [Creating and Listening to Events][events]
+
+# WIKI IN-PROGRESS
+## [What is Deep Lynx?][]
+* [How Data Warehouses Work][]
+* [Deep Lynx Ecosystem][]
+* [Documentation Structure][]
+* [Collaboration Guidelines][]
+
+
+## [Developing Deep Lynx][]
+* [Requirements][]
+* [Common Tools][]
+* [Installation][]
+* [Administration Web App Installation][]
+* [Gotchas][]
+* [Testing][]
+### Authentication
+* [Generating and using API Keys][api_keys]
+* [App Authentication][]
+### Authorization
+* [RBACD][]
+* [Casbin][]
+### Project Structure and Patterns
+* [Domain Object Pattern][]
+* [src/access_management][]
+* [src/data_warehouse][]
+* [src/event_system][]
+* [src/http_server][]
+* [src/services][]
+* [src/tests][]
+### Data Access Layer
+* [Migrations][]
+* [Repository Pattern][]
+* [Data Mapper Pattern][]
+* [Adding New Data Structures and Storage][]
+### GraphQL
+### HTTP Server
+* [Common Tools][]
+* [Functionality and Pages][]
+* [Generating and using API Keys][api_keys]
+
+
+## [Integrating With Deep Lynx][]
+* [Getting Data Into Deep Lynx][]
+* [Creating Custom Data Sources][]
+* [Listening to Events][]
+
+## [Interacting With Deep Lynx][]
+### REST API
+* [Common Tools][]
+* [GraphQL][]
+* [Creating an Ontology][ontology]
+* [Ingesting Data][ingest]
+* [Exporting Data][exporting]
+* [Querying Data][querying]
+* [Uploading Files][files]
+* [Creating and Listening to Events][events]
+### Administration Web App
+* [Requirements][]
+* [Installation and Setup][]
 
 [home]: https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Home
 [versionHistory]: https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Version-History
