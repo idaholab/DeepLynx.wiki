@@ -24,7 +24,7 @@
 * [Creating and Listening to Events][events]
 
 # WIKI IN-PROGRESS
-## [What is Deep Lynx?][#]
+## [What is Deep Lynx?][what_is_dl]
 * [How Data Warehouses Work][#]
 * [Deep Lynx Ecosystem][#]
 * [Documentation Structure][#]
@@ -104,3 +104,4 @@
 [events]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-and-Listening-to-Events
 [refactor]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/April-2021-Refactor-of-Deep-Lynx
 [#]:#
+[what_is_dl]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/What-is-Deep-Lynx%3F
