@@ -35,8 +35,8 @@
 ---------
 
 ## Developing Deep Lynx
+* [Common Tools][common_tools]
 * [Requirements][#]
-* [Common Tools][#]
 * [Installation][#]
 * [Administration Web App Installation][#]
 * [Gotchas][#]
@@ -77,7 +77,7 @@
 
 ## Interacting With Deep Lynx
 #### REST API
-* [Common Tools][#]
+* [Common Tools][common_tools]
 * [GraphQL][#]
 * [Creating an Ontology][ontology]
 * [Ingesting Data][ingest]
@@ -111,3 +111,4 @@
 [dl_ecosystem]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Ecosystem
 [documentation_structure]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Documentation-Structure
 [collab]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Collaboration-Guidelines
+[common-tools]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Common-Tools
