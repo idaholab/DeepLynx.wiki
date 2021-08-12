@@ -25,7 +25,7 @@
 
 # WIKI IN-PROGRESS
 ## [What is Deep Lynx?][what_is_dl]
-* [How Data Warehouses Work][#]
+* [How Data Warehouses Work][how_datawarehouses_work]
 * [Deep Lynx Ecosystem][#]
 * [Documentation Structure][#]
 * [Collaboration Guidelines][#]
@@ -105,3 +105,4 @@
 [refactor]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/April-2021-Refactor-of-Deep-Lynx
 [#]:#
 [what_is_dl]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/What-is-Deep-Lynx
+[how_datawarehouses_work]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/How-Data-Warehouses-Work
