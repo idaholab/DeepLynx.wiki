@@ -111,4 +111,4 @@
 [dl_ecosystem]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Ecosystem
 [documentation_structure]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Documentation-Structure
 [collab]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Collaboration-Guidelines
-[common-tools]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Common-Tools
+[common_tools]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Common-Tools
