@@ -24,7 +24,7 @@
 * [Creating and Listening to Events][events]
 
 # WIKI IN-PROGRESS
-## [What is Deep Lynx?][what_is_dl]
+## What is Deep Lynx?
 * [Home][home]
 * [How Data Warehouses Work][how_datawarehouses_work]
 * [Deep Lynx Ecosystem][dl_ecosystem]
@@ -34,7 +34,7 @@
 
 ---------
 
-## [Developing Deep Lynx][#]
+## Developing Deep Lynx
 * [Requirements][#]
 * [Common Tools][#]
 * [Installation][#]
@@ -68,14 +68,14 @@
 
 ---------
 
-## [Integrating With Deep Lynx][#]
+## Integrating With Deep Lynx
 * [Getting Data Into Deep Lynx][#]
 * [Creating Custom Data Sources][#]
 * [Listening to Events][#]
 
 ---------
 
-## [Interacting With Deep Lynx][#]
+## Interacting With Deep Lynx
 #### REST API
 * [Common Tools][#]
 * [GraphQL][#]
