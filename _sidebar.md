@@ -104,4 +104,4 @@
 [events]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-and-Listening-to-Events
 [refactor]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/April-2021-Refactor-of-Deep-Lynx
 [#]:#
-[what_is_dl]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/What-is-Deep-Lynx%3F
+[what_is_dl]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/What-is-Deep-Lynx
