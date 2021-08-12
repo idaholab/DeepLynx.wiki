@@ -37,7 +37,7 @@
 ## Developing Deep Lynx
 * [Common Tools][common_tools]
 * [Requirements][reqs]
-* [Installation][#]
+* [Installation][installation]
 * [Administration Web App Installation][#]
 * [Gotchas][#]
 * [Testing][#]
@@ -113,3 +113,4 @@
 [collab]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Collaboration-Guidelines
 [common_tools]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Common-Tools
 [reqs]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Requirements
+[installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Installation
