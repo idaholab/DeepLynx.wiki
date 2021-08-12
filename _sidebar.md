@@ -25,10 +25,12 @@
 
 # WIKI IN-PROGRESS
 ## [What is Deep Lynx?][what_is_dl]
+* [Home][home]
 * [How Data Warehouses Work][how_datawarehouses_work]
 * [Deep Lynx Ecosystem][dl_ecosystem]
 * [Documentation Structure][documentation_structure]
 * [Collaboration Guidelines][collab]
+* [Version History][versionHistory]
 
 ---------
 
