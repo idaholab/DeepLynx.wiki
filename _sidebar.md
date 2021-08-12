@@ -27,7 +27,7 @@
 ## [What is Deep Lynx?][what_is_dl]
 * [How Data Warehouses Work][how_datawarehouses_work]
 * [Deep Lynx Ecosystem][dl_ecosystem]
-* [Documentation Structure][#]
+* [Documentation Structure][documentation_structure]
 * [Collaboration Guidelines][#]
 
 ---------
@@ -107,3 +107,4 @@
 [what_is_dl]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Home
 [how_datawarehouses_work]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/How-Data-Warehouses-Work
 [dl_ecosystem]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Ecosystem
+[documentation_structure]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Documentation-Structure
