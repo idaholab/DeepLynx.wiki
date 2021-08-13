@@ -42,7 +42,7 @@
 * [Gotchas][gotchas]
 * [Testing][#]
 #### Authentication
-* [Generating and using API Keys][api_keys]
+* [Generating and Using API Keys][api_keys]
 * [App Authentication][#]
 #### Authorization
 * [RBACD][#]
