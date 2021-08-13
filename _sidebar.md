@@ -39,7 +39,7 @@
 * [Requirements][reqs]
 * [Installation][installation]
 * [Administration Web App Installation][admin_web_installation]
-* [Gotchas][#]
+* [Gotchas][gotchas]
 * [Testing][#]
 #### Authentication
 * [Generating and using API Keys][api_keys]
@@ -115,3 +115,4 @@
 [reqs]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Requirements
 [installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Installation
 [admin_web_installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Administration-Web-App-Installation
+[gotchas]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Gotchas
