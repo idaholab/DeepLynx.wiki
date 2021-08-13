@@ -41,6 +41,7 @@
 * [Administration Web App Installation][admin_web_installation]
 * [Gotchas][gotchas]
 * [Testing][#]
+* [April 2021 Refactor][refactor]
 #### Authentication
 * [Generating and Using API Keys][api_keys]
 * [App Authentication][authentication]
