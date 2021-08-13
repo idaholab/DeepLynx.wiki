@@ -45,8 +45,7 @@
 * [Generating and Using API Keys][api_keys]
 * [App Authentication][authentication]
 #### Authorization
-* [RBACD][#]
-* [Casbin][#]
+* [Casbin & RBACD][authorization]
 #### Project Structure and Patterns
 * [Domain Object Pattern][#]
 * [src/access_management][#]
