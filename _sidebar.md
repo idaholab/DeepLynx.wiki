@@ -43,7 +43,7 @@
 * [Testing][#]
 #### Authentication
 * [Generating and Using API Keys][api_keys]
-* [App Authentication][#]
+* [App Authentication][authentication]
 #### Authorization
 * [RBACD][#]
 * [Casbin][#]
