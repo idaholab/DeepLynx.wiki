@@ -38,7 +38,7 @@
 * [Common Tools][common_tools]
 * [Requirements][reqs]
 * [Installation][installation]
-* [Administration Web App Installation][#]
+* [Administration Web App Installation][admin_web_installation]
 * [Gotchas][#]
 * [Testing][#]
 #### Authentication
@@ -114,3 +114,4 @@
 [common_tools]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Common-Tools
 [reqs]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Requirements
 [installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Installation
+[admin_web_installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Administration-Web-App-Installation
