@@ -26,12 +26,18 @@ In order to get DeepLynx set up in a local environment for development and testi
 ![image](uploads/1036fcc0f2a8a7691e93e521c6d38e6c/image.png)
 
 4. Copy and rename `.env-sample` to `.env`.
+
 5. Update `.env` file. See the `readme` or comments in the file itself for details.If you are not using Docker, ensure that you update the ENCRYPTION_KEY_PATH environment variable in `.env` to reflect the absolute path of a RSA private key.
-6. Run `npm run build:dev` to build the internal modules.  
+
+6. Run `npm run build:dev` to build the internal modules.
+![image](uploads/72791227158a46ba389346566f745ccb/image.png)
+  
 7. **optional** - If you would like to use Docker rather than a dedicated PostgreSQL database, please follow these steps:  
      - Ensure Docker is installed. You can find the download here: https://www.docker.com/products/docker-desktop.  
      - Run `npm run docker:postgres:build` to create a docker image containing a Postgres data source.  
      - Mac users may need to create the directory to mount to the docker container at `/private/var/lib/docker/basedata`. If this directory does not exist, please create it (you may need to use `sudo` as in `sudo mkdir /private/var/lib/docker/basedata`).  
+     - Verify that image is properly created. See below.
+![image](uploads/e1d906d0399b1e4f890bf61035e5b64c/image.png)
      - Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `npm run mac:docker:postgres:run`).  
 8. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
 9. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
