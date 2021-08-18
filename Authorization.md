@@ -1,4 +1,4 @@
-Deep Lynx uses [Casbin](https://casbin.org/) to handle its user authorization needs. Deep Lynx uses a domain based role based access control (DRBAC) method. 
+Deep Lynx uses [Casbin](https://casbin.org/) to handle its user authorization needs. DeepLynx uses a domain based role based access control (DRBAC) method. 
 
 The followings roles exist per container.
 
