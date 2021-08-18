@@ -6,13 +6,17 @@ This wiki endeavors to be a comprehensive look at DeepLynx. If after reading you
 ## What is DeepLynx?
 DeepLynx is a open-source data warehouse focused on enabling complex projects to embrace digital engineering. It accomplishes bringing digital thread and digital twins to these projects with integrations to a large collection of software systems across a projects lifecycle. 
 
-Data is stored in a graph like format following a user defined ontology. Through GraphQL, users and applications can request exactly the data they need by using client side defined queries.
+Data is stored in a graph-like format following a user-defined domain ontology. Using the provided GraphQL interface, users and applications can request exactly the data they need by using client side defined queries. This aids finding relationships between complex datasets enabling data science efforts and AI/ML.
 
 
 ## Why Embrace Digital Engineering and DeepLynx?
-The construction of megaprojects has consistently demonstrated challenges for project managers in regard to meeting cost, schedule, and performance requirements. Megaproject construction challenges lead to  failing to meet cost and schedule efforts by significant margins.
+The construction of megaprojects has consistently demonstrated challenges for project managers in regard to meeting cost, schedule, and performance requirements. 
 
-Currently, engineering teams operate in siloed tools and disparate teams where connections across design, procurement, and construction systems are translated manually or over brittle point-to-point integrations. The manual nature of data exchange increases the risk of silent errors in the project design, with each silent error cascading across the design. These cascading errors lead to uncontrollable risk during construction, resulting in significant delays and cost overruns. 
+Currently, engineering teams operate in siloed tools and disparate teams. Data connections across design, procurement, construction, and operations systems are translated manually or over brittle point-to-point integrations. 
 
-Deep Lynx is a key tool in solving this problem of mega projects by bringing those siloed efforts into an integrated platform over the course of a projects lifecycle. The initial part of a projects lifecycle including systems engineering efforts in tools such as Innoslate, requirements management in tools such as IBM's Doors, and 
+This uncoordinated and disjoint data exchange across these siloes increases the risk of silent errors. These silent error cascading across the effort and lead to uncontrollable risk during construction, resulting in significant delays and cost overruns. 
+
+Deep Lynx is a key tool in solving this problem of megaprojects by bringing those siloed efforts into an integrated platform that operates over the course of a projects lifecycle. DeepLynx integrates to widely used enterprise scale software. The list of software integrations include tools such as Innoslate for systems engineering, IBM's Doors for requirements management, design in tools such as AutoDesk's Revit, and asset management in ABB's AssetSuite. 
+
+Leveraging this rich set of integrations allows for projects to efficiently consolidate a projects data into a cohesive data lake. This data lake provides the foundation for digital thread and digital twin efforts.
 
