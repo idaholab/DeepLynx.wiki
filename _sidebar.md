@@ -11,7 +11,7 @@
 
 ## Building Deep Lynx Apps
 * [Creating a DeepLynx App](Creating-a-DeepLynx-App)
-* [Authentication with DeepLynx](Authentication with DeepLynx)
+* [Authentication with DeepLynx](Authentication-with-DeepLynx)
 * [Generating and Using API Keys][api_keys]
 
 ## How To
@@ -29,7 +29,7 @@ _Note: not all pages below function, they are being actively worked on and serve
 ## What is DeepLynx?
 * [Home][home]
 * [How Data Warehouses Work][how_datawarehouses_work]
-* [DeepLynx Ecosystem][dl_ecosystem]
+* [DeepLynx Ecosystem](DeepLynx-Ecosystem)
 * [Documentation Structure][documentation_structure]
 * [Collaboration Guidelines][collab]
 * [Version History][versionHistory]
