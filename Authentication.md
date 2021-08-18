@@ -1,5 +1,5 @@
 ## Authentication Methods and Configuration
-Deep Lynx secures its HTTP endpoints in a few different ways. Below is a brief overview of Deep Lynx's security measures. These measures are configured using environment variables - see the `.env-sample` file for more information
+DeepLynx secures its HTTP endpoints in a few different ways. Below is a brief overview of DeepLynx's security measures. These measures are configured using environment variables - see the `.env-sample` file for more information
 
 ### Basic Authentication (`basic`)
 
@@ -9,7 +9,7 @@ It is highly recommended that you only enable Basic Authentication for local dev
 2. Set `BASIC_USER` and `BASIC_PASSWORD` to desired values
 
 ### Token (`token`)
-Token authentication relies on the user submitting a JSON Web Token with each request. Said JWT is retrieved by using one of the authentication methods below. Once a user is authenticated and a JWT has been retrieved, subsequent requests against Deep Lynx must be sent with an `Authorization` header with the JWT as a bearer token.
+Token authentication relies on the user submitting a JSON Web Token with each request. Said JWT is retrieved by using one of the authentication methods below. Once a user is authenticated and a JWT has been retrieved, subsequent requests against DeepLynx must be sent with an `Authorization` header with the JWT as a bearer token.
 
 1. Set `AUTH_STRATEGY` environment variable to `token` (either using the `.env` file or the deployment targets own environment)
 2. Set all required environment variables for `token` - namely the environment variables for the encryption key path or secret and SAML variables (if using SAML).
@@ -40,7 +40,7 @@ Once you have those two pieces you're ready to configure the application.
 *Note: This document assumes that you have configured the Identity Provider service correctly. It is out of scope to provide information on how to do that here. Contact your Active Directory systems administrator if you need help or information*
 
 #### OAuth Flow
-See [Authenticating with Deep Lynx Apps](https://github.com/idaholab/Deep-Lynx/wiki/Authenticating-with-Deep-Lynx-Apps)
+See [Authenticating with DeepLynx Apps](https://github.com/idaholab/Deep-Lynx/wiki/Authenticating-with-Deep-Lynx-Apps)
 
 #### API Key/Secret Flow
 See [Generating and Using API Keys](https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys)
