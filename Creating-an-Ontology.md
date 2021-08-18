@@ -85,8 +85,7 @@ The ontology must be in a certain format to be properly parsed and stored in Dee
 * Certain characters cannot be parsed correctly. A container import attempts to remove such characters, but please open a GitHub issue if you are unable to import the ontology file due to this sort of issue.  
  
 ### *Optional* - Populating DeepLynx with the DIAMOND Ontology
-There is an active ontology used for nuclear applications that can serve as a functional example. This below example points to the raw version of the [DIAMOND ontology] https://raw.githubusercontent.com/idaholab/DIAMOND/master/diamond.owl
-
+There is an active ontology used for nuclear applications that can serve as a functional example. This below example points to the raw version of the [DIAMOND ontology] (https://gitlab.software.inl.gov/b650/diamond/-/blob/master/diamond.owl)
 In your .env you should be able to determine your end point. Following our configuration included in the repo it would be: localhost:8090/containers/import
 
 A tool that would allow you to test your locally hosted install would be [Postman] https://www.postman.com/downloads/
