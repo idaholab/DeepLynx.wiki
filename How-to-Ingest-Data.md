@@ -1,12 +1,12 @@
-**How to ingest and process data using Deep Lynx**  
+**How to ingest and process data using DeepLynx**  
   
-Requirements to get started: This guide assumes you know how to create a container and upload or create your own ontology using Metatypes, Metatype Keys, and Metatype Relationships. This guide also assumes basic knowledge of HTTP and REST APIs and that the user has access to the schema of the Deep Lynx database.  
+Requirements to get started: This guide assumes you know how to create a container and upload or create your own ontology using Metatypes, Metatype Keys, and Metatype Relationships. This guide also assumes basic knowledge of HTTP and REST APIs and that the user has access to the schema of the DeepLynx database.  
   
-Note on naming conventions: Deep Lynx stores the names for metatypes, metatype relationships, and relationship pairs directly as submitted via an ontology. However, underscores are used to replace spaces in the property names of metatype keys to create snake case (e.g. `manufacturer_name`). If you are defining the data structure of an application, it may be useful to keep in mind that the properties of nodes and edges will be returned in this format.  
+Note on naming conventions: DeepLynx stores the names for metatypes, metatype relationships, and relationship pairs directly as submitted via an ontology. However, underscores are used to replace spaces in the property names of metatype keys to create snake case (e.g. `manufacturer_name`). If you are defining the data structure of an application, it may be useful to keep in mind that the properties of nodes and edges will be returned in this format.  
   
 ### 1. Create a Data Source
 
-In order to process data, you must first tell Deep Lynx where and how to retrieve that data. Creating a Data Source instructs Deep Lynx where and how to retrieve the data, keeps data separate from other ingestion sources, and allows for mapping specific to that Data Source. Data Sources are kept in the “data_sources” table.
+In order to process data, you must first tell DeepLynx where and how to retrieve that data. Creating a Data Source instructs DeepLynx where and how to retrieve the data, keeps data separate from other ingestion sources, and allows for mapping specific to that Data Source. Data Sources are kept in the “data_sources” table.
 In order to create a Data Source, you must POST information to the `containers/:id/import/datasources` endpoint. Each method below will contain a sample payload. API documentation included in the project also contains sample payloads.
 
 There are only two Data Sources available at time of writing: Manual and HTTP.
@@ -29,7 +29,7 @@ Here is an example:
 }
 ```
 
-**Manual**: This data source allows a user to upload JSON metadata directly to Deep Lynx. After data source creation you can use the endpoint containers/:id/import/datasources/:id/imports to upload data. This adapter expects data to be an array of JSON objects, a JSON file, or a .csv file.
+**Manual**: This data source allows a user to upload JSON metadata directly to DeepLynx. After data source creation you can use the endpoint containers/:id/import/datasources/:id/imports to upload data. This adapter expects data to be an array of JSON objects, a JSON file, or a .csv file.
 
 Here is an example: 
 ```
@@ -42,7 +42,7 @@ Here is an example:
 
 ### 2. Allow Data Source to import data or upload manually.
 
-Now that a Data Source has been created, you can upload data into Deep Lynx. In the case of the HTTP Data Source, you need only wait for the system to automatically poll the configured endpoint and load the data. In the case of a manual Data Source, you must use the appropriate endpoint to upload your data into Deep Lynx.
+Now that a Data Source has been created, you can upload data into DeepLynx. In the case of the HTTP Data Source, you need only wait for the system to automatically poll the configured endpoint and load the data. In the case of a manual Data Source, you must use the appropriate endpoint to upload your data into DeepLynx.
 
 Once data has been uploaded it is stored as an Import in the “imports” table. Each Import contains the data, status, and data source that data belongs to. Data is stored in a column prefixed by the data type – e.g. json_data or csv_data. 
 
@@ -53,12 +53,12 @@ Currently, only the JSON processor is active. It will automatically, using datab
 
 ### 3.Create Type Mapping Transformations
 
-For the chunked data to be inserted into Deep Lynx, the system must know how to store it. Because Deep Lynx stores data in a structured ontology, you must tell Deep Lynx how your data maps to its known Metatypes, their keys, and Metatype Relationships along with their keys. Think of Type Mapping as teaching Deep Lynx how to interpret and store your data using its known types.
+For the chunked data to be inserted into DeepLynx, the system must know how to store it. Because DeepLynx stores data in a structured ontology, you must tell DeepLynx how your data maps to its known Metatypes, their keys, and Metatype Relationships along with their keys. Think of Type Mapping as teaching DeepLynx how to interpret and store your data using its known types.
 
 
 #### Data Prepared for Type Mapping
-It is important to understand how Deep Lynx prepares your data for type mapping, and the extent it goes to simplify your data. Currently Deep Lynx will accept either a csv, or an array of JSON objects (see Data Ingestion). Deep Lynx will then break down that data from those formats into individual records (e.g individual JSON objects or individual rows of your .csv document). It is those individual records which will then be assigned type mappings. Deep Lynx does not attempt to flatten your data. (Chris: should we be attempting to do that?)
-For example – given this data, can you tell how many objects will be created for Deep Lynx to map?
+It is important to understand how DeepLynx prepares your data for type mapping, and the extent it goes to simplify your data. Currently DeepLynx will accept either a csv, or an array of JSON objects (see Data Ingestion). DeepLynx will then break down that data from those formats into individual records (e.g individual JSON objects or individual rows of your .csv document). It is those individual records which will then be assigned type mappings. DeepLynx does not attempt to flatten your data. (Chris: should we be attempting to do that?)
+For example – given this data, can you tell how many objects will be created for DeepLynx to map?
 ```
 [
     "11": [
@@ -102,9 +102,9 @@ For example – given this data, can you tell how many objects will be created f
 ]
 ```
 
-The correct answer is two objects, who’s primary keys are “11” and “17”.  If this is not desired behavior, and instead you wish Deep Lynx to work with the objects contained within the “11” and “17” arrays of the object, you might want to rethink how your present that data to Deep Lynx - such as adding a new field to each object which refers to that value and flattening your data. 
+The correct answer is two objects, who’s primary keys are “11” and “17”.  If this is not desired behavior, and instead you wish DeepLynx to work with the objects contained within the “11” and “17” arrays of the object, you might want to rethink how your present that data to DeepLynx - such as adding a new field to each object which refers to that value and flattening your data. 
 
-Here is another set of data – how many objects do you think will be created for Deep Lynx to map?
+Here is another set of data – how many objects do you think will be created for DeepLynx to map?
 ```
 [
     {
@@ -168,14 +168,14 @@ The Type Mapping record and Transformation records are the workhorses of the typ
 **Type Mapping:** A Type Mapping contains information as to which container and data source the type mapping belongs, a shape hash which is used to determine which objects to apply the type mapping to, and information denoting status.
 
 
-**Transformation:**  A Transformation belongs to a Type Mapping, and a Type Mapping can have as many Transformations as it wants. These are the individual actions that Deep Lynx should perform on an object matching a certain Type Mapping. Transformations are applied to an object to produce either a node or edge record, ready to be inserted into the Deep Lynx database.
+**Transformation:**  A Transformation belongs to a Type Mapping, and a Type Mapping can have as many Transformations as it wants. These are the individual actions that DeepLynx should perform on an object matching a certain Type Mapping. Transformations are applied to an object to produce either a node or edge record, ready to be inserted into the DeepLynx database.
 
 
-To learn how these two work together, let us look at what happens once Deep Lynx has accepted and split your data payload up into individual objects it then attempts to process them. The process loop is as follows (see Diagram 1 as well):
+To learn how these two work together, let us look at what happens once DeepLynx has accepted and split your data payload up into individual objects it then attempts to process them. The process loop is as follows (see Diagram 1 as well):
 
-1.	Shape of the object calculated – Deep Lynx will compile and hash the “shape” of your object. It does this be compiling all the property keys (including nested keys) and their types into a string, and then hashing it. This give us a unique string identifier for the “shape” of your object. In the example right above, Deep Lynx would create a “shape hash” for each of those objects. 
-2.	Type Mapping record assigned or created – Armed with the shape hash from the previous step, Deep Lynx will then attempt to find a Type Mapping record with a matching shape hash. If none exists, a new Type Mapping (sans any Transformations) will be created.
-3.	Assigned Type Mapping’s Transformations run – Once a Type Mapping record has been found matching the shape of the data, its Transformations are performed on that data. At the end of each Transformation a new node or edge should be generated for insertion into the Deep Lynx database.
+1.	Shape of the object calculated – DeepLynx will compile and hash the “shape” of your object. It does this be compiling all the property keys (including nested keys) and their types into a string, and then hashing it. This give us a unique string identifier for the “shape” of your object. In the example right above, DeepLynx would create a “shape hash” for each of those objects. 
+2.	Type Mapping record assigned or created – Armed with the shape hash from the previous step, DeepLynx will then attempt to find a Type Mapping record with a matching shape hash. If none exists, a new Type Mapping (sans any Transformations) will be created.
+3.	Assigned Type Mapping’s Transformations run – Once a Type Mapping record has been found matching the shape of the data, its Transformations are performed on that data. At the end of each Transformation a new node or edge should be generated for insertion into the DeepLynx database.
 
 
 #### How Transformations work
@@ -191,6 +191,6 @@ A Type Mapping can have multiple Transformations, meaning you could potentially 
 
 
 
-### 4.Data is transformed and inserted into Deep Lynx
+### 4.Data is transformed and inserted into DeepLynx
 
-For an Import’s data to be inserted into Deep Lynx, each data chunk must be associated with a Type Mapping created above. Type Mappings are constantly being applied to matching data automatically, and requires no user intervention apart from teaching the system through creation of new Type Mapping Transformations. Once an Import’s data is completely mapped, the transformation and insertion process will begin automatically.
+For an Import’s data to be inserted into DeepLynx, each data chunk must be associated with a Type Mapping created above. Type Mappings are constantly being applied to matching data automatically, and requires no user intervention apart from teaching the system through creation of new Type Mapping Transformations. Once an Import’s data is completely mapped, the transformation and insertion process will begin automatically.
