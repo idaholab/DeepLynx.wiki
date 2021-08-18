@@ -1,5 +1,5 @@
 ## Prerequisite
-You must have created an application - see [Create DeepLynx App](https://github.com/idaholab/Deep-Lynx/wiki/Creating-a-Deep-Lynx-App) and have access to its id and secret keys.
+You must have created an application - see [Create DeepLynx App](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-a-DeepLynx-App) and have access to its id and secret keys.
 
 ## Application
 Using the application flow this is the process for identifying and gaining access tokens for DeepLynx users. This flow is as close as possible to the OAuth2 Authorization Code grant flow, with all parameter names being pulled directly from the specification.
