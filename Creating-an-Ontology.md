@@ -1,9 +1,9 @@
-Creating an ontology in Deep Lynx requires knowing both how an ontology is described in Deep Lynx terms and the individual API calls needed to transform that description into a stored ontology. These steps will familiarize you with the steps and terms necessary to create an ontology ready to accept data. See the API documentation that's part of this repository for more information on the individual API calls, their required properties, and response bodies.
+Creating an ontology in DeepLynx requires knowing both how an ontology is described in DeepLynx terms and the individual API calls needed to transform that description into a stored ontology. These steps will familiarize you with the steps and terms necessary to create an ontology ready to accept data. See the API documentation that's part of this repository for more information on the individual API calls, their required properties, and response bodies.
 
 
 # Manually Creating an Ontology
 ### 1. Create a Container
-A Container is like a bucket - in Deep Lynx it contains your ontology definitions as well as the data that you've ingested under that ontology. Containers have information about data sources, class mapping, user permissions, and more. A valid, active Container is required before a user can create an ontology, manage data sources, or ingest data. 
+A Container is like a bucket - in DeepLynx it contains your ontology definitions as well as the data that you've ingested under that ontology. Containers have information about data sources, class mapping, user permissions, and more. A valid, active Container is required before a user can create an ontology, manage data sources, or ingest data. 
 
 Creating a container is easy, simply POST this required information to `{baseURL}/containers`
 ```
@@ -14,7 +14,7 @@ Creating a container is easy, simply POST this required information to `{baseURL
 ```
 
 ### 2. Create Types/Classes (Metatypes)
-The next step in creating your ontology is uploading your classes or types. In Deep Lynx we refer to classes/types as **Metatypes** and their properties as **Metatype Keys**.
+The next step in creating your ontology is uploading your classes or types. In DeepLynx we refer to classes/types as **Metatypes** and their properties as **Metatype Keys**.
 
 Creating a Metatype is easy, simply POST this required information to `{baseURL}/containers/{container-id}/metatypes`. (keep in mind that you cannot create two Metatypes with the same name.)
 ```
@@ -80,11 +80,11 @@ A container may be created from an existing ontology (.owl) file. This functiona
 
 The URL should be provided through a `path` parameter. Additionally, the `name` of the container to be created must be provided and a `description` may be provided as well. The description can be either a string of text or the XML element that should be interpreted as containing the description, such as `obo:IAO_0000115`.
 
-The ontology must be in a certain format to be properly parsed and stored in Deep Lynx. Please adhere to the following guides:  
+The ontology must be in a certain format to be properly parsed and stored in DeepLynx. Please adhere to the following guides:  
 * Each class, relationship, and data property should have at most one definition annotation. It is expected that the `obo:IAO_0000115` annotation is used for class definitions. Please open a GitHub issue if this will not work for your needs.
 * Certain characters cannot be parsed correctly. A container import attempts to remove such characters, but please open a GitHub issue if you are unable to import the ontology file due to this sort of issue.  
  
-### *Optional* - Populating Deep Lynx with the DIAMOND Ontology
+### *Optional* - Populating DeepLynx with the DIAMOND Ontology
 There is an active ontology used for nuclear applications that can serve as a functional example. This below example points to the raw version of the [DIAMOND ontology] https://raw.githubusercontent.com/idaholab/DIAMOND/master/diamond.owl
 
 In your .env you should be able to determine your end point. Following our configuration included in the repo it would be: localhost:8090/containers/import
