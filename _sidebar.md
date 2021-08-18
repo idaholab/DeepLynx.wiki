@@ -7,7 +7,6 @@
 * [Authentication][authentication]
 * [Authorization][authorization]
 * [Admin Web GUI][admin_ui]
-* [April 2021 Refactor][refactor]
 
 
 ## Building Deep Lynx Apps
