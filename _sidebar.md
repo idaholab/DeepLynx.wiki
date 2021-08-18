@@ -12,7 +12,7 @@
 
 ## Building Deep Lynx Apps
 * [Create Deep Lynx App][create_app]
-* [Authentication with Deep Lynx App][authenticating_app]
+* [Authentication with DeepLynx][authenticating_app]
 * [Generating and Using API Keys][api_keys]
 
 ## How To
@@ -27,17 +27,17 @@
 _Note: not all pages below function, they are being actively worked on and serve as a roadmap currently._
 
 
-## What is Deep Lynx?
+## What is DeepLynx?
 * [Home][home]
 * [How Data Warehouses Work][how_datawarehouses_work]
-* [Deep Lynx Ecosystem][dl_ecosystem]
+* [DeepLynx Ecosystem][dl_ecosystem]
 * [Documentation Structure][documentation_structure]
 * [Collaboration Guidelines][collab]
 * [Version History][versionHistory]
 
 ---------
 
-## Developing Deep Lynx
+## Developing DeepLynx
 * [Common Tools][common_tools]
 * [Requirements][reqs]
 * [Installation][installation]
@@ -71,14 +71,14 @@ _Note: not all pages below function, they are being actively worked on and serve
 
 ---------
 
-## Integrating With Deep Lynx
-* [Getting Data Into Deep Lynx][#]
+## Integrating With DeepLynx
+* [Getting Data Into DeepLynx][#]
 * [Creating Custom Data Sources][#]
 * [Listening to Events][#]
 
 ---------
 
-## Interacting With Deep Lynx
+## Interacting With DeepLynx
 #### REST API
 * [Common Tools][common_tools]
 * [GraphQL][#]
