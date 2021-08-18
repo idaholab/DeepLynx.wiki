@@ -1,9 +1,9 @@
-Deep Lynx ships with a self-contained administration and query UI in the form of a Vue Single Page Application (SPA). This application is **experimental** and is constantly undergoing changes. This does not constitute a feature full and complete environment, but rather a test bed for various functionalities of Deep Lynx. It is hoped however, that this admin UI will eventually become the client-facing front of Deep Lynx.
+DeepLynx ships with a self-contained administration and query UI in the form of a Vue Single Page Application (SPA). This application is **experimental** and is constantly undergoing changes. This does not constitute a feature full and complete environment, but rather a test bed for various functionalities of Deep Lynx. It is hoped however, that this admin UI will eventually become the client-facing front of Deep Lynx.
 
 ## Setting up the UI
 In order to run the UI some preliminary steps must be made
 
-1. In order for the UI's authentication and user management portion to work correctly it must first be registered with Deep Lynx. Follow the instructions [here](https://github.com/idaholab/Deep-Lynx/wiki/Creating-a-Deep-Lynx-App) for how to create your application. Once you have your application ID modify the UI's `.env` file (which you created by copying `.env-sample` so that the value of the variable `VUE_APP_DEEP_LYNX_APP_ID` is equal to your newly created application ID.
+1. In order for the UI's authentication and user management portion to work correctly it must first be registered with DeepLynx. Follow the instructions [here](https://github.com/idaholab/Deep-Lynx/wiki/Creating-a-Deep-Lynx-App) for how to create your application. Once you have your application ID modify the UI's `.env` file (which you created by copying `.env-sample` so that the value of the variable `VUE_APP_DEEP_LYNX_APP_ID` is equal to your newly created application ID.
 
 2. Modify your `.env` file
 Verify that your `.env` file contains valid settings. To help you achieve this here are the required environment variables and a description.
