@@ -4,7 +4,7 @@ You can create a DeepLynx enabled application under your personal DeepLynx accou
 
 An application is needed if you plan to have your outside integration/code/application communicate with DeepLynx on behalf of a user and your application interacts with the user it acts for. 
 
-If your application cannot or does not have user interaction, e.g an application that simply sends data to DeepLynx periodically then see [Generating and Using API Keys](https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys)
+If your application cannot or does not have user interaction, e.g an application that simply sends data to DeepLynx periodically then see [Generating and Using API Keys](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Generating-and-Using-API-Keys)
 
 ## Create a DeepLynx Enabled Application
 
