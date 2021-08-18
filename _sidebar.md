@@ -10,7 +10,7 @@
 
 
 ## Building Deep Lynx Apps
-* [Creating a Deep Lynx App][Creating-a-DeepLynx-App]
+* [Creating a Deep Lynx App](Creating-a-DeepLynx-App)
 * [Authentication with DeepLynx][authenticating_app]
 * [Generating and Using API Keys][api_keys]
 
