@@ -19,6 +19,9 @@ In order to get DeepLynx set up in a local environment for development and testi
 1. NodeJS must be installed. You can find the download for your platform here: https://nodejs.org/en/download/ **note** - Newer versions of Node may be incompatible with some of the following commands. The most recent version tested that works fully is 13.10.1.  
 2. Clone the DeepLynx [repository](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/tree/master).
 3. Run `npm upgrade && npm install` in your local DeepLynx directory.
+![image](uploads/65508cb1b9f6ef6f8ad7c29ca7ae502c/image.png)
+![image](uploads/1036fcc0f2a8a7691e93e521c6d38e6c/image.png)
+
 4. Copy and rename `.env-sample` to `.env`.
 5. Update `.env` file. See the `readme` or comments in the file itself for details.If you are not using Docker, ensure that you update the ENCRYPTION_KEY_PATH environment variable in `.env` to reflect the absolute path of a RSA private key.
 6. Run `npm run build:dev` to build the internal modules.  
