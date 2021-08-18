@@ -1,4 +1,4 @@
-Deep Lynx features the capability to create a "snapshot" of your data and export it to different storage mediums. Each exporter will allow you to take the data stored as part of Deep Lynx for a container, and send it to a different location.
+DeepLynx features the capability to create a "snapshot" of your data and export it to different storage mediums. Each exporter will allow you to take the data stored as part of DeepLynx for a container, and send it to a different location.
 
 
 ## Configuration
