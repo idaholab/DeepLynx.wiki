@@ -40,7 +40,7 @@ Once you have those two pieces you're ready to configure the application.
 *Note: This document assumes that you have configured the Identity Provider service correctly. It is out of scope to provide information on how to do that here. Contact your Active Directory systems administrator if you need help or information*
 
 #### OAuth Flow
-See [Authenticating with DeepLynx Apps](https://github.com/idaholab/Deep-Lynx/wiki/Authenticating-with-Deep-Lynx-Apps)
+See [Authenticating with DeepLynx Apps](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Authenticating-with-DeepLynx-Apps)
 
 #### API Key/Secret Flow
-See [Generating and Using API Keys](https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys)
+See [Generating and Using API Keys](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Generating-and-Using-API-Keys)
