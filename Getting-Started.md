@@ -29,7 +29,7 @@ In order to get DeepLynx set up in a local environment for development and testi
      - Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `npm run mac:docker:postgres:run`).  
 8. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
 9. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
-10. **optional** - DeepLynx ships with an experimental Admin Web GUI. Find information on how to install and configure that [here](https://github.com/idaholab/Deep-Lynx/wiki/Admin-UI).
+10. **optional** - DeepLynx ships with an experimental Admin Web GUI. Find information on how to install and configure that [here](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Admin-UI).
 
 **Installation Gotchas**
 
