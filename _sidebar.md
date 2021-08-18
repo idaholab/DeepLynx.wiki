@@ -23,7 +23,10 @@
 * [Uploading Files][files]
 * [Creating and Listening to Events][events]
 
-# WIKI IN-PROGRESS
+# WIKI UNDER-CONSTRUCTION
+_Note: not all pages below function, they are being actively worked on and serve as a roadmap currently._
+
+
 ## What is Deep Lynx?
 * [Home][home]
 * [How Data Warehouses Work][how_datawarehouses_work]
