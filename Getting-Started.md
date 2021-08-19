@@ -56,19 +56,17 @@ In order to get DeepLynx set up in a local environment for development and testi
 ### Verifying DeepLynx is working correctly
 Here are a few simple ways you can verify that your installation of Deep Lynx is working correctly. 
 
+* Tools like [Postman](https://www.postman.com/) can be used for verifying HTTP response/requests and [TablePlus](https://tableplus.com/) or [PgAdmin](https://www.pgadmin.org/) can be used when verifying database structure or values.
 
 * Send a simple GET request to your DeepLynx instance's health check endpoint. This is located at `{host}/health` and should return a 200 OK HTTP status response if DeepLynx is up and running correctly. (You can find where Deep Lynx is exposing it's HTTP server by checking the `ROOT_ADDRESS` and `SERVER_PORT` environment variables - by default it should be `localhost:8090`). 
 ![image](uploads/99f70f0a7a69c5c1819cc4673ffc6159/image.png)
 
 
-
-* Verify that the database specified with the `CORE_DB_CONNECTION_STRING` and `DB_NAME` exists and that it has been populated with multiple different schemas.
-
 * Navigate to your DeepLynx's login page (default is http://localhost:8090/). If you had your environment variables instruct DeepLynx to create a default User, attempt to login with said User.
 ![image](uploads/14abd340c5c40c335b37ebdcdce2f83e/image.png)
 
-Tools like [Postman](https://www.postman.com/) can be used for verifying HTTP response/requests and [TablePlus](https://tableplus.com/) or [PgAdmin](https://www.pgadmin.org/) can be used when verifying database structure or values.
 
-### Next Steps - Create Your Ontology
+
+### Next Steps
 Now that DeepLynx is up and running, you must first create an ontology before you can begin storing data. Simply put, ontologies are a formal way to describe taxonomies and classification networks. In DeepLynx [creating an ontology is easy](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-an-Ontology).
 
