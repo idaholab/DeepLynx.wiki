@@ -68,5 +68,8 @@ Here are a few simple ways you can verify that your installation of Deep Lynx is
 
 
 ### Next Steps
-Now that DeepLynx is up and running, you must first create an ontology before you can begin storing data. Simply put, ontologies are a formal way to describe taxonomies and classification networks. In DeepLynx [creating an ontology is easy](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-an-Ontology).
+Now that DeepLynx is up and running, it is time to create a demo environment.
+
+The following steps are needed to create a demo environment:
+1. Create an Application: 
 
