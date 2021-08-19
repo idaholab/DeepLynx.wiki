@@ -40,14 +40,17 @@ In order to get DeepLynx set up in a local environment for development and testi
 ![image](uploads/e1d906d0399b1e4f890bf61035e5b64c/image.png)
      - Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `npm run mac:docker:postgres:run`).  
 8. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
+![image](uploads/0689b5b57871b80c9480ad6f4177c34a/image.png)
 9. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
-10. **optional** - DeepLynx ships with an experimental Admin Web GUI. Find information on how to install and configure that [here](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Admin-UI).
+![image](uploads/c04ddc5cfea2b77ffe47287d8c213700/image.png)
 
 **Installation Gotchas**
 
 * When running `npm run migrate` you should see some kind of output regardless of success or failure. If you see no output, but the program exits without errors do not assume the migrate ran correctly. Check your node version as silent errors of this type are generally present when running an unsupported node version.
+
 * If you're planning on uploading actual files you **must** have the `FILE_STORAGE_METHOD` set. If you're using the `filesystem` storage method, insure that you have also set `FILESYSTEM_STORAGE_DIRECTORY` and that it points to a directory that the DL instance has read/write permissions to.
 * You must provide a valid RSA private key to DeepLynx so that it can store encrypted information. DeepLynx will only error on those operations if you're missing the key, so you might not catch that until later.
+
 * If you are having difficulties authenticating in the Admin Web GUI - insure that you've setup the OAuth Application correctly and that the Admin Web GUI is configured correctly. Find more information [here](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Admin-UI).
 
 ### Verifying DeepLynx is working correctly
