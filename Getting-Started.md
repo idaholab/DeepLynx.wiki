@@ -41,7 +41,8 @@ In order to get DeepLynx set up in a local environment for development and testi
      - Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `npm run mac:docker:postgres:run`).  
 8. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
 ![image](uploads/0689b5b57871b80c9480ad6f4177c34a/image.png)
-9. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
+9. A private key file is required to start Deep Lynx. This file is used for various processes related to user management, data export, etc. A key file can be created by simply using the [OpenSSL](https://www.openssl.org/) library. A command such as `openssl genrsa -out private-key.key 2048` will create a private key that will be safely ignored by the `.gitignore`. After the private key file is created, please provide the path to it with the `ENCRYPTION_KEY_PATH` environment variable.  
+10. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
 ![image](uploads/c04ddc5cfea2b77ffe47287d8c213700/image.png)
 
 **Installation Gotchas**
