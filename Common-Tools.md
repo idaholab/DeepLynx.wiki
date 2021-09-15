@@ -4,7 +4,11 @@ Please follow any software installation guidelines your organization might have 
 
 ### [Postman](https://www.postman.com/)
 
-Postman "is an API platform for building and using APIs". Postman allows you to interact with Deep Lynx's HTTP server manually, without having to use the command line or the official web app. It is a powerful tool that will allow you to learn how Deep Lynx's HTTP server works, as well as build rapid prototypes of integrations. To make using Postman easy, we've also included a [Postman Collection](https://www.postman.com/) in the repository, which you can [download](https://www.postman.com/) and import into your local Postman.
+Postman "is an API platform for building and using APIs". Postman allows you to interact with Deep Lynx's HTTP server manually, without having to use the command line or the official web app. It is a powerful tool that will allow you to learn how Deep Lynx's HTTP server works, as well as build rapid prototypes of integrations. To use Postman with Deep Lynx, import a new collection from the `Core.swagger_collection.yaml` file.
+
+### [Stoplight Studio](https://stoplight.io/)
+
+Stoplight Studio is a tool for creating and editing OpenAPI (swagger) specifications. It allows you to easily see and modify API routes/paths and models (for modeling elements such as a request body or return). It provides a user-friendly view for making changes to the underlying OpenAPI document, but edits can also be made to the document directly and the tool makes it easy to find the section of the document you need and link elements across the document. It also calls out any errors or warnings in the document. Additionally, you can interact with the Deep Lynx HTTP server and perform API requests from the tool.
 
 ### [pgAdmin](https://www.pgadmin.org/)
 
