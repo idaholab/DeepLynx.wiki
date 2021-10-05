@@ -118,6 +118,3 @@ _Note: not all pages below function, they are being actively worked on and serve
 [installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Installation
 [admin_web_installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Administration-Web-App-Installation
 [gotchas]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Gotchas
-
-
-- [Sidebar](_sidebar)
