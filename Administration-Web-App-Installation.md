@@ -39,3 +39,5 @@ Verify that your `.env` file contains valid settings. To help you achieve this h
 
 8. Verify correct setup and deployment by going to 
 ![image](uploads/50390c2e2e0bcc21cb1eb7181f6b38a4/image.png)
+
+9. The next step would be establishing your ontology. https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-an-Ontology
