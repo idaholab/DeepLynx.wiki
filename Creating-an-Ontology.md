@@ -29,7 +29,7 @@ In api_documentation there is an up-to-date postman .json file you can use to im
 
 
 **Manually Creating an Ontology**
-If there isn't an ontology for the data structure you need, you can create your own ontology. The tool used as a standard would be Protege. 
+If there isn't an ontology for the data structure you need, you can create your own ontology. The tool used as a standard would be Protege. https://protege.stanford.edu/
 
 Creating an ontology in Deep Lynx requires knowing both how an ontology is described in Deep Lynx terms and the individual API calls needed to transform that description into a stored ontology. These steps will familiarize you with the steps and terms necessary to create an ontology ready to accept data. See the API documentation that's part of this repository for more information on the individual API calls, their required properties, and response bodies.
 
