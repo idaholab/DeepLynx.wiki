@@ -6,7 +6,7 @@ A container may be created from an existing ontology (.owl) file. If you previou
 
 ![image](uploads/2afb87944f47871dbc301e31a9caeebe/image.png)
 
-
+![image](uploads/0e01c4baacce7570bf3f9cba21185ddb/image.png)
 
 This functionality is also provided through an API endpoint /containers/import. Either a local file or URL pointing to a .owl file may be provided. Please note that if the URL is pointing to a file in GitHub, you must provide the link to the raw version of the file.
 
@@ -16,7 +16,8 @@ The ontology must be in a certain format to be properly parsed and stored in Dee
 
 Each class, relationship, and data property should have at most one definition annotation. It is expected that the obo:IAO_0000115 annotation is used for class definitions. Please open a GitHub issue if this will not work for your needs.
 Certain characters cannot be parsed correctly. A container import attempts to remove such characters, but please open a GitHub issue if you are unable to import the ontology file due to this sort of issue.
-Optional - Populating Deep Lynx with the DIAMOND Ontology
+
+**Example - Populating Deep Lynx with the DIAMOND Ontology**
 There is an active ontology used for nuclear applications that can serve as a functional example. This below example points to the raw version of the [DIAMOND ontology] https://raw.githubusercontent.com/idaholab/DIAMOND/master/diamond.owl
 
 In your .env you should be able to determine your end point. Following our configuration included in the repo it would be: localhost:8090/containers/import
@@ -24,6 +25,11 @@ In your .env you should be able to determine your end point. Following our confi
 A tool that would allow you to test your locally hosted install would be [Postman] https://www.postman.com/downloads/
 
 In api_documentation there is an up-to-date postman .json file you can use to import the collection to your local Postman. If you choose to use this the recommendation is to create an Environment and set the baseUrl environment.
+
+
+
+**Manually Creating an Ontology**
+If there isn't an ontology for the data structure you need, you can create your own ontology. The tool used as a standard would be Protege. 
 
 Creating an ontology in Deep Lynx requires knowing both how an ontology is described in Deep Lynx terms and the individual API calls needed to transform that description into a stored ontology. These steps will familiarize you with the steps and terms necessary to create an ontology ready to accept data. See the API documentation that's part of this repository for more information on the individual API calls, their required properties, and response bodies.
 
