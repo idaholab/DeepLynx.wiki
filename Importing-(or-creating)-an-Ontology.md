@@ -5,8 +5,8 @@ A container may be created from an existing ontology (.owl) file. This functiona
 The URL should be provided through a `path` parameter. Additionally, the `name` of the container to be created must be provided and a `description` may be provided as well. The description can be either a string of text or the XML element that should be interpreted as containing the description, such as `obo:IAO_0000115`.
 
 The ontology must be in a certain format to be properly parsed and stored in DeepLynx. Please adhere to the following guides:  
-* Each class, relationship, and data property should have at most one definition annotation. It is expected that the `obo:IAO_0000115` annotation is used for class definitions. Please open a GitHub issue if this will not work for your needs.
-* Certain characters cannot be parsed correctly. A container import attempts to remove such characters, but please open a GitHub issue if you are unable to import the ontology file due to this sort of issue.  
+* Each class, relationship, and data property should have at most one definition annotation. It is expected that the `obo:IAO_0000115` annotation is used for class definitions. Please open an Issue if this will not work for your needs.
+* Certain characters cannot be parsed correctly. A container import attempts to remove such characters, but please open an Issue if you are unable to import the ontology file due to this sort of issue.  
  
 ### *Example* - Populating DeepLynx with the DIAMOND Ontology
 There is an active ontology used for nuclear applications that can serve as a functional example. This below example points to the raw version of the <a href ="https://gitlab.software.inl.gov/b650/diamond/-/blob/master/diamond.owl">DIAMOND ontology</a>
