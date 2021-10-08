@@ -1,5 +1,3 @@
-Creating an ontology in DeepLynx requires knowing both how an ontology is described in DeepLynx terms and the individual API calls needed to transform that description into a stored ontology. These steps will familiarize you with the steps and terms necessary to create an ontology ready to accept data. See the API documentation that's part of this repository for more information on the individual API calls, their required properties, and response bodies.
-
 # Using an `.owl` file or URL.
 
 A container may be created from an existing ontology (.owl) file. This functionality is provided through an API endpoint `/containers/import`. Either a local file or URL pointing to a .owl file may be provided. Please note that if the URL is pointing to a file in GitHub, you must provide the link to the raw version of the file.
@@ -10,7 +8,7 @@ The ontology must be in a certain format to be properly parsed and stored in Dee
 * Each class, relationship, and data property should have at most one definition annotation. It is expected that the `obo:IAO_0000115` annotation is used for class definitions. Please open a GitHub issue if this will not work for your needs.
 * Certain characters cannot be parsed correctly. A container import attempts to remove such characters, but please open a GitHub issue if you are unable to import the ontology file due to this sort of issue.  
  
-### *Optional* - Populating DeepLynx with the DIAMOND Ontology
+### *Example* - Populating DeepLynx with the DIAMOND Ontology
 There is an active ontology used for nuclear applications that can serve as a functional example. This below example points to the raw version of the <a href ="https://gitlab.software.inl.gov/b650/diamond/-/blob/master/diamond.owl">DIAMOND ontology</a>
 In your .env you should be able to determine your end point. Following our configuration included in the repo it would be: localhost:8090/containers/import
 
@@ -21,6 +19,10 @@ In api_documentation there is an up-to-date postman .json file you can use to im
 
 
 # Manually Creating an Ontology
+Creating an ontology in DeepLynx requires knowing both how an ontology is described in DeepLynx terms and the individual API calls needed to transform that description into a stored ontology. These steps will familiarize you with the steps and terms necessary to create an ontology ready to accept data. See the API documentation that's part of this repository for more information on the individual API calls, their required properties, and response bodies. Below is walking through how the DeepLynx system goes about that as an example of the different processes used to import a ontology.
+
+Alternatively and likely easier for a new ontology is to download and use Protege. https://protege.stanford.edu/
+
 ### 1. Create a Container
 A Container is like a bucket - in DeepLynx it contains your ontology definitions as well as the data that you've ingested under that ontology. Containers have information about data sources, class mapping, user permissions, and more. A valid, active Container is required before a user can create an ontology, manage data sources, or ingest data. 
 
