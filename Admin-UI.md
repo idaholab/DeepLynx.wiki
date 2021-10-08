@@ -1,4 +1,4 @@
-DeepLynx ships with a self-contained administration and query UI in the form of a Vue Single Page Application (SPA). This application is **experimental** and is constantly undergoing changes. This does not constitute a feature full and complete environment, but rather a test bed for various functionalities of Deep Lynx. It is hoped however, that this admin UI will eventually become the client-facing front of Deep Lynx.
+DeepLynx ships with a self-contained administration and query UI in the form of a Vue Single Page Application (SPA). This application is **experimental** and is constantly undergoing changes. This does not constitute a feature full and complete environment, but rather a test bed for various functionalities of DeepLynx. It is hoped however, that this admin UI will eventually become the client-facing front of DeepLynx.
 
 ## Setting up the UI
 In order to run the UI some preliminary steps must be made
