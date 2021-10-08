@@ -4,19 +4,26 @@ You can create a Deep Lynx enabled application under your personal Deep Lynx acc
 
 ## Create a Deep Lynx Enabled Application
 1. Login to Deep Lynx (go to `{yourDeepLynxUrl}/` in your browser) and navigate to the Profile page (should be the page you see immediately after login)
+
 2. In the bottom right-hand corner click on "Applications", you will be redirected to a page listing all current applications you've created for integration into Deep Lynx.
+
 3. Click Create New and fill out the form on the subsequent page
+
 4. On successful creation you will be redirected back to the Application list page - but you should see a banner at the top of the page. That banner includes the ID and Secret for your newly created application. WRITE THEM DOWN as this is the only time you'll see that application's secret. There is NO WAY to retrieve an application's secret after this page.
+![image](uploads/0358b07950453c2c9e8e9b00e9486ea5/image.png)
 
 ## Setting up the UI
-1. Navigate to Admin Web App inside the main Deep Lynx repository.
+1. If running in an IDE, create a new terminal as the Application Web App is a separate app from the DeepLynx repository.
 
-2. Rename the `.env-sample` file to `.env`.
+2. Navigate to Admin Web App inside the main Deep Lynx repository.
 
-3. Once you have your application ID modify the UI's `.env` file (which you created by copying `.env-sample` so that the value of the variable `VUE_APP_DEEP_LYNX_APP_ID` is equal to your newly created application ID.
+3. Rename the `.env-sample` file to `.env`.
 
-4. Modify your `.env` file
+4. Once you have your application ID modify the UI's `.env` file (which you created by copying `.env-sample` so that the value of the variable `VUE_APP_DEEP_LYNX_APP_ID` is equal to your newly created application ID.
+
+5. Modify your `.env` file
 Verify that your `.env` file contains valid settings. To help you achieve this here are the required environment variables and a description.
+![image](uploads/f2a5cedfaec788d4d0d697387a1d9099/image.png)
 
 | | |
 |-------| ------|
@@ -26,6 +33,9 @@ Verify that your `.env` file contains valid settings. To help you achieve this h
 |`VUE_APP_DEEP_LYNX_APP_ID`| the application ID you received when registering the UI with your instance of Deep Lynx |
 
 
-5. Run `npm install`
+6. Run `npm install`
 
-6. Either build with `npm run build` and manually open the resulting file or use the built-in web server by using `npm run serve`
+7. Either build with `npm run build` and manually open the resulting file or use the built-in web server by using `npm run serve`
+
+8. Verify correct setup and deployment by going to 
+![image](uploads/50390c2e2e0bcc21cb1eb7181f6b38a4/image.png)
