@@ -1,6 +1,14 @@
 
 Using an .owl file or URL.
-A container may be created from an existing ontology (.owl) file. This functionality is provided through an API endpoint /containers/import. Either a local file or URL pointing to a .owl file may be provided. Please note that if the URL is pointing to a file in GitHub, you must provide the link to the raw version of the file.
+A container may be created from an existing ontology (.owl) file. If you previously completed installing the Admin GUI you may use that to import an the owl file. This is the recommended method of importing an ontology. 
+
+![image](uploads/bcb97888cfd0aeee28175bddff3f9a20/image.png)
+
+![image](uploads/2afb87944f47871dbc301e31a9caeebe/image.png)
+
+
+
+This functionality is also provided through an API endpoint /containers/import. Either a local file or URL pointing to a .owl file may be provided. Please note that if the URL is pointing to a file in GitHub, you must provide the link to the raw version of the file.
 
 The URL should be provided through a path parameter. Additionally, the name of the container to be created must be provided and a description may be provided as well. The description can be either a string of text or the XML element that should be interpreted as containing the description, such as obo:IAO_0000115.
 
