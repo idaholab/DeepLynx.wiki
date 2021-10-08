@@ -26,7 +26,7 @@
 _Note: not all pages below function, they are being actively worked on and serve as a roadmap currently._
 
 
-## What is DeepLynx?
+## What is DeepLynx
 * [Home][home]
 * [How Data Warehouses Work][how_datawarehouses_work]
 * [DeepLynx Ecosystem](DeepLynx-Ecosystem)
