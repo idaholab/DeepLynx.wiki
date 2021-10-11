@@ -11,16 +11,16 @@
 ## Building Deep Lynx Apps
 * [Creating a DeepLynx App](Creating-a-DeepLynx-App)
 * [Authentication with DeepLynx](Authenticating-with-DeepLynx-Apps)
-* [Generating and Using API Keys][api_keys]
+* [Generating and Using API Keys](Generating-and-Using-API-Keys)
 * [Creating Test Data](Creating-Test-Data)
 
 ## How To
-* [Creating an Ontology][ontology]
-* [Ingesting Data][ingest]
-* [Exporting Data][exporting]
-* [Querying Data][querying]
-* [Uploading Files][files]
-* [Creating and Listening to Events][events]
+* [Creating an Ontology](Creating-an-Ontology)
+* [Ingesting Data](How-to-Ingest-Data)
+* [Exporting Data](Exporting-Data)
+* [Querying Data](Querying-Data)
+* [Uploading Files](Uploading-Files)
+* [Creating and Listening to Events](Creating-and-Listening-to-Events)
 
 # WIKI UNDER-CONSTRUCTION
 _Note: not all pages below function, they are being actively worked on and serve as a roadmap currently._
