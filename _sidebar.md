@@ -55,14 +55,13 @@ Sections marked with ! are in progress.
  - ! [Services](Services)
  - ! [Tests](Tests)
 #### Data Access Layer
- - ! [Migrations][#]
- - ! [Repository Pattern][#]
- - ! [Data Mapper Pattern][#]
- - ! [Adding New Data Structures and Storage][#]
+ - ! [Migrations](Migrations)
+ - ! [Repository Pattern](Repository-Pattern)
+ - ! [Data Mapper Pattern](Data Mapper Pattern)
+ - ! [Adding New Data Structures and Storage](Adding New Data Structures and Storage)
 #### GraphQL
- - [Overview][#]
+ - [GraphQL Overview](GraphQL-Overview)
 #### HTTP Server
- - ! [Common Tools][#]
- - ! [Functionality and Pages][#]
+ - ! [Functionality and Pages](Functionality-and-Pages)
 ####Development Process
- - ! [Testing][#]
+ - ! [Testing](Testing)
