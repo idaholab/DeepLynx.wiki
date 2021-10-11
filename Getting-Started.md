@@ -77,3 +77,4 @@ The following steps are needed to create a demo environment:
 1. [Create an Application](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-a-DeepLynx-App) 
 2. [Setup Admin GUI](Admin-UI)
 3. [Load the DIAMOND Ontology](Creating-an-Ontology)
+4. [Creating Test Data](Creating-Test-Data)
