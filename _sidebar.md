@@ -30,6 +30,8 @@ Sections marked with ! are in progress.
 ### DeepLynx and Data
  * [Creating an Ontology](Creating-an-Ontology)
  * [Create a Data Source](Create-a-Data-Source)
+ * [Upload Data to Standard Source](Upload-Data-to-Standard-Source)
+ * [Upload Data to HTTP Polling Source](Upload-Data-to-HTTP-Polling-Source)
  * [Exporting Data](Exporting-Data)
  * [Querying Data](Querying-Data)
  * [Uploading Files](Uploading-Files)
