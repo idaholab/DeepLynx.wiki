@@ -3,7 +3,7 @@ Sections marked with ! are in progress.
  * [Home](Home)
 
 ## DeepLynx Overview
- - * [Getting Started](Getting-Started)  
+ * [Getting Started](Getting-Started)  
  - ! [How Data Warehouses Work](How-Data-Warehouses-Work)
  - ! [Deep Lynx Requirements](Deep-Lynx-Requirements)
  - ! [Deep Lynx Installation](Deep-Lynx-Installation)
@@ -41,19 +41,19 @@ Sections marked with ! are in progress.
 
 ## DeepLynx Development and Collaboration
 ### Developer Overview
- * [documentation_structure]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Documentation-Structure
+ * [Documentation Structure](Documentation-Structure)
  * [Common Tools](Common-Tools)
- * [collab]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Collaboration-Guidelines
+ * [Collaboration-Guidelines] (Collaboration-Guidelines)
 
 ### Project Structure and Patterns
 
-* [Domain Object Pattern][#]
-* [src/access_management][#]
-* [src/data_warehouse][#]
-* [src/event_system][#]
-* [src/http_server][#]
-* [src/services][#]
-* [src/tests][#]
+ - ! [Domain Object Pattern][#]
+ - ! [src/access_management][#]
+ - ! [src/data_warehouse][#]
+ - ! [src/event_system][#]
+ - ! [src/http_server][#]
+ - ! [src/services][#]
+ - ! [src/tests][#]
 ### Data Access Layer
  - ! [Migrations][#]
  - ! [Repository Pattern][#]
