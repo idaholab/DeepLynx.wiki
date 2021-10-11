@@ -3,17 +3,23 @@ Sections marked with ! are in progress.
  * [Home](Home)
 
 ## DeepLynx Overview
-
+ - * [Getting Started](Getting-Started)  
+ - ! [how_datawarehouses_work]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/How-Data-Warehouses-Work
  - ! [Deep Lynx Requirements](Deep-Lynx-Requirements)
  - ! [Deep Lynx Installation](Deep-Lynx-Installation)
- - ! [Administration Web App Installation](Administration-Web-App-Installation)
  - ! [Gotchas](Gotchas)
  - ! [Testing][#]
  - ! [April 2021 Refactor](April-2021-Refactor-of-Deep-Lynx)
  - ! [Newsletters](Newsletters)
+ - ! [dl_ecosystem]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Ecosystem
+
+## DeepLynx Administration GUI Application
+ - ! [Administration Web App Installation](Administration-Web-App-Installation)
+ - ! [Requirements][#]
+ - ! [Installation and Setup][#]
 
 ## Integrating with DeepLynx
- * [Getting Started](Getting-Started) 
+
  * [Creating a DeepLynx App](Creating-a-DeepLynx-App)
  * [Authentication](Authentication)
  * [Authentication with DeepLynx](Authenticating-with-DeepLynx-Apps)
@@ -21,6 +27,7 @@ Sections marked with ! are in progress.
  * [Admin Web GUI](Admin-UI)
  * [Generating and Using API Keys](Generating-and-Using-API-Keys)
  ! [Casbin & RBACD](Authorization)
+ ! [GraphQL][#]
 
 ## DeepLynx and Data
  * [Creating an Ontology](Creating-an-Ontology)
@@ -35,8 +42,13 @@ Sections marked with ! are in progress.
  ! [Listening to Events][#]
 
 ## DeepLynx Development and Collaboration
+### Developer Overview
+* [documentation_structure]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Documentation-Structure
+* [Common Tools](Common-Tools)
+* [collab]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Collaboration-Guidelines
+
 ### Project Structure and Patterns
-* [Common Tools][common_tools]
+
 * [Domain Object Pattern][#]
 * [src/access_management][#]
 * [src/data_warehouse][#]
@@ -45,36 +57,12 @@ Sections marked with ! are in progress.
 * [src/services][#]
 * [src/tests][#]
 ### Data Access Layer
-* [Migrations][#]
-* [Repository Pattern][#]
-* [Data Mapper Pattern][#]
-* [Adding New Data Structures and Storage][#]
+ - ! [Migrations][#]
+ - ! [Repository Pattern][#]
+ - ! [Data Mapper Pattern][#]
+ - ! [Adding New Data Structures and Storage][#]
 ### GraphQL
+ - [Overview][#]
 ### HTTP Server
-* [Common Tools][#]
-* [Functionality and Pages][#]
- - ! [Common Tools](Common-Tools)
-
-## Interacting With DeepLynx
-#### REST API
-* [GraphQL][#]
-* [Creating an Ontology][ontology]
-* [Ingesting Data][ingest]
-* [Exporting Data][exporting]
-* [Querying Data][querying]
-* [Uploading Files][files]
-* [Creating and Listening to Events][events]
-#### Administration Web App
-* [Requirements][#]
-* [Installation and Setup][#]
-
-[#]:#
-[what_is_dl]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Home
-[how_datawarehouses_work]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/How-Data-Warehouses-Work
-[dl_ecosystem]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Ecosystem
-[documentation_structure]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Documentation-Structure
-[collab]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Collaboration-Guidelines
-[common_tools]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Common-Tools
-[reqs]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Requirements
-[installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Installation
-[admin_web_installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Administration-Web-App-Installation
+ - ! [Common Tools][#]
+ - ! [Functionality and Pages][#]
