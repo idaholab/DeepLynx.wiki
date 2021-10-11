@@ -14,13 +14,26 @@ In order to process data, you must first tell DeepLynx where and how to retrieve
 
 In order to create a Data Source, you must POST information to the `containers/:id/import/datasources` endpoint. Each method below will contain a sample payload. API documentation included in the project also contains sample payloads.
 
-There are four Data Sources available at time of writing: Standard, Jazz, Aveva, and HTTP.
+There are four Data Sources available at time of writing: Standard, HTTP Poller, Jazz, and Aveva.
 
 
 ![image](uploads/8f5759bab8e56991424ca76ac7a6e80d/image.png)
 
 
-**HTTP**: This Data Source allows the user to specify an HTTP endpoint and any authentication method needed to access it (currently Basic Authentication and Bearer Token methods supported). The HTTP data source, once created, will poll the provided HTTP endpoint at a configured interval, with each poll including a query parameter stating the last time a successful poll was executed.  HTTP expects that the response payload be an array of JSON objects. 
+
+
+**Standard**: This data source allows a user to upload JSON metadata directly to DeepLynx. After data source creation you can use the endpoint containers/:id/import/datasources/:id/imports to upload data. This adapter expects data to be an array of JSON objects, a JSON file, or a .csv file.
+
+Here is an example: 
+```
+{
+    "adapter_type":"manual",
+    "name": "Testing",
+    "active": true,
+}
+```
+
+**HTTP Poller**: This Data Source allows the user to specify an HTTP endpoint and any authentication method needed to access it (currently Basic Authentication and Bearer Token methods supported). The HTTP data source, once created, will poll the provided HTTP endpoint at a configured interval, with each poll including a query parameter stating the last time a successful poll was executed.  HTTP expects that the response payload be an array of JSON objects. 
 Here is an example:
 ```
 {
@@ -35,17 +48,6 @@ Here is an example:
         "password": "test",
         "data_type": "json" // or "csv"
     }
-}
-```
-
-**Manual**: This data source allows a user to upload JSON metadata directly to DeepLynx. After data source creation you can use the endpoint containers/:id/import/datasources/:id/imports to upload data. This adapter expects data to be an array of JSON objects, a JSON file, or a .csv file.
-
-Here is an example: 
-```
-{
-    "adapter_type":"manual",
-    "name": "Testing",
-    "active": true,
 }
 ```
 
