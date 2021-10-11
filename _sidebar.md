@@ -31,15 +31,15 @@ _Note: not all pages below function, they are being actively worked on and serve
 * [DeepLynx Ecosystem](DeepLynx-Ecosystem)
 * [Documentation Structure](Documentation-Structure)
 * [Collaboration Guidelines][collab]
-* [Version History][versionHistory]
-* [Newsletters][newsletters]
+* [Version History](Version-History)
+* [Newsletters](Newsletters)
 
 ---------
 
 ## Developing DeepLynx
-* [Common Tools][common_tools]
-* [Requirements][reqs]
-* [Installation][installation]
+* [Common Tools](Common-Tools)
+* [Deep Lynx Requirements](Deep-Lynx-Requirements)
+* [Deep Lynx Installation](Deep-Lynx-Installation)
 * [Administration Web App Installation][admin_web_installation]
 * [Gotchas][gotchas]
 * [Testing][#]
