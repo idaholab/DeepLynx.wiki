@@ -3,9 +3,9 @@
 ## General
 * [Home](Home)
 * [Getting Started](Getting-Started)
-* [Authentication][authentication]
-* [Authorization][authorization]
-* [Admin Web GUI][admin_ui]
+* [Authentication](Authentication)
+* [Authorization](Authorization)
+* [Admin Web GUI](Admin-UI)
 
 
 ## Building Deep Lynx Apps
