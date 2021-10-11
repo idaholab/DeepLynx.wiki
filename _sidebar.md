@@ -1,8 +1,8 @@
 # CURRENT WIKI
 
 ## General
-* [Home][home]
-* [Getting Started][gettingStarted]
+* [Home](Home)
+* [Getting Started](Getting-Started)
 * [Authentication][authentication]
 * [Authorization][authorization]
 * [Admin Web GUI][admin_ui]
