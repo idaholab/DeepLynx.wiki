@@ -2,7 +2,6 @@
 
 ## General
 * [Home][home]
-* [Version History][versionHistory]
 * [Getting Started][gettingStarted]
 * [Authentication][authentication]
 * [Authorization][authorization]
