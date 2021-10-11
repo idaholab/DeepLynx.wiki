@@ -12,7 +12,7 @@ Sections marked with ! are in progress.
  - ! [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
 
 ### DeepLynx Administration GUI Application
- - ! [Administration Web App Installation](Administration-Web-App-Installation)
+ - [Administration Web App Installation](Administration-Web-App-Installation)
  - ! [Requirements](Requirements)
  - ! [Installation and Setup](Installation-and-Setup)
 
@@ -63,5 +63,6 @@ Sections marked with ! are in progress.
  - [GraphQL Overview](GraphQL-Overview)
 #### HTTP Server
  - ! [Functionality and Pages](Functionality-and-Pages)
+
 ####Development Process
  - ! [Testing](Testing)
