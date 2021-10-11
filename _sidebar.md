@@ -2,7 +2,7 @@
 Sections marked with ! are in progress.
  * [Home](Home)
 
-## DeepLynx Overview
+### DeepLynx Overview
  * [Getting Started](Getting-Started)  
  - ! [How Data Warehouses Work](How-Data-Warehouses-Work)
  - ! [Deep Lynx Requirements](Deep-Lynx-Requirements)
@@ -11,12 +11,12 @@ Sections marked with ! are in progress.
  - ! [Newsletters](Newsletters)
  - ! [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
 
-## DeepLynx Administration GUI Application
+### DeepLynx Administration GUI Application
  - ! [Administration Web App Installation](Administration-Web-App-Installation)
- - ! [Requirements][#]
- - ! [Installation and Setup][#]
+ - ! [Requirements](Requirements)
+ - ! [Installation and Setup](Installation-and-Setup)
 
-## Integrating with DeepLynx
+### Integrating with DeepLynx
 
  * [Creating a DeepLynx App](Creating-a-DeepLynx-App)
  * [Authentication](Authentication)
@@ -25,9 +25,9 @@ Sections marked with ! are in progress.
  * [Admin Web GUI](Admin-UI)
  * [Generating and Using API Keys](Generating-and-Using-API-Keys)
  - ! [Casbin & RBACD](Authorization)
- - ! [GraphQL][#]
+ - ! [GraphQL](GraphQL)
 
-## DeepLynx and Data
+### DeepLynx and Data
  * [Creating an Ontology](Creating-an-Ontology)
  * [Ingesting Data](How-to-Ingest-Data)
  * [Exporting Data](Exporting-Data)
@@ -39,13 +39,13 @@ Sections marked with ! are in progress.
  - ! [Creating Custom Data Sources][#]
  - ! [Listening to Events][#]
 
-## DeepLynx Development and Collaboration
-### Developer Overview
+### DeepLynx Development and Collaboration
+#### Developer Overview
  * [Documentation Structure](Documentation-Structure)
  * [Common Tools](Common-Tools)
  * [Collaboration-Guidelines] (Collaboration-Guidelines)
 
-### Project Structure and Patterns
+#### Project Structure and Patterns
 
  - ! [Domain Object Pattern][#]
  - ! [src/access_management][#]
@@ -54,15 +54,15 @@ Sections marked with ! are in progress.
  - ! [src/http_server][#]
  - ! [src/services][#]
  - ! [src/tests][#]
-### Data Access Layer
+#### Data Access Layer
  - ! [Migrations][#]
  - ! [Repository Pattern][#]
  - ! [Data Mapper Pattern][#]
  - ! [Adding New Data Structures and Storage][#]
-### GraphQL
+#### GraphQL
  - [Overview][#]
-### HTTP Server
+#### HTTP Server
  - ! [Common Tools][#]
  - ! [Functionality and Pages][#]
-###Development Process
+####Development Process
  - ! [Testing][#]
