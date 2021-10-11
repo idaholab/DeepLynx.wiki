@@ -3,20 +3,13 @@ Sections marked with ! are in progress.
  * [Home](Home)
 
 ## Developing DeepLynx
- ! [Common Tools](Common-Tools)
-
- ! [Deep Lynx Requirements](Deep-Lynx-Requirements)
-
- ! [Deep Lynx Installation](Deep-Lynx-Installation)
-
- ! [Administration Web App Installation](Administration-Web-App-Installation)
-
- ! [Gotchas](Gotchas)
-
- ! [Testing][#]
-
- ! [April 2021 Refactor](April-2021-Refactor-of-Deep-Lynx)
-
+ - ! [Common Tools](Common-Tools)
+ - ! [Deep Lynx Requirements](Deep-Lynx-Requirements)
+ - ! [Deep Lynx Installation](Deep-Lynx-Installation)
+ - ! [Administration Web App Installation](Administration-Web-App-Installation)
+ - ! [Gotchas](Gotchas)
+ - ! [Testing][#]
+ - ! [April 2021 Refactor](April-2021-Refactor-of-Deep-Lynx)
 
 
 ## Integrating with DeepLynx
