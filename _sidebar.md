@@ -19,7 +19,7 @@ Sections marked with ! are in progress.
 ### Integrating with DeepLynx
 
  * [Creating a DeepLynx App](Creating-a-DeepLynx-App)
- * [Authentication](Authentication)
+ * [Authentication Methods](Authentication-Methods)
  * [Authentication with DeepLynx](Authenticating-with-DeepLynx-Apps)
  * [Authorization](Authorization)
  * [Admin Web GUI](Admin-UI)
