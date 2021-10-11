@@ -13,6 +13,7 @@
 * [Creating a DeepLynx App](Creating-a-DeepLynx-App)
 * [Authentication with DeepLynx](Authenticating-with-DeepLynx-Apps)
 * [Generating and Using API Keys][api_keys]
+* [Creating Test Data][Creating-Test-Data]
 
 ## How To
 * [Creating an Ontology][ontology]
