@@ -26,6 +26,10 @@ There are four Data Sources available at time of writing: Standard, HTTP Poller,
 **Standard**: This data source allows a user to upload JSON metadata directly to DeepLynx. After data source creation you can use the endpoint containers/:id/import/datasources/:id/imports to upload data. This adapter expects data to be an array of JSON objects, a JSON file, or a .csv file.
 
 Here is an example: 
+
+
+![image](uploads/ccca2359efd221534ea79778a54d79cb/image.png)
+
 ```
 {
     "adapter_type":"manual",
