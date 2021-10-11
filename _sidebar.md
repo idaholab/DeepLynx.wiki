@@ -23,7 +23,7 @@ Sections marked with ! are in progress.
  * [Authentication with DeepLynx](Authenticating-with-DeepLynx-Apps)
  * [Authorization](Authorization)
  * [Admin Web GUI](Admin-UI)
- * [Generating and Using API Keys](Generating-and-Using-API-Keys)
+ * [Generating and Using API Keys for Tokens](Generating-and-Using-API-Keys-Token)
  - ! [Casbin & RBACD](Authorization)
  - ! [GraphQL](GraphQL)
 
