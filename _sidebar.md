@@ -34,6 +34,7 @@ Sections marked with ! are in progress.
  - ! [Upload Data to HTTP Polling Source](Upload-Data-to-HTTP-Polling-Source)
  - ! [Upload Data to Jazz Source](Upload-Data-to-Jazz-Source)
  - ! [Upload Data to AVEVA Source](Upload-Data-to-AVEVA-Source)
+ * [Type Mapping](Type-Mapping)
  * [Exporting Data](Exporting-Data)
  * [Querying Data](Querying-Data)
  * [Uploading Files](Uploading-Files)
