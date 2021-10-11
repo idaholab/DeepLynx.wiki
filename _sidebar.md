@@ -35,25 +35,25 @@ Sections marked with ! are in progress.
  * [Uploading Files](Uploading-Files)
  * [Creating and Listening to Events](Creating-and-Listening-to-Events)
  * [Creating Test Data](Creating-Test-Data)
- - ! [Getting Data Into DeepLynx][#]
- - ! [Creating Custom Data Sources][#]
- - ! [Listening to Events][#]
+ - ! [Getting Data Into DeepLynx](Getting-Data-Into-DeepLynx)
+ - ! [Creating Custom Data Sources](Creating-Custom-Data-Sources)
+ - ! [Listening to Events](Listening to Events)
 
 ### DeepLynx Development and Collaboration
 #### Developer Overview
  * [Documentation Structure](Documentation-Structure)
  * [Common Tools](Common-Tools)
- * [Collaboration-Guidelines] (Collaboration-Guidelines)
+ * [Collaboration-Guidelines](Collaboration-Guidelines)
 
 #### Project Structure and Patterns
 
- - ! [Domain Object Pattern][#]
- - ! [src/access_management][#]
- - ! [src/data_warehouse][#]
- - ! [src/event_system][#]
- - ! [src/http_server][#]
- - ! [src/services][#]
- - ! [src/tests][#]
+ - ! [Domain Object Pattern](Domain Object-Pattern)
+ - ! [Access Management](Access-Management)
+ - ! [Data-Warehouse](Data-Warehouse)
+ - ! [Event System](Event-System)
+ - ! [HTTP Server](HTTP-Server)
+ - ! [Services](Services)
+ - ! [Tests](Tests)
 #### Data Access Layer
  - ! [Migrations][#]
  - ! [Repository Pattern][#]
