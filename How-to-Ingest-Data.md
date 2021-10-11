@@ -38,6 +38,9 @@ Here is an example:
 }
 ```
 
+![image](uploads/e56d636ac4ac833e8c2d6d48189a90a0/image.png)
+
+
 **HTTP Poller**: This Data Source allows the user to specify an HTTP endpoint and any authentication method needed to access it (currently Basic Authentication and Bearer Token methods supported). The HTTP data source, once created, will poll the provided HTTP endpoint at a configured interval, with each poll including a query parameter stating the last time a successful poll was executed.  HTTP expects that the response payload be an array of JSON objects. 
 Here is an example:
 ```
