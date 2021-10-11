@@ -10,7 +10,7 @@ Sections marked with ! are in progress.
  - ! [Gotchas](Gotchas)
  - ! [Testing][#]
  - ! [April 2021 Refactor](April-2021-Refactor-of-Deep-Lynx)
-
+ - ! [Newsletters](Newsletters)
 
 ## Integrating with DeepLynx
  * [Getting Started](Getting-Started) 
@@ -36,6 +36,7 @@ Sections marked with ! are in progress.
 
 ## DeepLynx Development and Collaboration
 ### Project Structure and Patterns
+* [Common Tools][common_tools]
 * [Domain Object Pattern][#]
 * [src/access_management][#]
 * [src/data_warehouse][#]
@@ -56,7 +57,6 @@ Sections marked with ! are in progress.
 
 ## Interacting With DeepLynx
 #### REST API
-* [Common Tools][common_tools]
 * [GraphQL][#]
 * [Creating an Ontology][ontology]
 * [Ingesting Data][ingest]
@@ -78,5 +78,3 @@ Sections marked with ! are in progress.
 [reqs]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Requirements
 [installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Deep-Lynx-Installation
 [admin_web_installation]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Administration-Web-App-Installation
-[gotchas]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Gotchas
-[newsletters]:https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Newsletters
