@@ -29,7 +29,7 @@ Sections marked with ! are in progress.
 
 ### DeepLynx and Data
  * [Creating an Ontology](Creating-an-Ontology)
- * [Ingesting Data](How-to-Ingest-Data)
+ * [Create a Data Source](Create-a-Data-Source)
  * [Exporting Data](Exporting-Data)
  * [Querying Data](Querying-Data)
  * [Uploading Files](Uploading-Files)
