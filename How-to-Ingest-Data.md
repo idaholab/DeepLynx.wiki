@@ -1,6 +1,9 @@
 **How to ingest and process data using DeepLynx**  
   
-Requirements to get started: This guide assumes you know how to create a container and upload or create your own ontology using Metatypes, Metatype Keys, and Metatype Relationships. This guide also assumes basic knowledge of HTTP and REST APIs and that the user has access to the schema of the DeepLynx database.  
+This guide assumes you have:
+1. Created a container 
+2. Upload or created your own ontology.
+3. Set up the Metatypes, Metatype Keys, and Metatype Relationships. This guide also assumes basic knowledge of HTTP and REST APIs and that the user has access to the schema of the DeepLynx database.  
   
 Note on naming conventions: DeepLynx stores the names for metatypes, metatype relationships, and relationship pairs directly as submitted via an ontology. However, underscores are used to replace spaces in the property names of metatype keys to create snake case (e.g. `manufacturer_name`). If you are defining the data structure of an application, it may be useful to keep in mind that the properties of nodes and edges will be returned in this format.  
   
@@ -18,8 +21,6 @@ There are four Data Sources available at time of writing: Standard, HTTP Poller,
 
 
 ![image](uploads/8f5759bab8e56991424ca76ac7a6e80d/image.png)
-
-
 
 
 **Standard**: This data source allows a user to upload JSON metadata directly to DeepLynx. After data source creation you can use the endpoint containers/:id/import/datasources/:id/imports to upload data. This adapter expects data to be an array of JSON objects, a JSON file, or a .csv file.
@@ -52,10 +53,13 @@ Here is an example:
 ```
 
 ### 2. Allow Data Source to import data or upload manually.
+A Standard data Source, you must use the appropriate endpoint to upload your data into DeepLynx.
 
-Now that a Data Source has been created, you can upload data into DeepLynx. In the case of the HTTP Data Source, you need only wait for the system to automatically poll the configured endpoint and load the data. In the case of a manual Data Source, you must use the appropriate endpoint to upload your data into DeepLynx.
+In the case of the HTTP Data Source, you need only wait for the system to automatically poll the configured endpoint and load the data. 
 
-Once data has been uploaded it is stored as an Import in the “imports” table. Each Import contains the data, status, and data source that data belongs to. Data is stored in a column prefixed by the data type – e.g. json_data or csv_data. 
+Once data has been uploaded it is stored as an Import in the “imports” table. 
+
+Each Import contains the data, status, and data source that data belongs to. Data is stored in a column prefixed by the data type – e.g. json_data or csv_data. 
 
 Once an Import has been created and the data stored, automated processes will parse the original data payload into individual data chunks. Each chunk is stored in the “data_staging” table as a JSON object. In order to process non-JSON data, a processor should be created that is called when an Import is converted from single record to data chunks and inserted into “data_staging”. 
 
