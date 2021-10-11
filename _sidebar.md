@@ -1,9 +1,9 @@
-# DEEPLYNX WIKI
+# DeepLynx Wiki
 Sections marked with ! are in progress.
  * [Home](Home)
 
-## Developing DeepLynx
- - ! [Common Tools](Common-Tools)
+## DeepLynx Overview
+
  - ! [Deep Lynx Requirements](Deep-Lynx-Requirements)
  - ! [Deep Lynx Installation](Deep-Lynx-Installation)
  - ! [Administration Web App Installation](Administration-Web-App-Installation)
@@ -52,6 +52,7 @@ Sections marked with ! are in progress.
 ### HTTP Server
 * [Common Tools][#]
 * [Functionality and Pages][#]
+ - ! [Common Tools](Common-Tools)
 
 ## Interacting With DeepLynx
 #### REST API
