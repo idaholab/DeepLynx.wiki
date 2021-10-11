@@ -45,7 +45,7 @@ _Note: not all pages below function, they are being actively worked on and serve
 * [Testing][#]
 * [April 2021 Refactor](April-2021-Refactor-of-Deep-Lynx)
 #### Authentication
-* [App Authentication](Authorization)
+* [Authenticating with DeepLynx Apps](Authenticating-with-DeepLynx-Apps)
 #### Authorization
 * [Casbin & RBACD](Authorization)
 #### Project Structure and Patterns
