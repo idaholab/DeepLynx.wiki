@@ -27,10 +27,9 @@ _Note: not all pages below function, they are being actively worked on and serve
 
 
 ## What is DeepLynx
-* [Home][home]
-* [How Data Warehouses Work][how_datawarehouses_work]
+* [How Data Warehouses Work](How-Data-Warehouses-Work)
 * [DeepLynx Ecosystem](DeepLynx-Ecosystem)
-* [Documentation Structure][documentation_structure]
+* [Documentation Structure](Documentation-Structure)
 * [Collaboration Guidelines][collab]
 * [Version History][versionHistory]
 * [Newsletters][newsletters]
@@ -46,7 +45,6 @@ _Note: not all pages below function, they are being actively worked on and serve
 * [Testing][#]
 * [April 2021 Refactor][refactor]
 #### Authentication
-* [Generating and Using API Keys][api_keys]
 * [App Authentication][authentication]
 #### Authorization
 * [Casbin & RBACD][authorization]
@@ -67,7 +65,6 @@ _Note: not all pages below function, they are being actively worked on and serve
 #### HTTP Server
 * [Common Tools][#]
 * [Functionality and Pages][#]
-* [Generating and using API Keys][api_keys]
 
 ---------
 
