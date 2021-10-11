@@ -40,14 +40,14 @@ _Note: not all pages below function, they are being actively worked on and serve
 * [Common Tools](Common-Tools)
 * [Deep Lynx Requirements](Deep-Lynx-Requirements)
 * [Deep Lynx Installation](Deep-Lynx-Installation)
-* [Administration Web App Installation][admin_web_installation]
-* [Gotchas][gotchas]
+* [Administration Web App Installation](Administration-Web-App-Installation)
+* [Gotchas](Gotchas)
 * [Testing][#]
-* [April 2021 Refactor][refactor]
+* [April 2021 Refactor](April-2021-Refactor-of-Deep-Lynx)
 #### Authentication
-* [App Authentication][authentication]
+* [App Authentication](Authorization)
 #### Authorization
-* [Casbin & RBACD][authorization]
+* [Casbin & RBACD](Authorization)
 #### Project Structure and Patterns
 * [Domain Object Pattern][#]
 * [src/access_management][#]
