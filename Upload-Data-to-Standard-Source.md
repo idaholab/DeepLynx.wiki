@@ -26,6 +26,9 @@ In order to do so there are a few steps:
 4. Metatype ID is how it will be mapped into the ontology. In this case I want a ElectricMeter item. There currently exists no way to get metatype ID out of the Admin GUI
 
 
+![image](uploads/359e3613205f60a880a0395d9a4dcf05/image.png)
+
+
 ![image](uploads/e7cb4ba67c1506525b595d76ce7c48d4/image.png)
  
 
