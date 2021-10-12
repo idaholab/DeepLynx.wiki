@@ -31,6 +31,7 @@ Sections marked with ! are in progress.
  * [Creating an Ontology](Creating-an-Ontology)
  * [Create a Data Source](Create-a-Data-Source)
  * [Using Standard Source and Test Node](Using-Standard-Source-and-Test-Node)
+ * [Creating an Edge](Creating-an-Edge)
  - ! [Upload Data to HTTP Polling Source](Upload-Data-to-HTTP-Polling-Source)
  - ! [Upload Data to Jazz Source](Upload-Data-to-Jazz-Source)
  - ! [Upload Data to AVEVA Source](Upload-Data-to-AVEVA-Source)
