@@ -1,5 +1,9 @@
 A Standard data Source, you must use the appropriate endpoint to upload your data into DeepLynx.
 
+![image](uploads/9fea6f14f4ecde606b5cc44e68a9c5d9/image.png)
+
+You will need to fill out a body like below which creates a Sensor with a foreign key of fk_01, a primary key of sensor_01
+
 Once data has been uploaded it is stored as an Import in the “imports” table. 
 
 Each Import contains the data, status, and data source that data belongs to. Data is stored in a column prefixed by the data type – e.g. json_data or csv_data. 
