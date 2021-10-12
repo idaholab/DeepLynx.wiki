@@ -23,7 +23,7 @@ In order to do so there are a few steps:
 
 3. Data Source ID is the uuid of the data source in this case it is our Standard data source.
 
-![image](uploads/6417dd0bfcf0946a590c18e078f7f0a5/image.png)
+![image](uploads/76a6af19dbd1c8c2c1bba2629a24e714/image.png)
 
 
 4. Metatype ID is how it will be mapped into the ontology. In this case I want a ElectricMeter item. There currently exists no way to get metatype ID out of the Admin GUI
@@ -35,8 +35,15 @@ In order to do so there are a few steps:
 ![image](uploads/e7cb4ba67c1506525b595d76ce7c48d4/image.png)
  
 
+5. Next it is time to actually create a node.  
 
-Once data has been uploaded it is stored as an Import in the “imports” table. 
+
+![image](uploads/30db75b51ff6fe12363e59f6edc74ba0/image.png)
+
+
+6. Lets confirm that a node now exists
+
+7. Finally, once data has been uploaded it is stored as an Import in the “imports” table. 
 
 Each Import contains the data, status, and data source that data belongs to. Data is stored in a column prefixed by the data type – e.g. json_data or csv_data. 
 
