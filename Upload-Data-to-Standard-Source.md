@@ -2,7 +2,7 @@ A Standard data Source, you must use the appropriate endpoint to upload your dat
 
 ![image](uploads/9fea6f14f4ecde606b5cc44e68a9c5d9/image.png)
 
- ou will need to fill out a body like below which creates a Sensor with a foreign key of fk_01, a primary key of sensor_01
+To insert data there is a need to fill out a body like below which creates a Sensor with a foreign key of fk_01, a primary key of sensor_01
 
 {
     "container_id": "5a84e497-92f8-49c7-87be-2bdbd20e6ac3",
