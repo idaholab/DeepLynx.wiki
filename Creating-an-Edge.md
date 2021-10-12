@@ -24,6 +24,8 @@ The ontology itself can be modified, in this case updating DIAMOND, or a metatyp
 ![image](uploads/3fd959b47cd48bdd6f48509e0d9b315f/image.png)'
 
 
+![image](uploads/1bb215b41070bf19e2556eb955839576/image.png)
 
+4. Now we create the edge between one of our Electric Meter nodes and one of our MeasurementEntry nodes
 
-3. 
+ 
