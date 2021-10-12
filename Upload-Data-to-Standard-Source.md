@@ -21,7 +21,10 @@ In order to do so there are a few steps:
 
 2. The original data ID is simply whatever the key in your original system would be for the record. In this test case there is no originator system.
 
-3. Data Source ID is what it will be identified as in DeepLynx
+3. Data Source ID is the uuid of the data source in this case it is our Standard data source.
+
+![image](uploads/6417dd0bfcf0946a590c18e078f7f0a5/image.png)
+
 
 4. Metatype ID is how it will be mapped into the ontology. In this case I want a ElectricMeter item. There currently exists no way to get metatype ID out of the Admin GUI
 
