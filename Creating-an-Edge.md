@@ -11,7 +11,11 @@ The ontology itself can be modified, in this case updating DIAMOND, or a metatyp
 
 2. Second is to create a relationship type.
 
+
 ![image](uploads/383a1d9ee659ca5d531604f92fedca87/image.png)
+
+
+![image](uploads/8b9baca88e6dd69bec8a13d63cba8734/image.png)
 
 
 3. Third is relating that relation type to two metatypes
