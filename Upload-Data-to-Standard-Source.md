@@ -43,6 +43,18 @@ In order to do so there are a few steps:
 
 6. Lets confirm that a node now exists
 
+If using DeepLynx
+
+
+![image](uploads/144cd44480ddf1894fc03aee52ad180c/image.png)
+
+
+If using Postman
+
+
+![image](uploads/c20c4fb602ede15f6ff741deeaae2aba/image.png)
+
+
 7. Finally, once data has been uploaded it is stored as an Import in the “imports” table. 
 
 Each Import contains the data, status, and data source that data belongs to. Data is stored in a column prefixed by the data type – e.g. json_data or csv_data. 
