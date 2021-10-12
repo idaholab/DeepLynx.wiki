@@ -1,4 +1,4 @@
-### A Standard data Source, you must use the appropriate endpoint to upload your data into DeepLynx.
+A Standard data Source, you must use the appropriate endpoint to upload your data into DeepLynx.
 
 ![image](uploads/9fea6f14f4ecde606b5cc44e68a9c5d9/image.png)
 
@@ -13,17 +13,17 @@
     "properties": {}
 }
 
-## In order to do so there are a few steps:
+In order to do so there are a few steps:
 
-### 1. The container ID can be gathered by looking at the URL in the Admin GUI.
+1. The container ID can be gathered by looking at the URL in the Admin GUI.
 
 ![image](uploads/2af47fe303f105dbd19a6b104b64031f/image.png)
 
-### 2. The original data ID is simply whatever the key in your original system would be for the record. In this test case there is no originator system.
+2. The original data ID is simply whatever the key in your original system would be for the record. In this test case there is no originator system.
 
-### 3. Data Source ID is what it will be identified as in DeepLynx
+3. Data Source ID is what it will be identified as in DeepLynx
 
-### 4. Metatype ID is how it will be mapped into the ontology. In this case I want a ElectricMeter item. There currently exists no way to get metatype ID out of the Admin GUI
+4. Metatype ID is how it will be mapped into the ontology. In this case I want a ElectricMeter item. There currently exists no way to get metatype ID out of the Admin GUI
 
 
 ![image](uploads/359e3613205f60a880a0395d9a4dcf05/image.png)
