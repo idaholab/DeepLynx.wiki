@@ -4,6 +4,32 @@ A Standard data Source, you must use the appropriate endpoint to upload your dat
 
 You will need to fill out a body like below which creates a Sensor with a foreign key of fk_01, a primary key of sensor_01
 
+{
+    "container_id": "5a84e497-92f8-49c7-87be-2bdbd20e6ac3",
+    "original_data_id": "fk_01",
+    "data_source_id": "sensor_01",
+    "metatype_id": "Sensor",
+    "modified_at": "optional - set to update node along with the original data id to update if it exists",
+    "properties": {}
+}
+
+In order to do so there are a few steps:
+
+1. The container ID can be gathered by looking at the URL in the Admin GUI.
+
+![image](uploads/2af47fe303f105dbd19a6b104b64031f/image.png)
+
+2. The original data ID is simply whatever the key in your original system would be for the record. In this test case there is no originator system.
+
+3. Data Source ID is what it will be identified as in DeepLynx
+
+4. Metatype ID is how it will be mapped into the ontology. In this case I want a ElectricMeter item. There currently exists no way to get metatype ID out of the Admin GUI
+
+
+![image](uploads/e7cb4ba67c1506525b595d76ce7c48d4/image.png)
+ 
+
+
 Once data has been uploaded it is stored as an Import in the “imports” table. 
 
 Each Import contains the data, status, and data source that data belongs to. Data is stored in a column prefixed by the data type – e.g. json_data or csv_data. 
