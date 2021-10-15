@@ -40,6 +40,9 @@ Once you have those two pieces you're ready to configure the application.
 *Note: This document assumes that you have configured the Identity Provider service correctly. It is out of scope to provide information on how to do that here. Contact your Active Directory systems administrator if you need help or information*
 
 #### RSA SecurID
+
+*Note: This form of authentication **does not** currently integrate with any of the internal authentication methods related to users or containers.*
+
 SecurID is an identity and access management provider. Users provide a memorized pin and temporary 6 digit token to authenticate with the RSA server. **These two tokens combined** (pin + temporary token with no spaces or other characters between) creates the **securID**. This form of authentication is currently intended for use when integrating Deep Lynx with certain environments and processes, such as a High Performance Computing center that shares the same RSA SecurID system and can validate the provided credentials. 
 
 To get set up for integration with RSA, please set the following config parameters:
