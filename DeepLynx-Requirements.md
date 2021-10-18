@@ -1,6 +1,6 @@
 **Requirements**
 
-- node.js 8.x, 10.x, 12.x, 14.x and 15.x
+- node.js 12.x, 14.x and 15.x
 - Typescript ^3.5.x
 - npm ^6.x
 - Docker ^18.x - *optional* - for ease of use in development
