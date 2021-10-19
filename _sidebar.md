@@ -17,7 +17,7 @@ Sections marked with ! are in progress.
 
 ### Integrating with DeepLynx
 
- * [Creating a DeepLynx App](Creating-a-DeepLynx-App)
+ * [Creating a DeepLynx Enabled OAuth2 App](DeepLynx-Enabled-OAuth-Application)
  * [Authentication Methods](Authentication-Methods)
  * [Authentication with DeepLynx](Authenticating-with-DeepLynx-Apps)
  * [Authorization](Authorization)
