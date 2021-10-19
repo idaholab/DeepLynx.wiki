@@ -16,15 +16,10 @@ Sections marked with ! are in progress.
  - [Installation](Administration-Web-App-Installation)
 
 ### Integrating with DeepLynx
-
+ * [HTTP Authentication Methods](Authentication-Methods)
  * [Creating a DeepLynx Enabled OAuth2 App](DeepLynx-Enabled-OAuth-Application)
- * [Authentication Methods](Authentication-Methods)
- * [Authentication with DeepLynx](Authenticating-with-DeepLynx-Apps)
- * [Authorization](Authorization)
- * [Admin Web GUI](Admin-UI)
+ * [Authentication with DeepLynx Enabled OAuth2 App](Authenticating-with-DeepLynx-Apps)
  * [Generating and Using API Keys for Tokens](Generating-and-Using-API-Keys-Token)
- - ! [Casbin & RBACD](Authorization)
- - ! [GraphQL](GraphQL)
 
 ### DeepLynx and Data
  * [Creating an Ontology](Creating-an-Ontology)
