@@ -1,6 +1,6 @@
 
 Using an .owl file or URL.
-A container may be created from an existing ontology (.owl) file. If you previously completed installing the Admin GUI you may use that to import an the owl file. This is the recommended method of importing an ontology. 
+A container may be created from an existing ontology (.owl) file. If you previously completed installing the Admin GUI you may use that to import an the owl file. This is the recommended method of importing an ontology. Please note that this is also available as an HTTP endpoint you can interact with directly. Please see the API documentation included in the wiki for more information.
 
 ![image](uploads/bcb97888cfd0aeee28175bddff3f9a20/image.png)
 
