@@ -6,7 +6,7 @@ Sections marked with ! are in progress.
  * [Getting Started](Getting-Started)
  -  [How Data Warehouses Work](How-Data-Warehouses-Work)
  -  [DeepLynx Requirements](DeepLynx-Requirements)
- - ! [Building DeepLynx](Building-DeepLynx)
+ -  [Building DeepLynx](Building-DeepLynx)
  - ! [Gotchas](Gotchas)
  - ! [Newsletters](Newsletters)
  - ! [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
