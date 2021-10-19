@@ -7,14 +7,13 @@ Sections marked with ! are in progress.
  -  [How Data Warehouses Work](How-Data-Warehouses-Work)
  -  [DeepLynx Requirements](DeepLynx-Requirements)
  -  [Building DeepLynx](Building-DeepLynx)
- - ! [Gotchas](Gotchas)
- - ! [Newsletters](Newsletters)
- - ! [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
+ -  [Gotchas](Gotchas)
+ -  [Newsletters](Newsletters)
+ -  [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
 
 ### DeepLynx Administration GUI Application
- - [Administration Web App Installation](Administration-Web-App-Installation)
- - ! [Requirements](Requirements)
- - ! [Installation and Setup](Installation-and-Setup)
+ - [Requirements](Requirements)
+ - [Installation](Administration-Web-App-Installation)
 
 ### Integrating with DeepLynx
 
