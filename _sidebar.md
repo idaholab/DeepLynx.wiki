@@ -4,7 +4,7 @@ Sections marked with ! are in progress.
 
 ### DeepLynx Overview
  * [Getting Started](Getting-Started)
- - ! [How Data Warehouses Work](How-Data-Warehouses-Work)
+ -  [How Data Warehouses Work](How-Data-Warehouses-Work)
  - ! [DeepLynx Requirements](DeepLynx-Requirements)
  - ! [Building DeepLynx](Building-DeepLynx)
  - ! [Gotchas](Gotchas)
