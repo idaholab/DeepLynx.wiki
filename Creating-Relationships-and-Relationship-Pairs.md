@@ -11,3 +11,4 @@ Below we will create a Relationship and then associate it to two Metatypes to cr
 
 Now finally we can create a new type of Edge.
 
+![image](uploads/c43b2293c07ad6e8028d472d9bb3c2b7/image.png)
