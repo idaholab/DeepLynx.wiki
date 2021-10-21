@@ -28,7 +28,7 @@ Sections marked with ! are in progress.
  * [Creating an Edge](Creating-an-Edge)
  * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
  - ! [Upload Data to HTTP Polling Source](Upload-Data-to-HTTP-Polling-Source)
- - ! [Upload Data to Jazz Source](Upload-Data-to-Jazz-Source)
+ - ! [Create Jazz Data Source for Download](Create-Jazz-Data-Source-for-Download)
  - ! [Upload Data to AVEVA Source](Upload-Data-to-AVEVA-Source)
  * [Type Mapping](Type-Mapping)
  * [Exporting Data](Exporting-Data)
