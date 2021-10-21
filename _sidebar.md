@@ -26,6 +26,7 @@ Sections marked with ! are in progress.
  * [Create a Data Source](Create-a-Data-Source)
  * [Using Standard Source and Test Node](Using-Standard-Source-and-Test-Node)
  * [Creating an Edge](Creating-an-Edge)
+ * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
  - ! [Upload Data to HTTP Polling Source](Upload-Data-to-HTTP-Polling-Source)
  - ! [Upload Data to Jazz Source](Upload-Data-to-Jazz-Source)
  - ! [Upload Data to AVEVA Source](Upload-Data-to-AVEVA-Source)
