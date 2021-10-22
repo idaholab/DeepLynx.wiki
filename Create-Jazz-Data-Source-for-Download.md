@@ -3,7 +3,7 @@ To start the download of data from Jazz we must first create a data source.
 
 The following 5 screencaps show you:
 
-1. What button to create a data source.
+
 2. Where to find the project name.
 3. Where to find the artifact types.
 4. Where to get a personal access token.
@@ -12,7 +12,7 @@ The following 5 screencaps show you:
 ---
 <p>
 <details>
-
+<summary>1. What button to create a data source.</summary>
 ![image](uploads/bf052b076ecffb36d732b4bc24990d0e/image.png)
 
 </details>
