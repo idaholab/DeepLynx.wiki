@@ -8,8 +8,15 @@ The following 5 screencaps show you:
 4. Where to get a personal access token.
 5. What a representative data source creation dialogue should look like.
 6. Finally, what a Jazz data source creation success looks like.
-
+`-----------------------------------------------------------------------------------------------------------------------------------------`
+<p>
+<details>
+<summary>
 ![image](uploads/bf052b076ecffb36d732b4bc24990d0e/image.png)
+</summary>
+</details>
+</p>
+
 `-----------------------------------------------------------------------------------------------------------------------------------------`
 
 ![image](uploads/a0dc26598c5f173bb409e1ae7edb9750/image.png)
