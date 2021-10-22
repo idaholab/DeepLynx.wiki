@@ -13,6 +13,7 @@ The following 5 screencaps show you:
 <details>
 <summary>
 <em>
+TEXT
 ![image](uploads/bf052b076ecffb36d732b4bc24990d0e/image.png)
 </summary>
 </em>
