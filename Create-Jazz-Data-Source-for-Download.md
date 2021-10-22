@@ -18,6 +18,7 @@ The following 5 screencaps show you:
 </summary>
 </details>
 </p>
+
 ---
 
 ![image](uploads/a0dc26598c5f173bb409e1ae7edb9750/image.png)
