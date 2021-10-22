@@ -65,9 +65,17 @@ ______
 <p>
 <details>
 
-<summary> Example: </summary>
+<summary>Raw Properties Example: </summary>
 
 ![image](uploads/d60f6ca909ce4fbe4c458ce5eb90885a/image.png)
+
+</details>
+
+</p>
+
+<summary>Properties Example: </summary>
+
+![image](uploads/44d8fa8fe36142afd3761bc810a9f971/image.png)
 
 </details>
 
