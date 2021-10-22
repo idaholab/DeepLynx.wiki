@@ -67,7 +67,7 @@ ______
 
 <summary> Example: </summary>
 
-![image](uploads/12c9a54c2dfed554f09affb30211e081/image.png)
+![image](uploads/d60f6ca909ce4fbe4c458ce5eb90885a/image.png)
 
 </details>
 
