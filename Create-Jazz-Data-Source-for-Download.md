@@ -12,10 +12,10 @@ The following 5 screencaps show you:
 ---
 <p>
 <details>
-abc
+![image](uploads/bf052b076ecffb36d732b4bc24990d0e/image.png)
 <summary>
 zxc
-![image](uploads/bf052b076ecffb36d732b4bc24990d0e/image.png)
+
 vbn
 </summary>
 nm,
