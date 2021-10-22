@@ -73,6 +73,9 @@ ______
 
 </p>
 
+
+<p>
+<details>
 <summary>Properties Example: </summary>
 
 ![image](uploads/44d8fa8fe36142afd3761bc810a9f971/image.png)
