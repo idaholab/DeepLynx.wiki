@@ -14,9 +14,7 @@ The following 5 screencaps show you:
 <details>
 ![image](uploads/bf052b076ecffb36d732b4bc24990d0e/image.png)
 <summary>
-zxc
 
-vbn
 </summary>
 nm,
 </details>
