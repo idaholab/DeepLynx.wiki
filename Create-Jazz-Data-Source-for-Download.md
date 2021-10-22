@@ -1,12 +1,8 @@
 
 To start the download of data from Jazz we must first create a data source.
 
-The following 5 screencaps show you:
 
-
-
-
-
+The following breakdown the steps:
 
 
 ---
