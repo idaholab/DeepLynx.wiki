@@ -60,6 +60,17 @@ ______
     }
 }
 
+
+```
+<detail>
+
+<summary> Example: </summary>
+
+![image](uploads/12c9a54c2dfed554f09affb30211e081/image.png)
+
+</detail>
+
+```
 // filter by properties - slightly complex as it deals with a properties object
 {
     nodes(where: {
