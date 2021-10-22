@@ -1,3 +1,4 @@
+{::options parse_block_html="true" /}
 To start the download of data from Jazz we must first create a data source.
 
 The following 5 screencaps show you:
@@ -11,7 +12,7 @@ The following 5 screencaps show you:
 ---
 <p>
 <details>
-<summary>=
+<summary>
 ![image](uploads/bf052b076ecffb36d732b4bc24990d0e/image.png)
 </summary>=
 </details>
