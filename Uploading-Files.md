@@ -10,6 +10,6 @@ Here is a brief diagram illustrating how file upload and storage works.
 ### How-to
 1. User POSTS a multipart form to `/containers/:id/datasources/:id/files`. That multipart form can have numerous files and normal field/values attached.
 2. Deep Lynx separates the files from the metadata and uploads them to the configured file storage.
-3. Deep Lynx creates a record in the `files` table with the files location on the configured storage method and some metadata about the file.
-4. If metadata (other fields) were present on the initial POST, Deep Lynx creates an "import" with a single record. That record contains the metadata and file names of all uploaded files. This information then goes through the normal data processing loop.
-5. Users can query files directly from the `files` table or via metadata (once its gone through the processing loop)
+3. Deep Lynx creates a record in the `files` table with the files location on the configured storage method and some metadata about the file along with the user provided metadata.
+4. The endpoint returns an array of File objects, which contains the newly assigned Deep Lynx ID.
+5. Users can query files directly from the `files` table using the GraphQL query layer.
