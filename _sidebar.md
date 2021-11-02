@@ -7,6 +7,7 @@ Sections marked with ! are in progress.
  -  [Building DeepLynx](Building-DeepLynx)
  -  [Gotchas](Gotchas)
  -  [Verifying Installation](Verifying-Installation)
+ -  [Next Steps](Next-Steps)
 
 ### DeepLynx Overview
  -  [Getting Started](Getting-Started)
