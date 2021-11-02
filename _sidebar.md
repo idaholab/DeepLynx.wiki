@@ -9,7 +9,7 @@ Sections marked with ! are in progress.
  -  [Verifying Installation](Verifying-Installation)
  -  [Next Steps](Next-Steps)
 
-### DeepLynx Administration GUI Application
+### Administration Web GUI
  - [When to Use This Section](When-To-Use-AdminWebApp-Section)
  - [Requirements](Requirements)
  - [Installation](Administration-Web-App-Installation)
