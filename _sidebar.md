@@ -28,7 +28,7 @@ Sections marked with ! are in progress.
 ### DeepLynx and Data
  * [Creating an Ontology](Creating-an-Ontology)
  * [Create a Data Source](Create-a-Data-Source)
- * [Using Standard Source and Test Node](Using-Standard-Source-and-Test-Node)
+ * [Using Standard Source To Manually Create Nodes](Using-Standard-Source-To-Manually-Create-Nodes)
  * [Creating an Edge](Creating-an-Edge)
  * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
  - ! [Upload Data to HTTP Polling Source](Upload-Data-to-HTTP-Polling-Source)
