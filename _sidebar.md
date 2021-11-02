@@ -9,15 +9,15 @@ Sections marked with ! are in progress.
  -  [Verifying Installation](Verifying-Installation)
  -  [Next Steps](Next-Steps)
 
+### DeepLynx Administration GUI Application
+ - [When to Use This Section](When-To-Use-AdminWebApp-Section)
+ - [Requirements](Requirements)
+ - [Installation](Administration-Web-App-Installation)
+
 ### DeepLynx Overview
- -  [Getting Started](Getting-Started)
  -  [How Data Warehouses Work](How-Data-Warehouses-Work)
  -  [Newsletters](Newsletters)
  -  [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
-
-### DeepLynx Administration GUI Application
- - [Requirements](Requirements)
- - [Installation](Administration-Web-App-Installation)
 
 ### Integrating with DeepLynx
  * [HTTP Authentication Methods](Authentication-Methods)
