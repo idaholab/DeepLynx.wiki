@@ -3,7 +3,7 @@ Sections marked with ! are in progress.
  * [Home](Home)
 
 ### DeepLynx Overview
- * [Getting Started](Getting-Started)
+ -  [Getting Started](Getting-Started)
  -  [How Data Warehouses Work](How-Data-Warehouses-Work)
  -  [DeepLynx Requirements](DeepLynx-Requirements)
  -  [Building DeepLynx](Building-DeepLynx)
