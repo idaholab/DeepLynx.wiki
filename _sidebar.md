@@ -27,10 +27,12 @@ Sections marked with ! are in progress.
 
 ### DeepLynx and Data
  * [Creating an Ontology](Creating-an-Ontology)
+ * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
  * [Create a Data Source](Create-a-Data-Source)
+#### Manual Path
  * [Using Standard Source To Manually Create Nodes](Using-Standard-Source-To-Manually-Create-Nodes)
  * [Creating an Edge](Creating-an-Edge)
- * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
+#### Automated Path
  - ! [Upload Data to HTTP Polling Source](Upload-Data-to-HTTP-Polling-Source)
  - ! [Create Jazz Data Source for Download](Create-Jazz-Data-Source-for-Download)
  - ! [Upload Data to AVEVA Source](Upload-Data-to-AVEVA-Source)
