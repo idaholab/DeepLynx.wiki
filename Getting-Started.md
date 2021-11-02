@@ -2,21 +2,20 @@ In order to get DeepLynx set up in a local environment for development and testi
 
 **Requirements**
 
-- node.js 8.x, 10.x, 12.x, 14.x and 15.x
-- Typescript ^3.5.x
-- npm ^6.x
+- node.js 8.x, 10.x, 12.x, 14.x, 15.x, and 16.x
+- Typescript ^4.x.x
+- npm ^7.x
 - Docker ^18.x - *optional* - for ease of use in development
-- Docker Compose ^1.x.x - *optional* - for ease of use in development
 - Private RSA key. This is used for encryption of sensitive data. If you need help on generating a private key, we recommend using `openssl` to do so. Here is a [tutorial](https://www.scottbrady91.com/OpenSSL/Creating-RSA-Keys-using-OpenSSL).
 
 ***Data Source Requirements***
 
 - **Required** - PostgreSQL ^11.x 
-- Redis ^6.x - required only if not using the in-memory cache system. We highly recommend that you use Redis over in-memory in a production environment, especially if you're planning on running DeepLynx in a sharded environment.
+- Redis ^6.x - required only if not using the in-memory cache system. We highly recommend that you use Redis over in-memory in a production environment, especially if you're planning on running DeepLynx in a clustered environment.
 
 
 **Steps**  
-1. NodeJS must be installed. You can find the download for your platform here: https://nodejs.org/en/download/ **note** - Newer versions of Node may be incompatible with some of the following commands. The most recent version tested that works fully is 13.10.1.  
+1. NodeJS must be installed. You can find the download for your platform here: https://nodejs.org/en/download/ **note** - Newer versions of Node may be incompatible with some of the following commands. The most recent version tested that works fully is 16.13.0 - the latest LTS version.  
 
 2. Clone the DeepLynx [repository](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/tree/master).
 
@@ -27,9 +26,9 @@ In order to get DeepLynx set up in a local environment for development and testi
 
 4. Copy and rename `.env-sample` to `.env`.
 
-5. Update `.env` file. See the `readme` or comments in the file itself for details.If you are not using Docker, ensure that you update the ENCRYPTION_KEY_PATH environment variable in `.env` to reflect the absolute path of a RSA private key.
+5. Update `.env` file. See the `readme` or comments in the file itself for details. If you are not using Docker, ensure that you update the ENCRYPTION_KEY_PATH environment variable in `.env` to reflect the absolute path of a RSA private key.
 
-6. Run `npm run build:dev` to build the internal modules.
+6. Run `npm run build:dev-with-web` to build the internal modules and bundled administration GUI.
 ![image](uploads/72791227158a46ba389346566f745ccb/image.png)
   
 7. **optional** - If you would like to use Docker rather than a dedicated PostgreSQL database, please follow these steps:  
@@ -45,6 +44,10 @@ In order to get DeepLynx set up in a local environment for development and testi
 10. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
 ![image](uploads/c04ddc5cfea2b77ffe47287d8c213700/image.png)
 
+**Note:** DeepLynx ships with a Vue single page application which serves as the primary UI for the DeepLynx system. While you can run this [separately](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Administration-Web-App-Installation) (and it's recommended to do so if you're developing it) we suggest you use the `npm run start-with-web` command or `npm run build:dev-with-web` and `npm run start` to build and deploy the included Vue app alongside DeepLynx. This process may take a few minutes each time.
+
+**The bundled admin web GUI can be accessed at `{{your base URL}}/gui` **
+
 **Installation Gotchas**
 
 * When running `npm run migrate` you should see some kind of output regardless of success or failure. If you see no output, but the program exits without errors do not assume the migrate ran correctly. Check your node version as silent errors of this type are generally present when running an unsupported node version.
@@ -54,7 +57,11 @@ In order to get DeepLynx set up in a local environment for development and testi
 * If you're planning on uploading actual files you **must** have the `FILE_STORAGE_METHOD` set. If you're using the `filesystem` storage method, insure that you have also set `FILESYSTEM_STORAGE_DIRECTORY` and that it points to a directory that the DL instance has read/write permissions to.
 * You must provide a valid RSA private key to DeepLynx so that it can store encrypted information. DeepLynx will only error on those operations if you're missing the key, so you might not catch that until later.
 
-* If you are having difficulties authenticating in the Admin Web GUI - insure that you've setup the OAuth Application correctly and that the Admin Web GUI is configured correctly. Find more information [here](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Admin-UI).
+* If you are having difficulties authenticating in the Admin Web GUI (when using it in a non-bundled moded) - insure that you've setup the OAuth Application correctly and that the Admin Web GUI is configured correctly. Find more information [here](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Admin-UI).
+
+* When attempting to access the bundled admin web GUI at `{{your base URL}}/gui` fails, insure that you have either run `npm run build:dev-with-web` prior to running `npm run start`, or simply use `npm run start-with-web` to combine theses steps.
+
+* When using the Dockerfile you must insure you update the environment variables inside the Dockerfile itself with the proper values.
 
 ### Verifying DeepLynx is working correctly
 Here are a few simple ways you can verify that your installation of Deep Lynx is working correctly. 
@@ -68,13 +75,14 @@ Here are a few simple ways you can verify that your installation of Deep Lynx is
 * Navigate to your DeepLynx's login page (default is http://localhost:8090/). If you had your environment variables instruct DeepLynx to create a default User, attempt to login with said User.
 ![image](uploads/14abd340c5c40c335b37ebdcdce2f83e/image.png)
 
+* If you're using the bundled admin web gui navigate to `{{your base url}}/gui` - you should see  the following screen ![image](uploads/6c041e1cf53ee7c7be9c610c30de878e/image.png)
 
 
 ### Next Steps
 Now that DeepLynx is up and running, it is time to create a demo environment.
 
 The following steps are needed to create a demo environment:
-1. [Create an Application](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-a-DeepLynx-App) 
-2. [Setup Admin GUI](Admin-UI)
+1. [Create an Application](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-a-DeepLynx-App) **Needed only if not using the bundled web app** 
+2. [Setup Admin GUI](Admin-UI) ** Needed only if not using the bundled web app**
 3. [Load the DIAMOND Ontology](Creating-an-Ontology)
 4. [Creating Test Data](Creating-Test-Data)
