@@ -2,12 +2,14 @@
 Sections marked with ! are in progress.
  * [Home](Home)
 
-### DeepLynx Overview
- -  [Getting Started](Getting-Started)
- -  [How Data Warehouses Work](How-Data-Warehouses-Work)
+### Getting Started
  -  [DeepLynx Requirements](DeepLynx-Requirements)
  -  [Building DeepLynx](Building-DeepLynx)
  -  [Gotchas](Gotchas)
+
+### DeepLynx Overview
+ -  [Getting Started](Getting-Started)
+ -  [How Data Warehouses Work](How-Data-Warehouses-Work)
  -  [Newsletters](Newsletters)
  -  [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
 
