@@ -46,7 +46,7 @@ In order to get DeepLynx set up in a local environment for development and testi
 
 **Note:** DeepLynx ships with a Vue single page application which serves as the primary UI for the DeepLynx system. While you can run this [separately](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Administration-Web-App-Installation) (and it's recommended to do so if you're developing it) we suggest you use the `npm run start-with-web` command or `npm run build:dev-with-web` and `npm run start` to build and deploy the included Vue app alongside DeepLynx. This process may take a few minutes each time.
 
-**The bundled admin web GUI can be accessed at `{{your base URL}}/gui` **
+**The bundled admin web GUI can be accessed at `{{your base URL}}/gui`**
 
 **Installation Gotchas**
 
