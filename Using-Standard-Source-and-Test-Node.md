@@ -4,6 +4,7 @@ A Standard data Source, you must use the appropriate endpoint to upload your dat
 
 To insert data there is a need to fill out a body like below which creates a Sensor with a foreign key of fk_01, a primary key of sensor_01
 
+```
 {
     "container_id": "5a84e497-92f8-49c7-87be-2bdbd20e6ac3",
     "original_data_id": "fk_01",
@@ -12,6 +13,7 @@ To insert data there is a need to fill out a body like below which creates a Sen
     "modified_at": "optional - set to update node along with the original data id to update if it exists",
     "properties": {}
 }
+```
 
 In order to do so there are a few steps:
 
