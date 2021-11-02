@@ -9,7 +9,7 @@ Sections marked with ! are in progress.
  -  [Verifying Installation](Verifying-Installation)
  -  [Next Steps](Next-Steps)
 
-### Administration Web GUI
+### Admin Web GUI
  - [When to Use This Section](When-To-Use-AdminWebApp-Section)
  - [Requirements](Requirements)
  - [Installation](Administration-Web-App-Installation)
@@ -25,7 +25,7 @@ Sections marked with ! are in progress.
  * [Creating a DeepLynx Enabled OAuth2 App](DeepLynx-Enabled-OAuth-Application)
  * [Authentication with DeepLynx Enabled OAuth2 App](Authenticating-with-DeepLynx-Apps)
 
-### DeepLynx and Data
+### Ontology and Data Ingestion
  * [Creating an Ontology](Creating-an-Ontology)
  * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
  * [Create a Data Source](Create-a-Data-Source)
@@ -46,7 +46,7 @@ Sections marked with ! are in progress.
  - ! [Creating Custom Data Sources](Creating-Custom-Data-Sources)
  - ! [Listening to Events](Listening to Events)
 
-### DeepLynx Development and Collaboration
+### Development and Collaboration
 #### Developer Overview
  * [Documentation Structure](Documentation-Structure)
  * [Common Tools](Common-Tools)
