@@ -2,7 +2,7 @@ A user may generate as many API Key/Secret pairs as they choose. These Key/Secre
 
 ## Generating API Key/Secret pairs
 ### Method 1
-1. Navigate to DeepLynx (default is localhost:8090 if running locally).
+1. Navigate to DeepLynx (default is `localhost:8090` if running locally).
 2. Select or create a new container - ![image](uploads/297c77485354794e8920df82118da3da/image.png)
 3. Once you've logged in and selected a container you should see an entry on the sidebar titled "Access Management" ![image](uploads/77499ce01fc183297e2320fd5e7920f4/image.png)
 4. Select "API Keys"
