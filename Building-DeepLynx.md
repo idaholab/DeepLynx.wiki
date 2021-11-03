@@ -12,7 +12,7 @@
 
 5. Update `.env` file. See the `readme` or comments in the file itself for details. If you are not using Docker, ensure that you update the ENCRYPTION_KEY_PATH environment variable in `.env` to reflect the absolute path of a RSA private key.
 
-6. Run `npm run build:dev-with-web` to build the internal modules and bundled administration GUI.
+6. Run `npm run build:dev` to build the internal modules and bundled administration GUI.
 ![image](uploads/72791227158a46ba389346566f745ccb/image.png)
   
 7. **optional** - If you would like to use Docker rather than a dedicated PostgreSQL database, please follow these steps:  
@@ -28,6 +28,6 @@
 10. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
 ![image](uploads/c04ddc5cfea2b77ffe47287d8c213700/image.png)
 
-**Note:** DeepLynx ships with a Vue single page application which serves as the primary UI for the DeepLynx system. While you can run this [separately](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Administration-Web-App-Installation) (and it's recommended to do so if you're developing it) we suggest you use the `npm run start-with-web` command or `npm run build:dev-with-web` and `npm run start` to build and deploy the included Vue app alongside DeepLynx. This process may take a few minutes each time.
+**Note:** DeepLynx ships with a Vue single page application which serves as the primary UI for the DeepLynx system. While you can run this [separately](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Administration-Web-App-Installation) (and it's recommended to do so if you're developing it) we suggest you use the `npm run start-with-web` command or `npm run build:dev` and `npm run start` to build and deploy the included Vue app alongside DeepLynx. This process may take a few minutes each time.
 
-**The bundled admin web GUI can be accessed at `{{your base URL}}/gui`**
+**The bundled admin web GUI can be accessed at `{{your base URL}}` - default is `localhost:8090`**
