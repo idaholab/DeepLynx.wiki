@@ -1,6 +1,15 @@
 A user may generate as many API Key/Secret pairs as they choose. These Key/Secret pairs will be used to gain an access token to DeepLynx in order to access the API on behalf of the user. Generally Key/Secret pairs are used by third-party integrations that do not require, or cannot have, user interaction. API Key/Secret pairs make it possible for an application to independently fetch an access token for interacting with DeepLynx on behalf of the user.
 
 ## Generating API Key/Secret pairs
+### Method 1
+1. Navigate to DeepLynx (default is localhost:8090 if running locally).
+2. Select or create a new container - ![image](uploads/297c77485354794e8920df82118da3da/image.png)
+3. Once you've logged in and selected a container you should see an entry on the sidebar titled "Access Management" ![image](uploads/77499ce01fc183297e2320fd5e7920f4/image.png)
+4. Select "API Keys"
+5. In the upper-right hand corner click "Generate API Key" - ![image](uploads/0468e20a50db0f00eaddee9f1329d35b/image.png)
+
+
+### Method 2
 1. Login to DeepLynx (go to `{yourDeepLynxUrl}/oauth` in your browser) and navigate to the Profile page (should be the page you see on login)
 2. Push the "Create New Key/Pair" button (**Note: these are currently different than application pairs**)
 ![image](uploads/980ff47a5fb6db8b86838a90db0d00dd/image.png)
