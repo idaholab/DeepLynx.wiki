@@ -25,26 +25,34 @@ Sections marked with ! are in progress.
  * [Creating a DeepLynx Enabled OAuth2 App](DeepLynx-Enabled-OAuth-Application)
  * [Authentication with DeepLynx Enabled OAuth2 App](Authenticating-with-DeepLynx-Apps)
 
-### Ontology and Data Ingestion
+### Ontology
  * [Creating an Ontology](Creating-an-Ontology)
  * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
- * [Create a Data Source](Create-a-Data-Source)
+
+### Data Ingestion
+ * [Stanard Data Source](Create-a-Data-Source)
+ - ! [HTTP Data Source](HTTP-Data-Source)
+ - ! [Aveva Data Source](Aveva-Data-Source)
+ - ! [Jazz/DNG Data Source](Jazz-Data-Source)
 ##### Manual Path
- * [Using Standard Source To Manually Create Nodes](Using-Standard-Source-To-Manually-Create-Nodes)
+ * [Creating a Node](Using-Standard-Source-To-Manually-Create-Nodes)
  * [Creating an Edge](Creating-an-Edge)
 ##### Automated Path
- - ! [Upload Data to HTTP Polling Source](Upload-Data-to-HTTP-Polling-Source)
- - ! [Create Jazz Data Source for Download](Create-Jazz-Data-Source-for-Download)
- - ! [Upload Data to AVEVA Source](Upload-Data-to-AVEVA-Source)
+ - ! [Imports](Data-Source-Imports)
  * [Type Mapping](Type-Mapping)
- * [Exporting Data](Exporting-Data)
- * [Querying Data](Querying-Data)
+#### File/Blob Storage
  * [Uploading Files](Uploading-Files)
- * [Creating and Listening to Events](Creating-and-Listening-to-Events)
+
+
  * [Creating Test Data](Creating-Test-Data)
- - ! [Getting Data Into DeepLynx](Getting-Data-Into-DeepLynx)
- - ! [Creating Custom Data Sources](Creating-Custom-Data-Sources)
- - ! [Listening to Events](Listening to Events)
+
+
+### Data Querying
+ * [Querying Data](Querying-Data)
+ * [Exporting Data](Exporting-Data)
+
+### Event System
+ * [Creating and Listening to Events](Creating-and-Listening-to-Events)
 
 ### Development and Collaboration
 #### Developer Overview
@@ -73,3 +81,4 @@ Sections marked with ! are in progress.
 
 #### Development Process
  - ! [Testing](Testing)
+ * [Creating Test Data](Creating-Test-Data)
