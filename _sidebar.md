@@ -24,6 +24,7 @@ Sections marked with ! are in progress.
  * [Generating and Using API Keys for Tokens](Generating-and-Using-API-Keys-Token)
  * [Creating a DeepLynx Enabled OAuth2 App](DeepLynx-Enabled-OAuth-Application)
  * [Authentication with DeepLynx Enabled OAuth2 App](Authenticating-with-DeepLynx-Apps)
+------------------------------
 
 ### Ontology
  * [Creating an Ontology](Creating-an-Ontology)
@@ -40,7 +41,7 @@ Sections marked with ! are in progress.
 ##### Automated Path
  - ! [Imports](Data-Source-Imports)
  * [Type Mapping](Type-Mapping)
-#### File/Blob Storage
+##### File/Blob Storage
  * [Uploading Files](Uploading-Files)
 
 
@@ -54,6 +55,7 @@ Sections marked with ! are in progress.
 ### Event System
  * [Creating and Listening to Events](Creating-and-Listening-to-Events)
 
+-----------------------------------
 ### Development and Collaboration
 #### Developer Overview
  * [Documentation Structure](Documentation-Structure)
