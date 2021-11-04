@@ -2,6 +2,11 @@
 Sections marked with ! are in progress.
  * [Home](Home)
 
+### DeepLynx Overview
+ -  [How Data Warehouses Work](How-Data-Warehouses-Work)
+ -  [Newsletters](Newsletters)
+ -  [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
+
 ### Getting Started
  -  [DeepLynx Requirements](DeepLynx-Requirements)
  -  [Building DeepLynx](Building-DeepLynx)
@@ -13,11 +18,6 @@ Sections marked with ! are in progress.
  - [When to Use This Section](When-To-Use-AdminWebApp-Section)
  - [Requirements](Requirements)
  - [Installation](Administration-Web-App-Installation)
-
-### DeepLynx Overview
- -  [How Data Warehouses Work](How-Data-Warehouses-Work)
- -  [Newsletters](Newsletters)
- -  [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
 
 ### Integrating with DeepLynx
  * [HTTP Authentication Methods](Authentication-Methods)
