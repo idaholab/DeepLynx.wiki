@@ -25,12 +25,12 @@ Sections marked with ! are in progress.
  * [Creating a DeepLynx Enabled OAuth2 App](DeepLynx-Enabled-OAuth-Application)
  * [Authentication with DeepLynx Enabled OAuth2 App](Authenticating-with-DeepLynx-Apps)
 ------------------------------
-
-### Ontology
+### Using DeepLynx
+#### Ontology
  * [Creating an Ontology](Creating-an-Ontology)
  * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
 
-### Data Ingestion
+#### Data Ingestion
  * [Stanard Data Source](Create-a-Data-Source)
  - ! [HTTP Data Source](HTTP-Data-Source)
  - ! [Aveva Data Source](Aveva-Data-Source)
@@ -48,11 +48,11 @@ Sections marked with ! are in progress.
  * [Creating Test Data](Creating-Test-Data)
 
 
-### Data Querying
+#### Data Querying
  * [Querying Data](Querying-Data)
  * [Exporting Data](Exporting-Data)
 
-### Event System
+#### Event System
  * [Creating and Listening to Events](Creating-and-Listening-to-Events)
 
 -----------------------------------
