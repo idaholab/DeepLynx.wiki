@@ -8,7 +8,7 @@ Here are a few simple ways you can verify that your installation of Deep Lynx is
 ![image](uploads/99f70f0a7a69c5c1819cc4673ffc6159/image.png)
 
 
-* Navigate to your DeepLynx's login page (default is http://localhost:8090/). If you had your environment variables instruct DeepLynx to create a default User, attempt to login with said User.
+* Navigate to your DeepLynx's login page (default is http://localhost:8090/oauth). If you had your environment variables instruct DeepLynx to create a default User, attempt to login with said User.
 ![image](uploads/14abd340c5c40c335b37ebdcdce2f83e/image.png)
 
-* If you're using the bundled admin web gui navigate to `{{your base url}}/gui` - you should see  the following screen ![image](uploads/6c041e1cf53ee7c7be9c610c30de878e/image.png)
+* If you're using the bundled admin web gui navigate to `{{your base url}}` - you should see  the following screen ![image](uploads/6c041e1cf53ee7c7be9c610c30de878e/image.png)
