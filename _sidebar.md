@@ -14,7 +14,7 @@ Sections marked with ! are in progress.
  -  [Verifying Installation](Verifying-Installation)
  -  [Next Steps](Next-Steps)
 
-### Admin Web GUI
+### Admin Web App
  - [When to Use This Section](When-To-Use-AdminWebApp-Section)
  - [Requirements](Requirements)
  - [Installation](Administration-Web-App-Installation)
