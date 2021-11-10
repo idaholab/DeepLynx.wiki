@@ -11,17 +11,18 @@
 4. Copy and rename `.env-sample` to `.env`.
 
 5. Update `.env` file. See the `readme` or comments in the file itself for details. If you are not using Docker, ensure that you update the ENCRYPTION_KEY_PATH environment variable in `.env` to reflect the absolute path of a RSA private key.
-
-6. Run `npm run build:dev` to build the internal modules and bundled administration GUI.
-![image](uploads/72791227158a46ba389346566f745ccb/image.png)
-  
-7. **optional** - If you would like to use Docker rather than a dedicated PostgreSQL database, please follow these steps:  
+ 
+6. **optional** - If you would like to use Docker rather than a dedicated PostgreSQL database, please follow these steps:  
      - Ensure Docker is installed. You can find the download here: https://www.docker.com/products/docker-desktop.  
      - Run `npm run docker:postgres:build` to create a docker image containing a Postgres data source.  
      - Mac users may need to create the directory to mount to the docker container at `/private/var/lib/docker/basedata`. If this directory does not exist, please create it (you may need to use `sudo` as in `sudo mkdir /private/var/lib/docker/basedata`).  
      - Verify that image is properly created. See below.
 ![image](uploads/e1d906d0399b1e4f890bf61035e5b64c/image.png)
      - Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `npm run mac:docker:postgres:run`).  
+
+7. Run `npm run build:dev` to build the internal modules and bundled administration GUI.
+![image](uploads/72791227158a46ba389346566f745ccb/image.png)
+
 8. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
 ![image](uploads/0689b5b57871b80c9480ad6f4177c34a/image.png)
 9. A private key file is required to start Deep Lynx. This file is used for various processes related to user management, data export, etc. A key file can be created by simply using the [OpenSSL](https://www.openssl.org/) library. A command such as `openssl genrsa -out private-key.key 2048` will create a private key that will be safely ignored by the `.gitignore`. After the private key file is created, please provide the path to it with the `ENCRYPTION_KEY_PATH` environment variable.  
