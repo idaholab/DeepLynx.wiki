@@ -9,6 +9,6 @@
 
 * If you are having difficulties authenticating in the Admin Web GUI (when using it in a non-bundled moded) - insure that you've setup the OAuth Application correctly and that the Admin Web GUI is configured correctly. Find more information [here](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Admin-UI).
 
-* When attempting to access the bundled admin web GUI at `{{your base URL}}/gui` fails, insure that you have either run `npm run build:dev-with-web` prior to running `npm run start`, or simply use `npm run start-with-web` to combine theses steps.
+* When attempting to access the bundled admin web GUI at `{{your base URL}}` fails, insure that you have either run `npm run build:dev` prior to running `npm run start`, or simply use `npm run start-with-web` to combine theses steps.
 
 * When using the Dockerfile you must insure you update the environment variables inside the Dockerfile itself with the proper values.
