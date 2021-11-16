@@ -10,7 +10,7 @@
 
 4. Copy and rename `.env-sample` to `.env`.
 
-5. Update `.env` file. See the `readme` or comments in the file itself for details. If you are not using Docker, ensure that you update the ENCRYPTION_KEY_PATH environment variable in `.env` to reflect the absolute path of a RSA private key.
+5. Update `.env` file. See the `readme` or comments in the file itself for details. Ensure that you update the ENCRYPTION_KEY_PATH environment variable in `.env` to reflect the absolute path of a RSA private key.
  
 6. **optional** - If you would like to use Docker rather than a dedicated PostgreSQL database, please follow these steps:  
      - Ensure Docker is installed. You can find the download here: https://www.docker.com/products/docker-desktop.  
