@@ -32,9 +32,10 @@ Sections marked with ! are in progress.
 
 #### Data Ingestion
  * [Stanard Data Source](Create-a-Data-Source)
+ * [Jazz/DNG Data Source](Jazz-Data-Source)
  - ! [HTTP Data Source](HTTP-Data-Source)
  - ! [Aveva Data Source](Aveva-Data-Source)
- - ! [Jazz/DNG Data Source](Jazz-Data-Source)
+
 ##### Manual Path
  * [Creating a Node](Using-Standard-Source-To-Manually-Create-Nodes)
  * [Creating an Edge](Creating-an-Edge)
