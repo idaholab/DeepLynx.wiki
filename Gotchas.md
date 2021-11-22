@@ -12,3 +12,5 @@
 * When attempting to access the bundled admin web GUI at `{{your base URL}}` fails, insure that you have either run `npm run build:dev` prior to running `npm run start`, or simply use `npm run start-with-web` to combine theses steps.
 
 * When using the Dockerfile you must insure you update the environment variables inside the Dockerfile itself with the proper values.
+
+*When developing the AdminWebApp, be sure to open the AdminWebApp folder in vscode as an individual project (instead of opening the DeepLynx folder) so that you can take advantage of intellisense. This also gets rid of many "errors" that the IDE detects. 
