@@ -3,13 +3,18 @@ Users can now upload files into the DeepLynx data warehouse. At time of writing 
 ### Configuration
 Users must configure the `FILE_STORAGE_METHOD` environment variable and set it to be either `azure_blob` or `filesystem`. Users must set additional environment variables with each of the methods, those are described inside the `.env-sample` file at the project's root.
 
-Here is a brief diagram illustrating how file upload and storage works.
-![image of file upload](https://raw.githubusercontent.com/idaholab/Deep-Lynx/master/src/file_storage/FileUploadingDeepLynx.png)
-
 
 ### How-to
 1. User POSTS a multipart form to `/containers/:id/datasources/:id/files`. That multipart form can have numerous files and normal field/values attached.
-2. Deep Lynx separates the files from the metadata and uploads them to the configured file storage.
-3. Deep Lynx creates a record in the `files` table with the files location on the configured storage method and some metadata about the file along with the user provided metadata.
+2. Deep Lynx separates the files from the field values.
+3. Deep Lynx creates a record in the `files` table with the files location on the configured storage method and some metadata about the file along with the user provided metadata (the previous field values)
 4. The endpoint returns an array of File objects, which contains the newly assigned Deep Lynx ID.
 5. Users can query files directly from the `files` table using the GraphQL query layer.
+
+### Including Metadata for Normal Processing
+Deep Lynx has the capability to process files alongside it's normal data processing capability. In order for this to function correctly, and have your files attached to the resulting nodes/edges of your metadata successfully you must follow these instructions exactly.
+
+1. User POSTS a multipart form to `/containers/:id/datasources/:id/files`. That multipart form can have numerous files and normal field/values attached.
+2. Users must include a field named "metadata". This field should contain a json file (file must be an **array of json objects**), a csv file, or xml file.
+3. Deep Lynx processes the "metadata" field as normal data, and attaches any files included in that same multipart form to the parsed data.
+4. Once Deep Lynx processes the new metadata into nodes or edges, the previously attached files to the original data are then attached to the resulting nodes/edges.
