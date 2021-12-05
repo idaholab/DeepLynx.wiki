@@ -12,7 +12,7 @@ Users must configure the `FILE_STORAGE_METHOD` environment variable and set it t
 5. Users can query files directly from the `files` table using the GraphQL query layer.
 
 ### Including Metadata for Normal Processing
-Deep Lynx has the capability to process files alongside it's normal data processing capability. In order for this to function correctly, and have your files attached to the resulting nodes/edges of your metadata successfully you must follow these instructions exactly.
+Deep Lynx has the capability to attach files it's received to metadata. In order for this to function correctly, and have your files attached to the resulting nodes/edges of your metadata successfully you must follow these instructions exactly.
 
 1. User POSTS a multipart form to `/containers/:id/datasources/:id/files`. That multipart form can have numerous files and normal field/values attached.
 2. Users must include a field named "metadata". This field should contain a json file (file must be an **array of json objects**), a csv file, or xml file.
