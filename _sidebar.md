@@ -31,7 +31,7 @@ Sections marked with ! are in progress.
  * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
 
 #### Data Ingestion
- * [Stanard Data Source](Create-a-Data-Source)
+ * [Standard Data Source](Create-a-Data-Source)
  * [Jazz/DNG Data Source](Jazz-Data-Source)
  - ! [HTTP Data Source](HTTP-Data-Source)
  - ! [Aveva Data Source](Aveva-Data-Source)
