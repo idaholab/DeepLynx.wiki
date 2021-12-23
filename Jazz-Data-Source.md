@@ -20,9 +20,12 @@ In this section we will walk through each step of getting the Jazz Data Source u
 4. Click the button labled &quot;New Data Source&quot; in the upper right hand area. A new dialog box should appear. In that box, enter a memorable name for your source and then select &quot;Jazz&quot; from the drop-down. ![image](uploads/6b935333edb60b30d99cfc197964fbe9/image.png)
 5. You must now fill out each of the new sections in the image below. Please refer to the below section on _Jazz/DNG on Dev Server_ for more info about how to populate the required fields.![image](uploads/Data-Source/CreateNewDataSource.png)
 
+
 6. **Project Name:** This must be the EXACT name of the project you wish to retreive requirements from. Note that at this time you cannot retrieve requirements from multiple projects at once with a single Data Source. You must instead create a Data Source for each project you wish to pull information from
 
+
 7. **Artifact Types for Retrieval:** These refer to the types of requirements your project houses. In order to fetch requirements data, you must enter each potential type of requirement here. Hit enter after typing each one. You may find the object types by navigating to the fllowing sections below.![image](uploads/ab481850ee9288b619df5d148fd130b4/image.png) once there you should see a section on the left-hand side similar to this. ![image](uploads/6684fd5f23657f6025e984397a61a9d6/image.png) 
+
 _Please also refer to the below section on "Jazz/DNG on Dev Server" step 3._
 
 8. **HTTP(S) Endpoint:** The URL for the Jazz server itself. If you do not know this information, contact the administrator in charge of your deployment. Note that this **must not contain a trailing &#39;/&#39;.**
