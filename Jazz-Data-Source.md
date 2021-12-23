@@ -18,7 +18,7 @@ In this section we will walk through each step of getting the Jazz Data Source u
 2. Once you have reached this screen, find the section on the right-hand side called &quot;Data&quot;. Click this to reveal a menu like below. ![image](uploads/4e0ce4800a56a874317acd5895495b74/image.png)
 3. Select Data Sources. You should now see the following screen. ![image](uploads/123c6a49f90baf40375d672742d73996/image.png)
 4. Click the button labled &quot;New Data Source&quot; in the upper right hand area. A new dialog box should appear. In that box, enter a memorable name for your source and then select &quot;Jazz&quot; from the drop-down. ![image](uploads/6b935333edb60b30d99cfc197964fbe9/image.png)
-5. You must now fill out each of the new sections in the image below. In order to facilitate this, we will briefly explain what each field refers to and how you might obtain that information. ![image](uploads/ce4311475289ad0b226118f5cbd1cdb3/image.png)
+5. You must now fill out each of the new sections in the image below. In order to facilitate this, we will briefly explain what each field refers to and how you might obtain that information. ![image](uploads/Data-Source/CreateNewDataSource.png)
   1. **Project Name:** This must be the EXACT name of the project you wish to retreive requirements from. Note that at this time you cannot retrieve requirements from multiple projects at once with a single Data Source. You must instead create a Data Source for each project you wish to pull information from
   2. **Artifact Types for Retrieval:** These refer to the types of requirements your project houses. In order to fetch requirements data, you must enter each potential type of requirement here. Hit enter after typing each one. You may find the object types by navigating to the fllowing sections below.![image](uploads/ab481850ee9288b619df5d148fd130b4/image.png) once there you should see a section on the left-hand side similar to this. ![image](uploads/6684fd5f23657f6025e984397a61a9d6/image.png)
   3. **HTTP(S) Endpoint:** The URL for the Jazz server itself. If you do not know this information, contact the administrator in charge of your deployment. Note that this **must not contain a trailing &#39;/&#39;.**
@@ -27,6 +27,26 @@ In this section we will walk through each step of getting the Jazz Data Source u
   6. **Records Per Call Limit:** Jazz requirement data can be rather large, as such we limit how many requirements, we fetch per call to the Jazz server. It is recommended you leave this at its default setting of 10.
   7. **Use HTTPS** : Uncheck only if your Jazz server is not using HTTPS for its transport protocol. Your administrator in charge of deployment will know more.
   8. **Enable:** Check to have Deep Lynx immediately start retrieving data from your newly created data source.
+
+## Jazz/DNG on Dev Server (https://jazzelmdev1.inl.gov/)
+###### 1. Log into: https://jazzelmdev1.inl.gov/jts/dashboards/
+###### 2. Select the project of interest: _(e.g. "Test Project")_
+   ![image](uploads/Data-Source/JazzDevDash.png)
+
+###### 3. Select "_Manage Project Properties_" and click on the "_Artifact Types_" tab to see all available _Artifact Types_ in the currently selected project
+   ![image](uploads/Data-Source/Artifacts1.png)
+   ![image](uploads/Data-Source/Artifacts2.png)
+
+
+###### 4. Generate/manage tokens on Jazz/DNG dev server
+1. log into: https://jazzelmdev1.inl.gov:9643/oidc/endpoint/jazzop/personalTokenManagement
+
+2. Click on "_Add New_" and select "_app-token_" to generate an authentication token
+   ![image](uploads/Data-Source/Token1.png)
+   ![image](uploads/Data-Source/Token2.png)
+
+_Note:_ To generate an authentication token on Jazz/DNG in production, use the link: https://jazz.de.inl.gov/oidc/endpoint/jazzop/personalTokenManagement 
+
 
 ## After Creation and Data Received
 
