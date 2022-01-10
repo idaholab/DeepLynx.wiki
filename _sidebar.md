@@ -50,7 +50,7 @@ Sections marked with ! are in progress.
 
 
 #### Data Querying
- * [Querying Data](Querying-Data)
+ * [Querying Data - Legacy](Querying-Data)
  * [Exporting Data](Exporting-Data)
 
 #### Event System
