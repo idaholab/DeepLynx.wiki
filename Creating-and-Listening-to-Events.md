@@ -1,5 +1,7 @@
 DeepLynx utilizes an event system to allow external applications (primarily data sources) to listen for and be notified of events. For example, an application may be notified that a DeepLynx data source has ingested data. This allows a workflow to be created where apps no longer need to regularly poll DeepLynx for changes, but can be notified when there is some event to act upon.
 
+Event Actions
+
 ### Available Events
 
 Events are messages that are automatically added to a queue for certain actions within DeepLynx. Each event must be associated with an existing container or data source. All events contain a `source_type` (either data_source or container), `source_id`, and possibly a `data` value. The following table lists the types of events available for data sources and containers, along with the data that is sent with the event:
