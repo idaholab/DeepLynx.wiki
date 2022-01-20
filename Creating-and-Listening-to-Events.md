@@ -1,13 +1,12 @@
-DeepLynx utilizes an event system to allow external applications (primarily data sources) to listen for and be notified of events. For example, an application may be notified that a DeepLynx data source has ingested data. This allows a workflow to be created where apps no longer need to regularly poll DeepLynx for changes, but can be notified when there is some event to act upon.
-
-Event Actions
+DeepLynx utilizes an event system to allow external applications (primarily data sources) to listen for and be notified of events. For example, an application may be notified that a DeepLynx data source has ingested data, or data sources may use the system to send notifications containing queried data to each other. This allows a workflow to be created where apps no longer need to regularly poll DeepLynx for changes, but can be notified when there is some event to act upon.
 
 ### Available Events
 
-Events are messages that are automatically added to a queue for certain actions within DeepLynx. Each event must be associated with an existing container or data source. All events contain a `source_type` (either data_source or container), `source_id`, and possibly a `data` value. The following table lists the types of events available for data sources and containers, along with the data that is sent with the event:
+Events are messages that are added to a queue within DeepLynx to be processed and sent out. Events may either be created manually via the POST `/events` endpoint, or else created automatically via various actions within DeepLynx as detailed by the table below. In the table below, Events with an Event Source of data_source or container are created automatically when the corresponding Event Type occurs.  
+
 | Event Source | Event Type | Data |
 |--------------|------------|------|
-| data_source | data_imported | none |
+| data_source | data_imported | array of imports |
 | data_source | data_ingested | import ID, status |
 | data_source | file_created | file ID |
 | data_source | file_modified | file ID |
@@ -15,26 +14,77 @@ Events are messages that are automatically added to a queue for certain actions 
 | data_source | type_mapping_modified (future) | type mapping ID |
 | container | data_source_created | data source ID |
 | container | data_source_modified | data source ID |
-| container | data_exported | none |
+| container | data_exported | export record |
+| manual | manual | any (see below for usage examples) |
 
-### Setting up Events
+### Configuring DeepLynx for Events
 
-Several config parameters can be set through the `.env` file to determine what queue system is used (`QUEUE_SYSTEM`) and the frequency with which the queue is polled for new events (`QUEUE_POLL_INTERVAL`). Deep Lynx will default to using the database queue, which sends events to a table in PostgreSQL. The default poll interval is 1 second.
+Several config parameters can be set through the `.env` file. Set `QUEUE_SYSTEM` to determine what queue system is used. Currently supported values include `database`, `rabbitmq`, and `azure_service_bus`. Events are constantly processed making setting an interval for processing unneccesary. Note that if the `QUEUE_SYSTEM` is `database`, there will be a 500ms delay between processing queries to avoid overloading the database. If using one of the other systems, be sure to provide the appropriate URL or connection string. 
 
-### Registering for Events
+Additionally, the `EMIT_EVENTS` parameter is a boolean flag that indicates whether events should be emitted. Be sure this is set to `true` if you would like events to be emitted. 
 
-1. An application should first query to determine the available containers or data sources and to retrieve the desired ID(s). IDs can be determined by calling the `List Containers` and `List Data Sources` APIs (see Postman or Swagger docs).
-2. Once the needed ID has been obtained, the application can register for applicable event types (see table above) on that source. This is done through the `Create Registered Event` API. A body must be included in the request that contains values for app_name, app_url (the URL to which Deep Lynx should send events), container_id or data_source_id, and type.
+### Registering for Events via Event Actions
 
-For example, if I wanted to listen to `data_ingested` events on a datasource with the ID `123`, my application name `myApp` and at the url `http://myApp.com/listen`, I would supply the following body to the request:
+In order to listen for events, follow the steps below.
 
-```plaintext
+1. An application should first query to determine the available containers or data sources and to retrieve the desired ID(s). IDs can be determined by calling the `List Containers` and `List Data Sources` APIs (see OpenAPI Swagger specification).
+2. Once the needed ID(s) have been obtained, the application can register for applicable event types (see table above) on that source. This is done through the `Create Event Action` API (POST `/event_actions`). A body must be included in the request that contains values for `event_type` (required, see list above), `action_type` (required. possible values are `default`, `send_data`, and `email_user`), `container_id`, `data_source_id`, `action_config` (optional object for future use), `destination` (the url to which DeepLynx should send events), `destination_data_source_id` (the id of the data source registering for events, if applicable), and `active` (optional boolean indicating whether the event action is active, defaults to `true`).
+
+For example, if I wanted to listen to `data_ingested` events on a datasource with the ID `123`, in container `1`, my data source ID of `456` and at the url `http://myApp.com/listen`, I would supply the following body to the request:
+
+```json
 {
-  "app_name": "myApp",
-  "app_url": "http://myApp.com/listen",
-  "data_source_id": "123",
-  "type": "data_ingested"
+    "container_id": "1",
+    "data_source_id": "123",
+    "event_type": "data_ingested",
+    "action_type": "default",
+    "destination": "http://myApp.com/listen",
+    "destination_data_source_id": "456"
+}
+```  
+
+3. When an event is created (such as the `data_ingested` event we want to listen to), DeepLynx will check for event actions that match the `container_id`, `data_source_id`, and `event_type` of the event. Additional filters may be applied and the data sent in the event may be altered, according to the `action_type` and `event_type` (detailed below).
+
+### Action Types and the manual Event Type
+  
+- An `action_type` of `default` will result in no changes. The event payload will look like the following:  
+```json
+{
+    "id": "the id of the event",
+    "event": {"an object containing the information specified in the table above"}
 }
 ```
 
-1. DeepLynx will now regularly poll for new events at the specified interval and then check for any registered events that match the source ID and type of the event. A list of registered events can be retrieved through the `List Registered Events` API, and registered events may be updated through the `Update Registered Event` API (e.g. to update the URL or set the registered event as active or inactive. Registered events are active by default).
+- An `action_type` of `send_data` will assume that the content of the `event` object within the event is a **valid QraphQL query**. To send an event with this payload, the `event` object should contain query and [variables](https://graphql.org/learn/queries/#variables) fields like the following:  
+```json
+{
+    "query": "{ Document { id, file_name, primary_text }}",
+    "variables": {}
+}
+```
+See the GraphQL section within this wiki for additional details. Assuming the query can be processed by DeepLynx correctly, DeepLynx will send an event with the following payload:  
+```json
+{
+    "id": "the id of the event",
+    "event": {"an object containing the results of the query"},
+    "query": {"an object containing the query provided by the event (see example json above)"}
+}
+```
+
+- An `action_type` of `email_user` will send out an email to the `destination` of the event action, with the `event` body as the content of the email.
+
+- For an `event_type` of `manual`, the `event_config` may contain a key called `destination` with a value of the intended data source ID. If supplied, this will be compared to the `destination_data_source_id` of the event action, and any actions that do not match will not receive the event. For example, to create a `manual` event that will **only be sent to the data source with ID `123`**, the event may look like the following:
+```json
+{
+    "container_id": "1",
+    "data_source_id": "456",
+    "event_type": "manual",
+    "event_config": {
+        "destination": "123"
+    },
+    "event": {
+        "query": "{ Document { id, file_name, primary_text }}",
+        "variables": {}
+    }
+}
+```
