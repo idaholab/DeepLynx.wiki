@@ -1,4 +1,4 @@
-### 3.Create Type Mapping Transformations
+### Create Type Mapping Transformations
 
 For the chunked data to be inserted into DeepLynx, the system must know how to store it. Because DeepLynx stores data in a structured ontology, you must tell DeepLynx how your data maps to its known Metatypes, their keys, and Metatype Relationships along with their keys. Think of Type Mapping as teaching DeepLynx how to interpret and store your data using its known types.
 
@@ -49,7 +49,7 @@ For example – given this data, can you tell how many objects will be created f
 ]
 ```
 
-The correct answer is two objects, who’s primary keys are “11” and “17”.  If this is not desired behavior, and instead you wish DeepLynx to work with the objects contained within the “11” and “17” arrays of the object, you might want to rethink how your present that data to DeepLynx - such as adding a new field to each object which refers to that value and flattening your data. 
+The correct answer is two objects, who’s primary keys are “11” and “17”.  If this is not desired behavior, and instead you wish DeepLynx to work with the objects contained within the “11” and “17” arrays of the object, you might want to rethink how your present that data to DeepLynx - such as adding a new field to each object which refers to that value and flattening your data.
 
 Here is another set of data – how many objects do you think will be created for DeepLynx to map?
 ```
@@ -138,6 +138,10 @@ A Type Mapping can have multiple Transformations, meaning you could potentially 
 
 
 
-### 4.Data is transformed and inserted into DeepLynx
+### Data is transformed and inserted into DeepLynx
 
 For an Import’s data to be inserted into DeepLynx, each data chunk must be associated with a Type Mapping created above. Type Mappings are constantly being applied to matching data automatically, and requires no user intervention apart from teaching the system through creation of new Type Mapping Transformations. Once an Import’s data is completely mapped, the transformation and insertion process will begin automatically.
+
+### Example Type-Mapping in DeepLynx
+
+![typemap1](uploads/31858471295e60d486a665595020f469/typemap1.png)
