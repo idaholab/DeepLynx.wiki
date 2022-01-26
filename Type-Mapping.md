@@ -142,6 +142,19 @@ A Type Mapping can have multiple Transformations, meaning you could potentially 
 
 For an Import’s data to be inserted into DeepLynx, each data chunk must be associated with a Type Mapping created above. Type Mappings are constantly being applied to matching data automatically, and requires no user intervention apart from teaching the system through creation of new Type Mapping Transformations. Once an Import’s data is completely mapped, the transformation and insertion process will begin automatically.
 
-### Example Type-Mapping in DeepLynx
+### Example Type Mapping in DeepLynx
 
-![typemap1](uploads/31858471295e60d486a665595020f469/typemap1.png)
+Data type mapping within DeepLynx can be managed by navigating to the "Data" dropdown box  and selecting "Type Mapping", as shown by the two red lines on the left side in the image below. From here you can select the data source which you would like to type map; please allow some time for the data to load once you have made a selection. The number of remaining required transformations is indicated by the number in the green bubble beside the "Needs Transformation" tab. A list of Metatype or Metatype Relationship entries is shown at the bottom of this image. An unchecked box for "Enabled" indicates that this current mapping needs a transformation which can be manually created by first clicking the pencil under "Actions".
+![typemap1](uploads/cd7fbff226eec6ad5b33ee528c5ed417/typemap1.png)
+
+Now on the page shown in the image below, check the box "Enable Type Mapping" and click the buttom "Create New Transformation".
+![typemap2](uploads/4c1a83d987d8f8ab8bb9f56a48e7686f/typemap2.png)
+
+Under Mapping, chose "Record" or "Relationship" in the dropdown box "Resulting Data Type". Then chose the desired record or relationship in the next dropdown box.
+![typemap3](uploads/6f3043874fb998641b3f9942b1ac0c49/typemap3.png)
+
+Scroll down and select the desired payload keys under the heading "Property Mapping". Scroll down to the bottom and click the buttom "Create".
+![typemap4](uploads/4a6c87461459098347f66c5a4fd7b4db/typemap4.png)
+
+Once a Metatype or Metatype Relationship entry has been properly type mapped, the box is checked under the column "Enabled", as seen in the image below. Notice that the number of "Needs Transformations" has been reduced.
+![typemap5](uploads/47c16a7cc6b9372c13243320037d4371/typemap5.png)
