@@ -156,7 +156,7 @@ Under Mapping, chose "Record" or "Relationship" in the dropdown box "Resulting D
 
 ![typemap3](uploads/6f3043874fb998641b3f9942b1ac0c49/typemap3.png)
 
-Scroll down and select the desired payload keys under the heading "Property Mapping", and be sure the **six **fields in the following screenshot are properly mapped. Scroll down to the bottom and click on "Create".
+Scroll down and select the desired payload keys under the heading "Property Mapping", and be sure the six fields in the following screenshot are properly mapped. Scroll down to the bottom and click on "Create".
 
 ![MappingProperty_1](uploads/dffa2f65058cac34b862b464bec0e4a9/MappingProperty_1.png)
 ![MappingProperty_2](uploads/3828cae60402c2b7a9972734da7d517f/MappingProperty_2.png)
