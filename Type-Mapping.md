@@ -158,7 +158,8 @@ Under Mapping, chose "Record" or "Relationship" in the dropdown box "Resulting D
 
 Scroll down and select the desired payload keys under the heading "Property Mapping". Scroll down to the bottom and click the buttom "Create".
 
-![typemap4](uploads/4a6c87461459098347f66c5a4fd7b4db/typemap4.png)
+![MappingProperty_1](uploads/dffa2f65058cac34b862b464bec0e4a9/MappingProperty_1.png)
+![MappingProperty_2](uploads/3828cae60402c2b7a9972734da7d517f/MappingProperty_2.png)
 
 Once a Metatype or Metatype Relationship entry has been properly type mapped, the box is checked under the column "Enabled", as seen in the image below. Notice that the number of "Needs Transformations" has been reduced.
 
