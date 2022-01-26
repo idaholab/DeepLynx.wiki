@@ -1,4 +1,4 @@
-If each of the following ten numbered steps are completed, then DeepLynx will be installed correctly. Installation can be verified [here](Verifying-Installation.md).
+If each of the following numbered steps are completed, then DeepLynx will be installed correctly. Installation can be verified [here](Verifying-Installation.md).
 
 **Steps**  
 1. NodeJS must be installed. You can find the download for your platform here: https://nodejs.org/en/download/ **note** - Newer versions of Node may be incompatible with some of the following commands. The most recent version tested that works fully is 16.13.0 - the latest LTS version.  
