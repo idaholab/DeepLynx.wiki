@@ -3,7 +3,7 @@ The first step in running the administration web app is to create a Deep Lynx Ap
 You can create a Deep Lynx enabled application under your personal Deep Lynx account at any time. An application is needed if you plan to have your outside integration/code/application communicate with Deep Lynx on behalf of a user and your application interacts with the user it acts for. If your application cannot or does not have user interaction, e.g an application that simply sends data to Deep Lynx periodically then see [Generating and Using API Keys](https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys) 
 
 ## Create a Deep Lynx Enabled Application
-1. Login to Deep Lynx (go to `{yourDeepLynxUrl}/` in your browser) and navigate to the Profile page (should be the page you see immediately after login)
+1. Login to Deep Lynx (go to `{yourDeepLynxUrl}/oauth` in your browser) and navigate to the Profile page (should be the page you see immediately after login)
 
 2. In the bottom right-hand corner click on "Applications", you will be redirected to a page listing all current applications you've created for integration into Deep Lynx.
 
