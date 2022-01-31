@@ -33,9 +33,9 @@ Verify that your `.env` file contains valid settings. To help you achieve this h
 |`VUE_APP_DEEP_LYNX_APP_ID`| the application ID you received when registering the UI with your instance of Deep Lynx |
 
 
-6. Run `npm install`
+6. Run `npm install` in the /Deep-Lynx/AdminWebApp directory
 
-7. Either build with `npm run build` and manually open the resulting file or use the built-in web server by using `npm run serve`
+7. Either build with `npm run build` and manually open the resulting file or use the built-in web server by using `npm run serve` in the /Deep-Lynx/AdminWebApp directory
 
 8. Verify correct setup and deployment by going to 
 ![image](uploads/50390c2e2e0bcc21cb1eb7181f6b38a4/image.png)
