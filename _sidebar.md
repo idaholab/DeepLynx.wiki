@@ -52,6 +52,7 @@ Sections marked with ! are in progress.
 #### Data Querying
  * [Querying Data - Legacy](Querying-Data)
  * [Exporting Data](Exporting-Data)
+ * [Querying Data] (Querying-Data-With-GraphQL)
 
 #### Event System
  * [Creating and Listening to Events](Creating-and-Listening-to-Events)
