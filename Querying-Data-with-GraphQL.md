@@ -300,3 +300,7 @@ Requirement(
     ... <fields>
 }
 ```
+
+## Future Implementation
+
+In a future update, we anticipate the ability to query a node based on its relationship to other metatypes. This feature is still under construction.
