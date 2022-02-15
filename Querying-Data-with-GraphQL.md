@@ -303,6 +303,6 @@ Requirement(
 
 ## Future Implementation
 
-In a future update, we anticipate the ability to query a node based on its relationship to other metatypes. This feature is still under construction.
+In a future update, we anticipate the ability to query a node based on its relationship to other metatypes. This feature is still under construction. Expected future behavior can be seen in the diagram below:
 
-![image](uploads/1e2af7718f331117326b17c49fbcd6d4/image.png)
+![image](uploads/92fc29a69088c1d47cd5ea6cd4ff3188/image.png)
