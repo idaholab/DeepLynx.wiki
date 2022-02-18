@@ -153,7 +153,9 @@ We can further interrogate the `_record` objects (and any other fields of the ki
 
 ```
 { 
-    __type(name: "recordInfo"){ #name field of "_record" type above
+    __type(
+        name: "recordInfo"  #name field of "_record" type above
+    ){ 
         fields{
             name
             type{
