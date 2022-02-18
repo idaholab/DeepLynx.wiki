@@ -149,7 +149,24 @@ You might see the following response (explanation of fields are in comments next
 } 
 ``` 
 
- 
+We can further interrogate the `_record` objects (and any other fields of the kind `OBJECT`) using another introspective query based on the type name of these objects:
+
+```
+{ 
+    __type(name: "recordInfo"){ #name field of "_record" type above
+        fields{
+            name
+            type{
+                name
+            }
+        }
+    }
+} 
+```
+
+This will allow us to see which sub-fields may be queried in these `OBJECT`-typed fields.
+
+#### Valid Metatype Field Names
 
 The Metatype field names generally map directly to your Metatype’s properties/keys. However, in this case, the names are taken from the Metatype Key’s "property name" field, not the name of the Metatype Key itself. So, in this case, the Requirement Metatype has a field named “Active” and that field's property name is “active” – thus “active” is what you would use to request that field in the return object.
 
