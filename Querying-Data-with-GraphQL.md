@@ -324,4 +324,4 @@ Requirement(
 
 In a future update, we anticipate the ability to query a node based on its relationship to other metatypes. This feature is still under construction. Expected future behavior can be seen in the diagram below:
 
-![image](uploads/92fc29a69088c1d47cd5ea6cd4ff3188/image.png)
+Image
