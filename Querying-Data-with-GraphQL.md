@@ -322,6 +322,132 @@ Requirement(
 
 ## Future Implementation
 
-In a future update, we anticipate the ability to query a node based on its relationship to other metatypes. This feature is still under construction. Expected future behavior can be seen in the diagram below:
+In a future update, we anticipate the ability to query a node based on its relationship to other metatypes. **This feature is still under construction.** Expected future behavior can be seen in the diagram below:
 
 ![image](uploads/64d972c6b2228fb0f2a35b01db576725/image.png)
+
+### Querying on Edges
+
+To query all nodes with a certain relationship to other Metatypes, you can use the _relationship object in your filter parameters. The syntax is as follows:
+
+```
+Metatype(
+    _relationship: {
+        relationship_name: {
+            Destination_name: true
+        }
+    }
+)
+```
+Any nodes without the specified relationship type will not be returned. For example, if there were a list of `Trigger` nodes:
+
+```
+"Trigger": [
+    {
+        "id": "123",
+        "name": "Asset Trigger"
+    },
+    {
+        "id": "456",
+        "name": "Non-Asset Trigger"
+    }
+]
+```
+Then the following query would return only the asset trigger:
+
+```
+Trigger(
+    _requirement: {
+        references: {
+            Asset: true
+        }
+    }
+)
+
+=========RESULTS=========
+"Trigger": [
+    {
+        "id": "123",
+        "name": "Asset Trigger"
+    }
+]
+```
+
+### Edge Introspection
+
+Upon introspection of a metatype, you can see that there is a _relationship object with its own special type, following the naming convention `Metatype_relationshipInfo`. This type contains information about which possible relationships can be included in an edge filter.
+
+```
+...
+{
+    "name": "_relationship",
+    "type": {
+        "name": "Trigger_relationshipInfo"
+    }
+},
+...
+```
+To see the possible relationships, you can perform an introspective query as follows:
+
+```
+__type(name:"Trigger_relationshipInfo"){
+    name
+    fields{
+        name
+        type{
+            name
+        }
+    }
+}
+```
+This will return the possible relationships for that metatype:
+
+```
+...
+{
+    "name": "generatedBy",
+    "type": {
+        "name": "Trigger_destinationInfo"
+    }
+},
+{
+    "name": "child_of",
+    "type": {
+        "name": "Trigger_destinationInfo"
+    }
+},
+...
+```
+Each `Metatype_destinationInfo` object can be further interrogated to see the possible destination metatypes:
+```
+__type(name:"Trigger_relationshipInfo"){
+    name
+    fields{
+        name
+    }
+}
+```
+
+This will return all possible metatype destinations:
+```
+...
+{
+    "name": "Alarm",
+    "type": {
+        "name": "String"
+    }
+},
+{
+    "name": "DataItem",
+    "type": {
+        "name": "String"
+    }
+},
+{
+    "name": "Asset",
+    "type": {
+        "name": "String"
+    }
+},
+...
+```
