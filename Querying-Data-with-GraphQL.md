@@ -451,3 +451,39 @@ This will return all possible metatype destinations:
 },
 ...
 ```
+
+## More Future Behavior
+
+In order to have more control over the return of nodes with certain edge connections, the GraphQL Layer may change to support expanded capabilities. This new structure will likely follow this basic format:
+```
+{
+    metatypes{
+        Requirement(id: "eq 123"){
+            id
+            name
+        }
+        
+        Trigger(id: "eq 456"){
+            id
+            name
+        }
+    }
+
+    relationships{
+        references{
+            _record{
+                id
+                origin_id
+                destination_id
+            }
+        }
+    }
+
+    graph(
+        root_node: "eq 1" # the node id at the base of a graph,
+        metatype: "eq 1" # metatype id or name, either will work
+        relationship: "eq 1" # relationship id or name, either will work
+        depth: 10 # the number of layers deep to query (Will return root node and all edges/destination nodes spanning <depth> layers)
+    )
+}
+```
