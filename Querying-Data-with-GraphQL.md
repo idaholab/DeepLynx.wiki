@@ -483,7 +483,8 @@ In order to have more control over the return of nodes with certain edge connect
         root_node: "eq 1" # the node id at the base of a graph,
         metatype: "eq 1" # metatype id or name, either will work
         relationship: "eq 1" # relationship id or name, either will work
-        depth: 10 # the number of layers deep to query (Will return root node and all edges/destination nodes spanning <depth> layers)
+        depth: 10 # the number of layers deep to query (Will return root node
+                  # and all edges/destination nodes spanning <depth> layers)
     )
 }
 ```
