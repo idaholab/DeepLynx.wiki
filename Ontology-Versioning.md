@@ -61,4 +61,4 @@ Once your changelist has been generated and you’ve selected it, you shouldn’
  
 
 ## Conclusion
-As of version 0.1.9 Deep Lynx will have Ontology Versioning as a possible feature for all new and previously created containers. This will allow users to more easily manage their ontology and maintain a historical record of changes without affecting the data that has been stored previously or will be stored in the future. 
+As of version 0.2.0 Deep Lynx will have Ontology Versioning as a possible feature for all new and previously created containers. This will allow users to more easily manage their ontology and maintain a historical record of changes without affecting the data that has been stored previously or will be stored in the future. 
