@@ -488,3 +488,5 @@ In order to have more control over the return of nodes with certain edge connect
     )
 }
 ```
+
+![image](uploads/01c3221c4cc5a394b2af6cd861366973/image.png)
