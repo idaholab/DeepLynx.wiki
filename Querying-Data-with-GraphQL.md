@@ -12,7 +12,7 @@ This guide assumes basic knowledge of querying using GraphQL. You can find a goo
 
  
 
-In GraphQL, schema is generally defined prior to running the application. The schema determines what kinds of queries can be made, how they're structured, and what functions they access in the program to populate the users results. The first iteration of this functionality followed this pattern, but we found the system to be unwieldy and hard to understand. Instead, Deep Lynx dynamically generates a schema each time you interact with the GraphQL endpoint for a given container. 
+In GraphQL, schema is generally defined prior to running the application. The schema determines what kinds of queries can be made, how they're structured, and what functions they access in the program to populate the users results. The first iteration of this functionality followed this pattern, but we found the system to be unwieldy and hard to understand. Instead, Deep Lynx dynamically generates a schema each time you interact with the GraphQL endpoint for a given container. When you first start up an instance of DeepLynx, the first GraphQL query sent may take a few seconds due to this schema generation. However, after the first query the schema generation is cached for much faster response times.
 
  
 
@@ -50,7 +50,7 @@ Here is an example introspective query - this one simply returns a list of all p
 
  
 
-**Note:** Not all types that are returned by this query are Metatypes. Some might be native GraphQL types, or enumerable types needed by a Metatype. When in doubt, refer back to the container’s ontology to differentiate between what’s a standard GraphQL type and what’s a Metatype. 
+**Note:** Not all types that are returned by this query are Metatypes. Some might be native GraphQL types, or enumerable types needed by a Metatype. With the updated query layer, there will also be the wrapper types `metatypes`, `relationships`, and `graph_type`, as well as a type for each relationship in the ontoloty. When in doubt, refer back to the container’s ontology to differentiate between what’s a standard GraphQL type, what's a relationship, and what’s a Metatype. 
 
  
 
@@ -62,23 +62,23 @@ Here is an example introspective query - this one simply returns a list of all p
 
  
 
-Currently (1/10/2022), you can only write queries which return a list of node records from the Deep Lynx graph database. Plans have been made to extend this functionality to edges in the future, but that functionality currently doesn’t exist. There are also plans to include an HTTP endpoint to which you would pass a node/edge ID and a filter object to receive a response which represents the actual graph structure in which Deep Lynx stores its data.  
+Currently (3/25/22), there are three categories in which a user can query in GraphQL. Theses are `metatypes`, in which you can request all nodes of a certain metatype, `relationships`, in which you can request all edges of a certain metatype relationship, and `graph`, in which you can specify a "root node" and "depth" and get all node-edge-node objects in the graph structure that are `n` layers away from the root (where `n` is the depth specified).
 
-We will not spend a large amount of this guide on *how* to make a GraphQL request. We feel this topic is covered well in other guides, as well as the [official documentation]( https://graphql.org/learn/serving-over-http/) . We follow all standard practices in how a GraphQL query is structured as a JSON object for POSTing to an HTTP endpoint. This guide also assumes that while we display a GraphQL query in its object form that you are aware that it must be encoded as  a string and included in a JSON object as the `query` property.  
+We will not spend a large amount of this guide on *how* to make a GraphQL request. We feel this topic is covered well in other guides, as well as the [official documentation]( https://graphql.org/learn/serving-over-http/) . We follow all standard practices in how a GraphQL query is structured as a JSON object for POSTing to an HTTP endpoint. This guide also assumes that while we display a GraphQL query in its object form, it must be encoded as a string and included in a JSON object as the `query` property.  
 
  
 
-The **most important thing** to remember is that the endpoint to which you send all GraphQL queries (via HTTP POST requests) is the following: 
+The **most important thing** to remember is that the endpoint to which you send all GraphQL queries (via HTTP POST request) is the following: 
 
  
 
 `{{yourURL}}/containers/{{yourContainerID}}/data`  
 
- 
+## Querying Metatypes
 
 ### Querying for Nodes based on Metatype 
 
-The primary objective of our GraphQL endpoint and functionality is to allow a user to swiftly retrieve a list of all nodes of a given Metatype and which match a set of filters based on that Metatype’s properties, or keys.  
+The primary objective of querying `metatypes` is to allow a user to swiftly retrieve a list of all nodes of a given Metatype and which match a set of filters based on that Metatype’s properties, or keys.  
 
  
 
@@ -86,7 +86,7 @@ The following steps will demonstrate how a user might query and receive nodes of
 
  
 
-A user must know the name of the GraphQL type for “Requirement”. This is done most easily by running the introspective query listed earlier in this page and searching for a type by, or close to, that name. In this case the name of the GraphQL type should be the exact same – “Requirement”. **Note: Metatype names that consist of more than one word will have their spaces replaced by the `_` character. So “Maintenance Entry” would become “Maintenance_Entry” in the GraphQL schema. A metatype whose name starts with a number will have `_` prepended to its name. So “1 Maintenance” would become “_1_Maintenance”.**  
+A user must know the name of the GraphQL type for “Requirement”. This is done most easily by running the introspective query listed earlier in this page and searching for a type by, or close to, that name. In this case the name of the GraphQL type should be the exact same – “Requirement”. **Note: Metatype names that consist of more than one word will have their spaces replaced by the `_` character. So “Maintenance Entry” would become “`Maintenance_Entry`” in the GraphQL schema. A metatype whose name starts with a number will have `_` prepended to its name. So “1 Maintenance” would become “`_1_Maintenance`”.**  
 
  
 
@@ -168,7 +168,7 @@ We can further interrogate the `_record` objects (and any other fields of the ki
 
 This will allow us to see which sub-fields may be queried in these `OBJECT`-typed fields.
 
-#### Valid Metatype Field Names
+### Valid Metatype Field Names
 
 The Metatype field names generally map directly to your Metatype’s properties/keys. However, in this case, the names are taken from the Metatype Key’s "property name" field, not the name of the Metatype Key itself. So, in this case, the Requirement Metatype has a field named “Active” and that field's property name is “active” – thus “active” is what you would use to request that field in the return object.
 
@@ -179,31 +179,34 @@ Once a user knows the Metatype they’re querying for and the possible fields, t
  
 
 The query below will request **all** possible fields for the “Requirement” Metatype – comments next to the query help explain each part. 
+**NOTE: there is an extra `metatypes` wrapper around this query as compared to the original query structure. Adding this layer around your Metatype queries will specify to GraphQL that you are searching on metatype and not metatype relationship.**
 
 ```
-{ 
-  Requirement { # start the query with the GraphQL name of your metatype
-    active 
-    type   # these fields map directly to the Metatype’s properties and 
-    id     # match those returned as part of the introspective query 
-    name
-    _record { # this is a special object which contains metadata about the
-      id    # node itself, such as its Deep Lynx id, original id, etc 
-      data_source_id 
-      original_id 
-      import_id 
-      metatype_id 
-      metatype_name 
-      created_at 
-      created_by 
-      modified_at 
-      modified_by 
-      metadata 
-      page    # both page and limit are currently under construction 
-      limit   # and do not affect the data 
-    } 
-  } 
-} 
+{
+    metatypes{ # specify that we are querying metatypes
+        Requirement { # name of the metatype being queried for
+            active 
+            type   # these fields map to the Metatype’s properties and 
+            id     # match those returned from the introspective query 
+            name
+            _record { # special object with metadata about the node
+                id    # itself, such as its Deep Lynx id, etc 
+                data_source_id 
+                original_id 
+                import_id 
+                metatype_id 
+                metatype_name 
+                created_at 
+                created_by 
+                modified_at 
+                modified_by 
+                metadata 
+                page    # both page and limit are currently under 
+                limit   # construction and do not affect the data 
+            }
+        }
+    }
+}
 ```
 
 ### Filtering Results 
@@ -212,14 +215,15 @@ There are many cases where, instead of simply listing all the instances of a giv
 
 ```
 {
-    Requirement(name: "M21 - Total Cesium Loading"){
-        id
-        name
-        type
-        basis
+    metatypes{
+        Requirement(name: "M21 - Total Cesium Loading"){
+            id
+            name
+            type
+            basis
+        }
     }
 }
-
 ```
 
 This query would return all requirements with the specified name from DeepLynx, as well as their id, type, and basis.
@@ -230,8 +234,10 @@ The string portion of the query actually consists of two parts: a search operato
 
 ```
 {
-    Requirement(name: "eq M21 - Total Cesium Loading"){
-        ... <fields>
+    metatypes{
+        Requirement(name: "eq M21 - Total Cesium Loading"){
+            ... <fields>
+        }
     }
 }
 ```
@@ -252,125 +258,150 @@ There will likely be situations in which you want to filter on multiple fields w
 
 ```
 {
-    Requirement(
-        id: "> 200"
-        name: "like %M21%"
-    ){
-        id
-        name
-        type
-        basis
+    metatypes{
+        Requirement(
+            id: "> 200"
+            name: "like %M21%"
+        ){
+            id
+            name
+            type
+            basis
+        }
     }
 }
 ```
 
 This query would return all requirements whose id matches the condition "> 200" and whose name contains the string "M21". This behavior mimics that of an AND conjunction. Support for OR is not currently available.
 
-#### Filtering on Record Information
+### Filtering on Record Information
 
 As was covered in a previous section, each metatype node will contain metadata about the node record as stored in the `_record` field:
 
 ```
 { 
-  Requirement { 
-    _record { # this is a special object which contains metadata about the
-      id    # node itself, such as its Deep Lynx id, original id, etc 
-      data_source_id 
-      original_id 
-      import_id 
-      metatype_id 
-      metatype_name 
-      created_at 
-      created_by 
-      modified_at 
-      modified_by 
-      metadata 
-      page    # both page and limit are currently under construction 
-      limit   # and do not affect the data 
-    } 
-  } 
+    metatypes{
+        Requirement { 
+            _record { # contains metadata about the node
+                id    # itself, such as its Deep Lynx id, etc 
+                data_source_id 
+                original_id 
+                import_id 
+                metatype_id 
+                metatype_name 
+                created_at 
+                created_by 
+                modified_at 
+                modified_by 
+                metadata 
+                page    # both page and limit are currently under  
+                limit   # construction and do not affect the data 
+            } 
+        } 
+    }
 } 
 ```
 
-This data will be returned according to what was requested, just like other fields in GraphQL syntax. There are a few sub-fields within this record information which can be queried on. They are: `data_source_id`, `original_id`, `import_id`, `page`, and `limit`. In the current state, `page` and `limit` are under construction so querying on them would not be useful. In future updates, these attributes will be used to implement pagination of results.
+This data will be returned according to what was requested, just like other fields in GraphQL syntax. There are a few sub-fields within this record information which can be queried on. They are: `id`, `data_source_id`, `original_id`, `import_id`, `page`, and `limit`. In the current state, `page` and `limit` are under construction so querying on them would not be useful. In future updates, these attributes will be used to implement pagination of results.
 
 To query on a sub-property of `_record`, the syntax is as follows:
 
 ```
-Requirement(
-    _record: {data_source_id: "2"}
-){
-    _record{
-        data_source_id
-        original_id
-        import_id
+{
+    metatypes{
+        Requirement(
+            _record: {id: "> 200"}
+        ){
+            _record{
+                data_source_id
+                original_id
+                import_id
+            }
+            name
+            type
+        }
     }
-    name
-    type
 }
 ```
 
 The main difference here is that, because `_record` is an Object, its sub-properties are queried using an additional set of curly braces (`{}`) to specify the sub-field. You can also query for multiple sub-fields just like with a normal query:
 
 ```
-Requirement(
-    _record: {data_source_id: "2" import_id: "1"}
-){
-    ... <fields>
+{
+    metatypes{
+        Requirement(
+            _record: {id: "> 200" data_source_id: "2"}
+        ){
+            ... <fields>
+        }
+    }
 }
 ```
 
-## Future Implementation
-
-In a future update, we anticipate the ability to query a node based on its relationship to other metatypes. **This feature is still under construction.** Expected future behavior can be seen in the diagram below:
-
-![image](uploads/64d972c6b2228fb0f2a35b01db576725/image.png)
-
 ### Querying on Edges
 
-To query all nodes with a certain relationship to other Metatypes, you can use the _relationship object in your filter parameters. The syntax is as follows:
+To query all nodes with a certain relationship to other Metatypes, you can use the `_relationship` object in your filter parameters. The syntax is as follows:
 
 ```
-Metatype(
-    _relationship: {
-        relationship_name: {
-            Destination_name: true
+metatypes{
+    <Metatype Name>(
+        _relationship: {
+            <relationship name>: {
+                <Destination Name>: true
+            }
+        }
+    )
+}
+```
+Any nodes without the specified relationship type will not be returned. For example, given this list of `Trigger` nodes:
+
+```
+{
+    "data": {
+        "metatypes": {
+            "Trigger": [
+                {
+                    "id": "123",
+                    "name": "Asset Trigger"
+                },
+                {
+                    "id": "456",
+                    "name": "Non-Asset Trigger"
+                }
+            ]
         }
     }
-)
-```
-Any nodes without the specified relationship type will not be returned. For example, if there were a list of `Trigger` nodes:
-
-```
-"Trigger": [
-    {
-        "id": "123",
-        "name": "Asset Trigger"
-    },
-    {
-        "id": "456",
-        "name": "Non-Asset Trigger"
-    }
-]
+}
 ```
 Then the following query would return only the asset trigger:
 
 ```
-Trigger(
-    _requirement: {
-        references: {
-            Asset: true
+{
+    metatypes{
+        Trigger(
+            _requirement: {
+                references: {
+                    Asset: true
+                }
+            }
+        )
+    }
+}
+
+
+==================RESULTS==================
+{
+    "data": {
+        "metatypes": {
+            "Trigger": [
+                {
+                    "id": "123",
+                    "name": "Asset Trigger"
+                }
+            ]
         }
     }
-)
-
-=========RESULTS=========
-"Trigger": [
-    {
-        "id": "123",
-        "name": "Asset Trigger"
-    }
-]
+}
 ```
 
 ### Edge Introspection
@@ -420,7 +451,7 @@ This will return the possible relationships for that metatype:
 ```
 Each `Metatype_destinationInfo` object can be further interrogated to see the possible destination metatypes:
 ```
-__type(name:"Trigger_relationshipInfo"){
+__type(name:"Trigger_destinationInfo"){
     name
     fields{
         name
@@ -452,41 +483,262 @@ This will return all possible metatype destinations:
 ...
 ```
 
-## More Future Behavior
+## Querying Relationships
 
-In order to have more control over the return of nodes with certain edge connections, the GraphQL Layer may change to support expanded capabilities. This new structure will likely follow this basic format:
+Much like DeepLynx has the ability to query nodes based on Metatype with the `metatypes` wrapper, it also now supports the ability to query edges based on Metatype Relationship with the `relationships` wrapper. This will not be explained in great detail, since the conventions for this facet of querying are nearly identical to querying on a metatype. For example, to see all edges of the metatype relationship `references`, you could execute the following query:
+
 ```
 {
-    metatypes{
-        Requirement(id: "eq 123"){
-            id
-            name
-        }
-        
-        Trigger(id: "eq 456"){
-            id
-            name
-        }
-    }
-
     relationships{
         references{
             _record{
                 id
+                relationship_name
                 origin_id
                 destination_id
             }
         }
     }
+}
+``` 
+This would return the edge id, origin, and destination along with the relationship name for only edges of the relationship type `references`.
 
-    graph(
-        root_node: "eq 1" # the node id at the base of a graph,
-        metatype: "eq 1" # metatype id or name, either will work
-        relationship: "eq 1" # relationship id or name, either will work
-        depth: 10 # the number of layers deep to query (Will return root node
-                  # and all edges/destination nodes spanning <depth> layers)
-    )
+To run an introspective query on `_record` information for a relationship, you can look at the `edge_recordInfo` type:
+```
+{
+    __type(name:"references"){
+        fields{
+            name
+            type{
+                name
+            }
+        }
+    }
 }
 ```
 
+## Querying Graphs
+
+The `graph` wrapper allows users to query the graph-like structure of DeepLynx with nodes and edges combined. Each edge has two nodes on either side of it, and these node-edge-node pairs can branch out in complex structures. In order to return this structure and filter through it, there must be a root node and depth specified. From this root node span any number of node-edge-node pairs, and for `n` levels of depth, `n` hops away from the root will also be returned. As this is a somewhat complex scenario to explain textually, see the diagram below for an example of a root node with id `595` and a depth of `3`:
+
 ![image](uploads/01c3221c4cc5a394b2af6cd861366973/image.png)
+
+In order to return the data of this graph-like structure, queries can be executed with the following syntax:
+
+```
+{
+    graph(  # the filters below are required for the graph query
+        root_node: "595"    # the id of the root node
+        depth: "3"          # number of layers deep to recursively search on
+    ){
+        ... fields
+    }
+}
+```
+### Introspection to Return Graph Fields
+
+In order to introspectively discover the possible fields for return, you can query on the `graph_type` object as follows:
+
+```
+{
+    __type(name: "graph_type"){
+        fields{
+            name
+        }
+    }
+}
+```
+The following unique fields can be queried on for origin, edge and node (put into a query here for convenience):
+```
+{
+    graph(  # the filters below are required for the graph query
+        root_node: "595"    # the id of the root node
+        depth: "3"          # number of layers deep to recursively search on
+    ){
+        # reflect properties of Metatypes/Metatype Relationships
+        origin_properties           
+        edge_properties             
+        destination_properties      
+
+        # origin information
+        origin_id
+        origin_metatype_id 
+        origin_metatype_name
+
+        # edge information
+        edge_id
+        edge_relationship_pair_id   # Metatype-Relationship-Metatype pair id 
+        edge_relationship_id        # Metatype Relationship id
+        edge_relationship_name      # Metatype Relationship name
+
+
+        # destination information
+        destination_id
+        destination_metatype_id
+        destination_metatype_name
+
+        depth
+    }
+}
+```
+This metadata can also be searched on for each (`<name>` can contain `origin`, `destination` or `node`)
+```
+<name>_data_source_id
+<name>_import_data_id
+<name>_data_staging_id
+<name>_type_mapping_transformation_id
+<name>_orginal_data_id
+<name>_metadata
+<name>_created_at
+<name>_modified_at
+<name>_deleted_at
+<name>_created_by
+<name>_modified_by
+```
+
+### Example Query
+
+Putting this all together, the following query could be made:
+```
+{
+    graph(
+        root_node: "595"
+        depth: "3"
+    ){
+        depth
+        origin_id
+        origin_metatype_name
+        edge_id
+        edge_relationship_name
+        destination_id
+        destination_metatype_name
+    }
+}
+```
+This would return basic information regarding ID and Metatype/Metatype Relationship for each node 3 layers deep in the structure:
+```
+{
+    "data": {
+        "graph": [
+            {
+                "depth": 1,
+                "origin_id": "595",
+                "origin_metatype_name": "Material",
+                "edge_id": "3",
+                "edge_relationship_name": "inheritance",
+                "destination_id": "593",
+                "destination_metatype_name": "Asset"
+            },
+            ...
+            {
+                "depth": 2,
+                "origin_id": "593",
+                "origin_metatype_name": "Asset",
+                "edge_id": "1",
+                "edge_relationship_name": "references",
+                "destination_id": "594",
+                "destination_metatype_name": "Trigger"
+            },
+            ...
+        ]
+    }
+}
+```
+Notice that the sample object with a depth of 2 has its `origin_id` as 593, which is the `destination_id` of the depth 1 object.
+
+### Filtering on Metatype or Relationship
+
+In order to whittle down results to match only a specified Metatype or Metatype Relationship, filters have been provided on Metatype Name/ID and Relationship Name/ID as follows:
+```
+{
+    graph(
+        root_node: "595"
+        node_type: {        # filter nodes by metatype
+            name: "Asset"   # could use metatype ID instead
+        }
+        edge_type: {        # filter edges by relationship
+            id: "777"       # could use relationship name instead
+        }
+        depth: "3"
+    ){
+        depth
+        origin_id
+        origin_metatype_name
+        edge_id
+        edge_relationship_id
+        edge_relationship_name
+        destination_id
+        destination_metatype_name
+    }
+}
+```
+This would return only records that contain both an `Asset` metatype and the `inheritance` relationship:
+```
+{
+    "data": {
+        "graph": [
+            {
+                "depth": 1,
+                "origin_id": "595",
+                "origin_metatype_name": "Material",
+                "edge_id": "3",
+                "edge_relationship_id": "777",
+                "edge_relationship_name": "inheritance",
+                "destination_id": "593",
+                "destination_metatype_name": "Asset"
+            },
+            {
+                "depth": 2,
+                "origin_id": "593",
+                "origin_metatype_name": "Asset",
+                "edge_id": "4",
+                "edge_relationship_id": "777",
+                "edge_relationship_name": "inheritance",
+                "destination_id": "597",
+                "destination_metatype_name": "Component"
+            }
+        ]
+    }
+}
+```
+Note that `Asset` can be either the origin or the destination. If you want to search for a metatype in only the origin or destination position, simply search for `<name>_<property>` where name can be `origin` or `destination` and property is `id` or `name`. For example, to search only for relationships where Asset is the `destination`(outer node), you could type:
+```
+{
+    graph(
+        root_node: "595"
+        node_type: {       
+            destination_name: "Asset"   # could also be destination_id
+        }
+        edge_type: {
+            name: "inheritance"
+        }
+        depth: "3"
+    ){
+        depth
+        origin_id
+        origin_metatype_name
+        edge_id
+        edge_relationship_name
+        destination_id
+        destination_metatype_name
+    }
+}
+```
+This would return the following object where `Asset` is the destination metatype while filtering out any nodes with `Asset` as the origin.
+```
+{
+    "data": {
+        "graph": [
+            {
+                "depth": 1,
+                "origin_id": "595",
+                "origin_metatype_name": "Material",
+                "edge_id": "3",
+                "edge_relationship_name": "inheritance",
+                "destination_id": "593",
+                "destination_metatype_name": "Asset"
+            }
+        ]
+    }
+}
+```
