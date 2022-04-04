@@ -1,6 +1,6 @@
 If each of the following numbered steps are completed, then DeepLynx will be installed correctly. Common installation gotchas are discussed [here](Gotchas.md). Installation can be verified [here](Verifying-Installation.md).
 
-###**Steps**  
+### **Steps**  
 1. NodeJS must be installed. You can find the download for your platform here: https://nodejs.org/en/download/ **note** - Newer versions of Node may be incompatible with some of the following commands. The most recent version tested that works fully is 16.13.0 - the latest LTS version.  
 
 2. Clone the DeepLynx [repository](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/tree/master).
@@ -48,7 +48,7 @@ If each of the following numbered steps are completed, then DeepLynx will be ins
 
 **The bundled admin web GUI can be accessed at `{{your base URL}}` - default is `localhost:8090`**
 
-###**Enabling TimescaleDB**
+### **Enabling TimescaleDB**
 
 DeepLynx ships with the capability to utilize a Postgres plugin called TimescaleDB. We use this for the storage of time-series data as well as a potential target for raw data retention. This is a powerful tool and you must have it enabled in order to store time-series data on nodes.
 
