@@ -1,6 +1,6 @@
 If each of the following numbered steps are completed, then DeepLynx will be installed correctly. Common installation gotchas are discussed [here](Gotchas.md). Installation can be verified [here](Verifying-Installation.md).
 
-**Steps**  
+###**Steps**  
 1. NodeJS must be installed. You can find the download for your platform here: https://nodejs.org/en/download/ **note** - Newer versions of Node may be incompatible with some of the following commands. The most recent version tested that works fully is 16.13.0 - the latest LTS version.  
 
 2. Clone the DeepLynx [repository](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/tree/master).
@@ -47,3 +47,12 @@ If each of the following numbered steps are completed, then DeepLynx will be ins
 **Note:** DeepLynx ships with a Vue single page application which serves as the primary UI for the DeepLynx system. While you can run this [separately](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Administration-Web-App-Installation) (and it's recommended to do so if you're developing it) we suggest you use the `npm run start-with-web` command or `npm run build:dev` and `npm run start` to build and deploy the included Vue app alongside DeepLynx. This process may take a few minutes each time.
 
 **The bundled admin web GUI can be accessed at `{{your base URL}}` - default is `localhost:8090`**
+
+###**Enabling TimescaleDB**
+
+DeepLynx ships with the capability to utilize a Postgres plugin called TimescaleDB. We use this for the storage of time-series data as well as a potential target for raw data retention. This is a powerful tool and you must have it enabled in order to store time-series data on nodes.
+
+1. Change the `TIMESCALEDB_ENABLED` environment variable to read `true`
+2. Run `npm run migrate` - there are TimescaleDB specific migrations that must be ran in order for your installation to work correctly
+
+**Note:** Once you enable TimescaleDB you **cannot** disable it. Please make sure you absolutely need this extension of DeepLynx before taking steps to enable.
