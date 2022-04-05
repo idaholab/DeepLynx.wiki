@@ -379,7 +379,7 @@ Then the following query would return only the asset trigger:
 {
     metatypes{
         Trigger(
-            _requirement: {
+            _relationship: {
                 references: {
                     Asset: true
                 }
