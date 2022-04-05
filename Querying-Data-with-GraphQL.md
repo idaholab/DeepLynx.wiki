@@ -384,7 +384,10 @@ Then the following query would return only the asset trigger:
                     Asset: true
                 }
             }
-        )
+        ){
+            id
+            name
+        }
     }
 }
 
