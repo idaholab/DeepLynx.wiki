@@ -522,6 +522,8 @@ To run an introspective query on `_record` information for a relationship, you c
 
 ## Querying Graphs
 
+The `graph` wrapper allows users to query the graph-like structure of DeepLynx with nodes and edges combined. Each edge has two nodes on either side of it, and these node-edge-node pairs can branch out in complex structures. In order to return this structure and filter through it, there must be a root ## Querying Graphs
+
 The `graph` wrapper allows users to query the graph-like structure of DeepLynx with nodes and edges combined. Each edge has two nodes on either side of it, and these node-edge-node pairs can branch out in complex structures. In order to return this structure and filter through it, there must be a root node and depth specified. From this root node span any number of node-edge-node pairs, and for `n` levels of depth, `n` hops away from the root will also be returned. As this is a somewhat complex scenario to explain textually, see the diagram below for an example of a root node with id `595` and a depth of `3`:
 
 ![image](uploads/01c3221c4cc5a394b2af6cd861366973/image.png)
@@ -570,9 +572,9 @@ The following unique fields can be queried on for origin, edge and node (put int
 
         # edge information
         edge_id
-        edge_relationship_pair_id   # Metatype-Relationship-Metatype pair id 
-        edge_relationship_id        # Metatype Relationship id
-        edge_relationship_name      # Metatype Relationship name
+        relationship_pair_id        # Metatype-Relationship-Metatype pair id 
+        relationship_id             # Metatype Relationship id
+        relationship_name           # Metatype Relationship name
 
 
         # destination information
@@ -580,23 +582,20 @@ The following unique fields can be queried on for origin, edge and node (put int
         destination_metatype_id
         destination_metatype_name
 
-        depth
+        # graph metadata
+        depth               # number of layers removed from origin node
+        path                # path of nodes to get to destination id
     }
 }
 ```
 This metadata can also be searched on for each (`<name>` can contain `origin`, `destination` or `node`)
 ```
-<name>_data_source_id
-<name>_import_data_id
-<name>_data_staging_id
-<name>_type_mapping_transformation_id
-<name>_orginal_data_id
+<name>_data_source
 <name>_metadata
-<name>_created_at
-<name>_modified_at
-<name>_deleted_at
 <name>_created_by
+<name>_created_at
 <name>_modified_by
+<name>_modified_at
 ```
 
 ### Example Query
