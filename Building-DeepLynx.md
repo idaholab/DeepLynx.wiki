@@ -12,8 +12,8 @@ If each of the following numbered steps are completed, then DeepLynx will be ins
 
 4. Copy and rename `.env-sample` to `.env`.
 
-5. Update `.env` file. See the `readme` or comments in the file itself for details. Ensure that you update the ENCRYPTION_KEY_PATH environment variable in `.env` to reflect the absolute path of a RSA private key.
- 
+5. Update `.env` file. See the `readme` or comments in the file itself for details. 
+
 6. To build the database using docker, follow step **a**. To use a dedicated PostgreSQL database, follow step **b**. Then continue to step 7.   
 
 - 6a) Building the database using Docker:  
