@@ -8,11 +8,14 @@ Sections marked with ! are in progress.
  -  [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
 
 ### Getting Started
+ -  [Installing and Running DeepLynx](Installing-and-Running-Deep-Lynx)
  -  [DeepLynx Requirements](DeepLynx-Requirements)
- -  [Building DeepLynx](Building-DeepLynx)
- -  [Gotchas](Gotchas)
  -  [Verifying Installation](Verifying-Installation)
  -  [Next Steps](Next-Steps)
+
+#### Building From Source
+ -  [Building DeepLynx](Building-DeepLynx)
+ -  [Gotchas](Gotchas)
 
 ### Admin Web App
  - [When to Use This Section](When-To-Use-AdminWebApp-Section)
