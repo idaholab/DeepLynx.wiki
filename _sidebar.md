@@ -9,11 +9,11 @@ Sections marked with ! are in progress.
 
 ### Getting Started
  -  [Installing and Running DeepLynx](Installing-and-Running-Deep-Lynx)
- -  [DeepLynx Requirements](DeepLynx-Requirements)
  -  [Verifying Installation](Verifying-Installation)
  -  [Next Steps](Next-Steps)
 
 #### Building From Source
+ -  [DeepLynx Requirements](DeepLynx-Requirements)
  -  [Building DeepLynx](Building-DeepLynx)
  -  [Gotchas](Gotchas)
 
