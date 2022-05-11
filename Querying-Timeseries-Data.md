@@ -80,23 +80,23 @@ Basic query functionality has been provided via the Admin Web App for querying a
 
 Because all timeseries data is attached to nodes, the first step is to navigate to the Data Query portion and run a query which will return the node timeseries data is attached to.
 
-![](RackMultipart20220511-1-utmxv1_html_9673d93d218e28e5.png)
+![image](uploads/a4eb23dae56d98a6500f7bddf262393b/image.png)
 
 Currently the timeseries information is only available when selecting a node through the graph view.
 
 Select a node, on the right-hand side of the graph view you should see the following sections – with Timeseries being the last in the list.
 
-![](RackMultipart20220511-1-utmxv1_html_768f62bd20c8fef5.png)
+![image](uploads/f5d62ca79057caab87bc19d144c32433/image.png)
 
 Once you have selected a node, you can click on the Timeseries Data drop-down to find this menu.
 
-![](RackMultipart20220511-1-utmxv1_html_d4c73438db47fd3b.png)
+![image](uploads/0c01c20c957ab2dd14aeaeacc2020110/image.png)
 
 A node might have various kinds of timeseries data attached to it, each listed here. You will notice that the name reflects the same name you gave your transformation created in the previous step. This is important to note and will allow you to more easily manage the different timeseries data attached to a node.
 
 Click the eye to bring up the search and visualization layer for timeseries data on that node.
 
-![](RackMultipart20220511-1-utmxv1_html_f91a996d47e0a920.png)
+![image](uploads/cdfa8480efe3b3d1f6de44694d6e3fae/image.png)
 
 Currently only basic time search functionality on the primary timestamp is supported. You may select a date range and have your data returned from within that time range. More features are slated to be added, and more features exist on the REST endpoint than what are available on the Admin Web App.
 
