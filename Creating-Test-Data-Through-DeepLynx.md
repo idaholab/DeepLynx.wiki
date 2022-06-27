@@ -6,9 +6,9 @@
 
 Creating Nodes and Edges inside DeepLynx is easy. In this article, we will go over the process using the Test Data Creation UI within DeepLynx.
 
-1. Navigate to the Test Data tab under Data on the left hand menu. 
+1. Navigate to the Data Management tab under Data on the left hand menu. 
    
-![image](uploads/Test-Data/Navigate-to-Test-Data.png)
+![DataManagementView](uploads/a3b69385326e4785efa1fda3e07b3a6f/DataManagementView.png)
 
 2. Select your desired data source. 
    
