@@ -1,8 +1,9 @@
 # Data Targets  
 
-## Requirments  
+## Requirements  
 
-- Follow the general setup
+- Completed Getting Started
+- Created a container
 
 ## Usage
 Data Targets are used when a query result needs to be sent to an external endpoint on a regular interval.  
@@ -19,3 +20,4 @@ To create data targets you will need to use Postman or another http client (In t
 - The post request is found under DeepLynx/{container id}/export/datatargets{data target id}/ POST Create Data Target
 - Edit parameters to specify container
 - Edit request body
+![image](uploads/6d74d06394eb8265affe5006e8fbd9fa/image.png)
