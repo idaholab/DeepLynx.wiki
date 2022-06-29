@@ -16,8 +16,8 @@ To create a DataTarget the user specifies the query they want to use, their targ
 
   
 ### Creating Data Targets
-To create data targets you will need to use Postman or another http client (In the future, there will be a GUI for creation)
-- The post request is found under DeepLynx/{container id}/export/datatargets{data target id}/ POST Create Data Target
-- Edit parameters to specify container
-- Edit request body
+To create data targets you will need to use Postman or another http client (In the future, there will be a GUI for creation)  
+- The post request is found under DeepLynx/{container id}/export/datatargets{data target id}/ POST Create Data Target  
+- Edit parameters to specify container  
+- Edit request body  
 ![image](uploads/6d74d06394eb8265affe5006e8fbd9fa/image.png)
