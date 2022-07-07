@@ -522,8 +522,6 @@ To run an introspective query on `_record` information for a relationship, you c
 
 ## Querying Graphs
 
-The `graph` wrapper allows users to query the graph-like structure of DeepLynx with nodes and edges combined. Each edge has two nodes on either side of it, and these node-edge-node pairs can branch out in complex structures. In order to return this structure and filter through it, there must be a root ## Querying Graphs
-
 The `graph` wrapper allows users to query the graph-like structure of DeepLynx with nodes and edges combined. Each edge has two nodes on either side of it, and these node-edge-node pairs can branch out in complex structures. In order to return this structure and filter through it, there must be a root node and depth specified. From this root node span any number of node-edge-node pairs, and for `n` levels of depth, `n` hops away from the root will also be returned. As this is a somewhat complex scenario to explain textually, see the diagram below for an example of a root node with id `595` and a depth of `3`:
 
 ![image](uploads/01c3221c4cc5a394b2af6cd861366973/image.png)
