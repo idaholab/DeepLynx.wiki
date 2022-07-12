@@ -211,12 +211,12 @@ The query below will request **all** possible fields for the “Requirement” M
 
 ### Filtering Results 
 
-There are many cases where, instead of simply listing all the instances of a given metatype, the user will want to filter their results to meet certain criteria. Filtering is easily broken down by fields, with the argument as a string as follows:
+There are many cases where, instead of simply listing all the instances of a given metatype, the user will want to filter their results to meet certain criteria. Filtering is easily broken down by fields, with the argument as an object as follows
 
 ```
 {
     metatypes{
-        Requirement(name: "M21 - Total Cesium Loading"){
+        Requirement(name: {operator: "eq", value :"M21 - Total Cesium Loading"}){
             id
             name
             type
@@ -230,19 +230,7 @@ This query would return all requirements with the specified name from DeepLynx, 
 
 #### Using Operators
 
-The string portion of the query actually consists of two parts: a search operator, and the data to search on. As we can see from the query above, the search operator defaults to an implicit "eq". The same query could be rewritten as 
-
-```
-{
-    metatypes{
-        Requirement(name: "eq M21 - Total Cesium Loading"){
-            ... <fields>
-        }
-    }
-}
-```
-
-and would return identical results. The search operators are as follows:
+The object portion of the query actually consists of two parts: a search operator, and the data to search on. The search operators are as follows:
 
 | Operator | Description | Returns | Example |
 | -------- | ----------- | ------- | ------- |
@@ -260,8 +248,8 @@ There will likely be situations in which you want to filter on multiple fields w
 {
     metatypes{
         Requirement(
-            id: "> 200"
-            name: "like %M21%"
+            id: {operator: ">" value:"200"}
+            name: {operator: "like" value: "%M21%"}
         ){
             id
             name
@@ -310,7 +298,7 @@ To query on a sub-property of `_record`, the syntax is as follows:
 {
     metatypes{
         Requirement(
-            _record: {id: "> 200"}
+            _record: {id: {operator: ">", value:"> 200"}}
         ){
             _record{
                 data_source_id
@@ -330,7 +318,7 @@ The main difference here is that, because `_record` is an Object, its sub-proper
 {
     metatypes{
         Requirement(
-            _record: {id: "> 200" data_source_id: "2"}
+            _record: {id: {operator:">" value: "200"} data_source_id: { operator: "eq" , value :"2"}}
         ){
             ... <fields>
         }
