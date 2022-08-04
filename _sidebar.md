@@ -37,7 +37,7 @@ Sections marked with ! are in progress.
 #### Data Ingestion
  * [Standard Data Source](Create-a-Data-Source)
  * [Jazz/DNG Data Source](Jazz-Data-Source)
- * [Timeseries Data](Querying-Timeseries-Data)
+ * [Timeseries Data (Legacy)](Querying-Timeseries-Data)
  - ! [HTTP Data Source](HTTP-Data-Source)
  - ! [Aveva Data Source](Aveva-Data-Source)
 
@@ -57,7 +57,7 @@ Sections marked with ! are in progress.
  * [Querying Data - Legacy](Querying-Data)
  * [Exporting Data](Exporting-Data)
  * [Querying Data](Querying-Data-With-GraphQL)
- * [Querying Timeseries Data](Querying-Timeseries-Data)
+ * [Querying Timeseries Data (Legacy)](Querying-Timeseries-Data)
  * [Querying Jazz Data](Querying-Jazz-Data)
 
 #### Event System
