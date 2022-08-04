@@ -1,4 +1,4 @@
-# DeepLynx Timeseries Data Storage and Querying Capability
+# DeepLynx Timeseries Data Storage and Querying Capability **LEGACY**
 
 ## History and Reasoning
 
