@@ -2,50 +2,93 @@
 
 ## History and Reasoning
 
-As of the 0.4.20-rc release, DeepLynx's ability to store and query Timeseries data has changed slightly. 
+As of the 0.4.20-rc release, DeepLynx's ability to store and query Timeseries data has changed slightly.
 
-- **Storing each timeseries entry as a node on the graph:** Considering the amount of time series data there is per sensor, this quickly overwhelms the graph and had the potential to drastically increase latency when querying or manipulating the graph. Storing as nodes also did not maintain order, order would have to be artificially enforced by choosing a property of the timeseries data to sort on.
-- **Storing timeseries data as files:** In this solution users would typically create a node with metadata about the series of measurements contained in a file or multiple files. They would then upload those files to DeepLynx's blob storage system and attach them to the relevant node. While this eliminated the problem of having an unwieldly number of nodes, hiding the files in blobs meant that DeepLynx lacked the capability to query parts of the data not contained or covered in the metadata stored earlier. This method also necessitated the user downloading the data and using a third-party program to display it.
+We found that the current method of timeseries data storage was not rapid enough to handle very large data streams in a relatively quick manner. This caused data ingestion issues as the pipeline could become saturated by timeseries data. When you have to chunk each piece of data, fetch its mappings and transformations, and then take that data and insert it into the database you start to run into high times for processing.
 
-To improve on the existing solutions, the following feature set was adopted as a target for DeepLynx timeseries data storage and querying capabilities.
+We recognized early on that timeseries data rarely changed structure or naming schemes, and that petabytes of data could have the exact same structure for each individual reading. We were wasting valuable cycles running and checking transformations against data that really didn't need more than an initial structure presented to the system. We also recognized that the timeseries data was confusing and that the attachement to nodes was spotty at best.  These reasons and more prompted us to redesign timeseries data storage.
 
-- Timeseries data must follow the same data ingestion route as before
-- Timeseries data must be mapped to a timeseries specific database table prior to storage
-- Users must be able to query timeseries data quickly and without having to first download or leave DeepLynx
-- Users must be able to perform simple filtering and ordering on their timeseries data
-- Support for managing terabytes of timeseries data
+Instead of sending your data to the same data source, now you must create a Timeseries Data Source. Each of these Data Sources provide a receptacle for timeseries data, with the structure defined beforehand. Declaring structure upfront, or from an initial file, allows us to more rapidly ingest and process timeseries data.
 
-We're happy to note that the 0.3.3-rc release has met these goals.
+While the legacy method for storing timeseries data will still continue to be available, we highly recommend that you follow this new method.
 
 ## How Timeseries Storage Works
 
-## Mapping and Transformations for Timeseries Data
+![TimeseriesAsDataSource.drawio__1\_](uploads/6c72ed4c2978a20faaef9289c4724238/TimeseriesAsDataSource.drawio__1\_.png)
 
-Like mappings and transformations for nodes and edges, you must first navigate to the Type Mapping section of DeepLynx. There you should see entries whose sample data matches the structure of the timeseries data you previously ingested
+Above is a brief diagram outlining at least the basic changes to the Data Source system. Now, in order to ingest timeseries data users must first create a Data Source who's type is `timeseries`. As part of that creation process users teach DeepLynx the shape of the timeseries data flowing into that source.  Below are instructions on how to create the data source and perform that initial data mapping.
 
-Click the pencil to the side of the listed type mapping to open up the transformation listing and creation dialog box, like below.
+## Creating a Timeseries Data Source
 
-Click "Create New Transformation" and in the following screen name your transformation and select "Time-series Data" from the drop-down menu labeled "Resulting Data Type".
+In order to ingest timeseries data you must first create a Timeseries Data source. Navigate first to the Data Sources page.
 
-Selecting this option will present you with the following new options.
+![image](uploads/de6908868641bae71c5d25f16265e52f/image.png)
 
-The first four boxes are information regarding what node in the graph this data should be attached to. This allows you to select the Data Source the node originated from, its type, and you may either provide its original ID or select a key from your timeseries payload which represents the original ID of the node as it exists in you graph. **Note:** The ID does not refer to the DeepLynx internal ID assigned to the node, but to it's original ID you specified using the "unique identifier" field when creating the transformation which generated said node. If your node does not have an original ID, such as created manually, an upcoming patch to timeseries data will add a new field to this area of transformations allowing you to specify the internal DeepLynx ID instead of the original ID.
+Now you should see a screen similar to the one below. Click the button for "New Data Source"
 
-After you have specified the target node, it is time to design the database table your timeseries data will be stored in. This portion of the GUI is designed to reflect a literal database table which will be created after you save this transformation. **Note: you cannot edit this table after creation, only delete and recreate so be sure of your structure prior to saving.**
+![image](uploads/7069860ad84b849330d6c70be0fed6d8/image.png)
+
+In the following modal, select the Timeseries option to begin the process.
+
+![image](uploads/d6be2e162e4c491ed1fce80b64c27375/image.png)
+
+Selecting this option will present you with the following screen. Don't let this overwhelm you, we will walk you through the whole process.
+
+![image](uploads/4ed268a54e8250c14746dae8567628b2/image.png)
+
+You should see two distinct sections: Table Design and Node Attachment Parameters. We will explain both in detail.
+
+#### Table Design
+
+You must design the database table in which your timeseries data will be stored in. This portion of the GUI is designed to reflect a literal database table which will be created after you save this source. **Note: you cannot currently edit this table after creation, only delete and recreate so be sure of your structure prior to saving.**
 
 A timeseries table must have at least two columns, so click the "Add Column" button twice.
 
-You will notice that the first column's data type is selected for you and greyed out. For timeseries data to be stored and this table created, we must include a "Primary timestamp". This is the absolute timestamp of your entry. When searching based on time, this is the field you would use to handle ranges. Name your column and select the key from the payload which contains your timestamp.
+You will notice that the first column's data type is selected for you and greyed out. For timeseries data to be stored and this table created, we must include a "Primary timestamp". This is the absolute timestamp of your entry. When searching based on time, this is the field you would use to handle ranges. Name your column and select the key from the payload which contains your timestamp. A primary timestamp can be either a number, number64, or date.
 
-You will see there is an additional field for columns with the date type. This is the format column. You must tell DeepLynx how your time is formatted so that we can parse it correctly. If your timestamp is already in ISO format, you can safely ignore this. If it is not – you must provide a template string telling DeepLynx how your timestamp is formatted.
+**Date:** If you select this type you will see there is an additional field for columns with the date type in a drop down.
 
-For example – the timestamp "2022-03-30 08:39:40" can be represented as "yyyy-mm-dd hh:mm:ss". You can find more information on what consists of a valid time format string here - <https://date-fns.org/v2.28.0/docs/parse>.
+![image](uploads/09d9eacf411a4dce3b90a8d2958dba3b/image.png)
 
-Now that you've completed the primary timestamp field, you can add as many additional columns to your table as you'd like. For each column you must specify a unique name, a data type, and which key from the payload contains the value you wish to be mapped to that column.
+ This is the format value. You must tell DeepLynx how your time is formatted so that we can parse it correctly. If your timestamp is already in ISO format, you can safely ignore this. If it is not – you must provide a template string telling DeepLynx how your timestamp is formatted.
+
+For example – the timestamp "2022-03-30 08:39:40" can be represented as "YYYY-MM-DD HH:MI:SS". You can find more information on what consists of a valid time format string [here](https://www.postgresql.org/docs/current/functions-formatting.html#FUNCTIONS-FORMATTING-DATETIME-TABLE). **Note:** This is a valid format string for the Postgres database function for parsing time from a string.
+
+**Number/Number64:** If you select this option you will see that this field too has an additional value in a dropdown: Chunk Interval\
+![image](uploads/3b8eb04494b0a5287a1aa140dde73a91/image.png)We use TimescaleDB for out timeseries storage. As such, when you select a non-timestamp to serve as the primary key in your table you must tell the program how it should decide to partition and chunk your data. For example, if the data you have ranges between 1 and 1,000,000,000, and for each number there is only one value, you might decide to chunk it every 100,000 values. You need to think about how much data you'll have in each portion of your range and decide the value. Help can be found [here.](https://docs.timescale.com/timescaledb/latest/how-to-guides/hypertables/about-hypertables/#hypertable-partitioning)
+
+Now that you've completed the primary timestamp field, you can add as many additional columns to your table as you'd like. For each column you must specify a unique name, a data type, and which property name from the payload you will be sending. For example given a JSON object like:
+
+```plaintext
+{Time: "timestamp", Value: "value"}
+```
+
+Or a CSV like:
+
+```plaintext
+Time, Value
+timestamp,value
+```
+
+You might design your table like this - note the difference between column and property name. Property name refers to where the value exists in your payload and how it's named - it acts like a mini mapping for DeepLynx to know what column in your table that value belongs to.
+
+![image](uploads/ba9e0ec34cc440590fcb68657209349f/image.png)
 
 Once you've completed your table design, you may also add conditions and change configuration options – each of these functions identically to transformations that produce edges or nodes and are completely optional.
 
 Once you've saved your transformation and enabled your type mapping, retained data and new data flowing to your data source should be mapped and sent into the proper timeseries table.
+
+#### Node Attachment Parameters
+
+Timeseries data and storage is useful in and of itself, but where it this system shines is in the ability to associate a node with a given set of timeseries data. For example, if you have a set of nodes representing a sensor net - using this method you could create a timeseries data source for each or all of the sensors, and then tell DeepLynx to associate your new Timeseries Data Source with the nodes of your choice. 
+
+This table allows you to add filters to indicate to DeepLynx what nodes should be matched up to this data source.  You may have multiple filters, but they will be applied using AND - not OR (support for specifying complex conditions will eventually be added).
+
+Here is an example showing that our new data source should be associated with every node from a specific data source and matching a specific Metatype.
+
+![image](uploads/76fb321be7569cd5d7d3b41d0b8f8d26/image.png)
+
+**Note:** Unlike the table design, you can edit these conditions at any point in time. The associations will then be updated automatically.
 
 ## Querying Timeseries Data
 
@@ -53,7 +96,7 @@ Once you've saved your transformation and enabled your type mapping, retained da
 
 Basic query functionality has been provided via the Admin Web App for querying and displaying timeseries data. All functionality pictured below is enabled by the REST api functionality explained in the next section.
 
-Because all timeseries data is attached to nodes, the first step is to navigate to the Data Query portion and run a query which will return the node timeseries data is attached to.
+Currently all timeseries data is attached to nodes. The first step is to navigate to the Data Query portion and run a query which will return the node timeseries data is attached to.
 
 ![image](uploads/a4eb23dae56d98a6500f7bddf262393b/image.png)
 
@@ -67,7 +110,7 @@ Once you have selected a node, you can click on the Timeseries Data drop-down to
 
 ![image](uploads/0c01c20c957ab2dd14aeaeacc2020110/image.png)
 
-A node might have various kinds of timeseries data attached to it, each listed here. You will notice that the name reflects the same name you gave your transformation created in the previous step. This is important to note and will allow you to more easily manage the different timeseries data attached to a node.
+A node might have various kinds of timeseries data attached to it, each listed here. You will notice that the name reflects the same name you gave your data source created in the previous step. This is important to note and will allow you to more easily manage the different timeseries data attached to a node.
 
 Click the eye to bring up the search and visualization layer for timeseries data on that node.
 
@@ -77,11 +120,9 @@ Currently only basic time search functionality on the primary timestamp is suppo
 
 Once you've selected your time range, click "Search". After you've searched you can page through the data using the table controls, as well as order the data based on any of the columns available to you.
 
-You will also see a new section appear called "Visualization". This section contains some basic visualizations, currently limited to a line graph. Simply follow the on-screen prompts to create a basic graph.
-
 ### Via the REST API
 
-**Note:** Like the Admin Web App prior to attempting to query timeseries data you must know what node your timeseries data is attached to, it is your basis for all timeseries queries and is encoded in the URL you must POST a GraphQL formatted query to.
+**Note:** Like the Admin Web App prior to attempting to query timeseries data you must know what node your timeseries data is attached to, it is your basis for all timeseries queries and is encoded in the URL you must POST a GraphQL formatted query to. Eventually a way to query timeseries data without having to first attach it to a node will be created.
 
 **Dynamic GraphQL Schema**
 
@@ -108,10 +149,9 @@ Here is an example introspective query - this one simply returns a list of all p
     } 
   } 
 } 
-
 ```
 
-Note: Not all types that are returned by this query are Timeseries/Transformation types. Some might be native GraphQL types.
+Note: Not all types that are returned by this query are Timeseries types Some might be native GraphQL types.
 
 **Writing Queries**
 
@@ -127,22 +167,21 @@ The \*\*most important thing\*\* to remember is that the endpoint to which you s
 
 The objective of querying timeseries data is to allow the user to swiftly retrieve all timeseries data within a time range and which match a certain set of filters based on the user created timeseries database table's columns.
 
-The following steps will demonstrate how a user will receive timeseries data for a given node which has a timeseries structure named `PrimaryHeatPipe`.
+The following steps will demonstrate how a user will receive timeseries data for a given node which has a timeseries structure named `PrimaryHeatPipe1`.
 
-A user must know the name of the GraphQL type for "PrimaryHeatPipe". This is done most easily by running the introspective query listed earlier in this page and searching for a type by, or close to, that name. In this case the name of the GraphQL type should be the exact same – "PrimaryHeatPipe". Note: table names that consist of more than one word will have their spaces replaced by the \_ character. So "Maintenance Entry" would become "Maintenance_Entry" in the GraphQL schema. A transformation table whose name starts with a number will have \_ prepended to its name. So "1 Maintenance" would become "\_1_Maintenance".
+A user must know the name of the GraphQL type for "PrimaryHeatPipe1". This is done most easily by running the introspective query listed earlier in this page and searching for a type by, or close to, that name. In this case the name of the GraphQL type should be the exact same – "PrimaryHeatPipe1". Note: table names that consist of more than one word will have their spaces replaced by the \_ character. So "Maintenance Entry" would become "Maintenance_Entry" in the GraphQL schema. A transformation table whose name starts with a number will have \_ prepended to its name. So "1 Maintenance" would become "\_1_Maintenance".
 
 Optional - Just like on the main GraphQL schema, you can run an introspective query on the "Requirement" type to see what fields may exist for you to request and query against. The following query illustrates how to accomplish this. The fields returned from this query represent all valid fields upon which you can filter or request, as well as their datatypes.
 
 ```plaintext
 {
-    PrimaryHeatPipe
+    PrimaryHeatPipe1 {
         heaterTemp
         dateTime
         …… // the above fields and any additional fields map directly to the column names of the table the user designed
         _record {
             count // total count of all records returned as part of query, regardless of limit and page	
             metadata // json response containing metadata for entry, such as failed conversions
-            nodes // an array of all node ids this timeseries entry is attached to
         }
     }
 }
@@ -153,7 +192,7 @@ You might see the following response
 ```plaintext
 {
     "data": {
-        "PrimaryHeatPipe": [
+        "PrimaryHeatPipe1": [
             {
                 "heaterTemp": 139.8,
                 "dateTime": "1648651239000",
@@ -190,7 +229,7 @@ The operator field may contain any of the following values.
 |----------|-------------|---------|---------|
 | `eq` | Equals or equal to. This is the implicit behavior. | All timeseries with specified fields matching the expression | (name: {operator: “eq”, value: “test”}) |
 | `neq` | Non-equal or not equal to. | All entries except those with specified fields matching the expression | (name: {operator: “neq”, value: “test”}) |
-| `like` | Matches results against a passed-in pattern. Uses wildcard `%` for any number of characters and `\_` to match 1 character. Wildcard behavior mimics that of [Postgres](https://www.postgresql.org/docs/9.3/functions-matching.html). | All nodes whose specified fields match the given pattern | (name: {operator: “like”, value: “%M21%”})searches for "M21" anywhere in the name |
+| `like` | Matches results against a passed-in pattern. Uses wildcard `%` for any number of characters and `\\\_` to match 1 character. Wildcard behavior mimics that of [Postgres](https://www.postgresql.org/docs/9.3/functions-matching.html). | All nodes whose specified fields match the given pattern | (name: {operator: “like”, value: “%M21%”})searches for "M21" anywhere in the name |
 | `in` | Matches one result from an array of options. | All entries whose specified fields match one option in the array | (name: {operator: “in”, value: \[“test”, “test2”\]}) |
 | `between` | Matches results who’s specified value falls between a user defined range. | All entries who’s value fall between a range , used extensively when querying against the primary timestamp | (name: {operator: “in”, value: \[“test”, “test2”\]}) |
 | `>`, `<` , `<=` , `>=` | Check if a numerical field is less than or greater than a certain value. | All nodes whose specified fields are greater than or less than the given value) | dateTime:{ Operator: "between", value: \["2022-03-20", "2022-03-31"\] } |
