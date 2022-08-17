@@ -6,7 +6,7 @@ As of the 0.4.20-rc release, DeepLynx's ability to store and query Timeseries da
 
 We found that the current method of timeseries data storage was not rapid enough to handle very large data streams in a relatively quick manner. This caused data ingestion issues as the pipeline could become saturated by timeseries data. When you have to chunk each piece of data, fetch its mappings and transformations, and then take that data and insert it into the database you start to run into high times for processing.
 
-We recognized early on that timeseries data rarely changed structure or naming schemes, and that petabytes of data could have the exact same structure for each individual reading. We were wasting valuable cycles running and checking transformations against data that really didn't need more than an initial structure presented to the system. We also recognized that the timeseries data was confusing and that the attachement to nodes was spotty at best.  These reasons and more prompted us to redesign timeseries data storage.
+We recognized early on that timeseries data rarely changed structure or naming schemes, and that petabytes of data could have the exact same structure for each individual reading. We were wasting valuable cycles running and checking transformations against data that really didn't need more than an initial structure presented to the system. We also recognized that the timeseries data was confusing and that the attachement to nodes was spotty at best. These reasons and more prompted us to redesign timeseries data storage.
 
 Instead of sending your data to the same data source, now you must create a Timeseries Data Source. Each of these Data Sources provide a receptacle for timeseries data, with the structure defined beforehand. Declaring structure upfront, or from an initial file, allows us to more rapidly ingest and process timeseries data.
 
@@ -16,7 +16,7 @@ While the legacy method for storing timeseries data will still continue to be av
 
 ![TimeseriesAsDataSource.drawio__1\_](uploads/6c72ed4c2978a20faaef9289c4724238/TimeseriesAsDataSource.drawio__1\_.png)
 
-Above is a brief diagram outlining at least the basic changes to the Data Source system. Now, in order to ingest timeseries data users must first create a Data Source who's type is `timeseries`. As part of that creation process users teach DeepLynx the shape of the timeseries data flowing into that source.  Below are instructions on how to create the data source and perform that initial data mapping.
+Above is a brief diagram outlining at least the basic changes to the Data Source system. Now, in order to ingest timeseries data users must first create a Data Source who's type is `timeseries`. As part of that creation process users teach DeepLynx the shape of the timeseries data flowing into that source. Below are instructions on how to create the data source and perform that initial data mapping.
 
 ## Creating a Timeseries Data Source
 
@@ -50,7 +50,7 @@ You will notice that the first column's data type is selected for you and greyed
 
 ![image](uploads/09d9eacf411a4dce3b90a8d2958dba3b/image.png)
 
- This is the format value. You must tell DeepLynx how your time is formatted so that we can parse it correctly. If your timestamp is already in ISO format, you can safely ignore this. If it is not – you must provide a template string telling DeepLynx how your timestamp is formatted.
+This is the format value. You must tell DeepLynx how your time is formatted so that we can parse it correctly. If your timestamp is already in ISO format, you can safely ignore this. If it is not – you must provide a template string telling DeepLynx how your timestamp is formatted.
 
 For example – the timestamp "2022-03-30 08:39:40" can be represented as "YYYY-MM-DD HH:MI:SS". You can find more information on what consists of a valid time format string [here](https://www.postgresql.org/docs/current/functions-formatting.html#FUNCTIONS-FORMATTING-DATETIME-TABLE). **Note:** This is a valid format string for the Postgres database function for parsing time from a string.
 
@@ -80,9 +80,9 @@ Once you've saved your transformation and enabled your type mapping, retained da
 
 #### Node Attachment Parameters
 
-Timeseries data and storage is useful in and of itself, but where it this system shines is in the ability to associate a node with a given set of timeseries data. For example, if you have a set of nodes representing a sensor net - using this method you could create a timeseries data source for each or all of the sensors, and then tell DeepLynx to associate your new Timeseries Data Source with the nodes of your choice. 
+Timeseries data and storage is useful in and of itself, but where it this system shines is in the ability to associate a node with a given set of timeseries data. For example, if you have a set of nodes representing a sensor net - using this method you could create a timeseries data source for each or all of the sensors, and then tell DeepLynx to associate your new Timeseries Data Source with the nodes of your choice.
 
-This table allows you to add filters to indicate to DeepLynx what nodes should be matched up to this data source.  You may have multiple filters, but they will be applied using AND - not OR (support for specifying complex conditions will eventually be added).
+This table allows you to add filters to indicate to DeepLynx what nodes should be matched up to this data source. You may have multiple filters, but they will be applied using AND - not OR (support for specifying complex conditions will eventually be added).
 
 Here is an example showing that our new data source should be associated with every node from a specific data source and matching a specific Metatype.
 
@@ -122,7 +122,7 @@ Once you've selected your time range, click "Search". After you've searched you 
 
 ### Via the REST API
 
-**Note:** Like the Admin Web App prior to attempting to query timeseries data you must know what node your timeseries data is attached to, it is your basis for all timeseries queries and is encoded in the URL you must POST a GraphQL formatted query to. Eventually a way to query timeseries data without having to first attach it to a node will be created.
+**Note:** Like the Admin Web App, you must know what node your timeseries data is attached to prior to attempting to. Eventually a way to query timeseries data without having to first attach it to a node will be created.
 
 **Dynamic GraphQL Schema**
 
@@ -229,7 +229,7 @@ The operator field may contain any of the following values.
 |----------|-------------|---------|---------|
 | `eq` | Equals or equal to. This is the implicit behavior. | All timeseries with specified fields matching the expression | (name: {operator: “eq”, value: “test”}) |
 | `neq` | Non-equal or not equal to. | All entries except those with specified fields matching the expression | (name: {operator: “neq”, value: “test”}) |
-| `like` | Matches results against a passed-in pattern. Uses wildcard `%` for any number of characters and `\\\_` to match 1 character. Wildcard behavior mimics that of [Postgres](https://www.postgresql.org/docs/9.3/functions-matching.html). | All nodes whose specified fields match the given pattern | (name: {operator: “like”, value: “%M21%”})searches for "M21" anywhere in the name |
+| `like` | Matches results against a passed-in pattern. Uses wildcard `%` for any number of characters and `\\\\\\\_` to match 1 character. Wildcard behavior mimics that of [Postgres](https://www.postgresql.org/docs/9.3/functions-matching.html). | All nodes whose specified fields match the given pattern | (name: {operator: “like”, value: “%M21%”})searches for "M21" anywhere in the name |
 | `in` | Matches one result from an array of options. | All entries whose specified fields match one option in the array | (name: {operator: “in”, value: \[“test”, “test2”\]}) |
 | `between` | Matches results who’s specified value falls between a user defined range. | All entries who’s value fall between a range , used extensively when querying against the primary timestamp | (name: {operator: “in”, value: \[“test”, “test2”\]}) |
 | `>`, `<` , `<=` , `>=` | Check if a numerical field is less than or greater than a certain value. | All nodes whose specified fields are greater than or less than the given value) | dateTime:{ Operator: "between", value: \["2022-03-20", "2022-03-31"\] } |
