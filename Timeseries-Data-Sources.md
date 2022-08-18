@@ -90,6 +90,18 @@ Here is an example showing that our new data source should be associated with ev
 
 **Note:** Unlike the table design, you can edit these conditions at any point in time. The associations will then be updated automatically.
 
+## Ingesting Timeseries Data
+
+Timeseries data is ingested exactly the same way as standard data - by POSTing data or a file to:
+
+```
+/containers/:containerID/import/datasources/:sourceID/imports
+```
+
+You may send an array of JSON objects, a csv file, a JSON file who's root object is an array of objects, or an XML file (note that XML is untested with timeseries data). DeepLynx will then note that its processing data for a timeseries data source, and will act accordingly. 
+
+During processing DeepLynx will attempt to map your data using the Property Name for each column that you specified in table creation. Additional, unmapped values will be ignored. Null or missing values will be ignored.
+
 ## Querying Timeseries Data
 
 ### Via the UI
@@ -229,7 +241,7 @@ The operator field may contain any of the following values.
 |----------|-------------|---------|---------|
 | `eq` | Equals or equal to. This is the implicit behavior. | All timeseries with specified fields matching the expression | (name: {operator: “eq”, value: “test”}) |
 | `neq` | Non-equal or not equal to. | All entries except those with specified fields matching the expression | (name: {operator: “neq”, value: “test”}) |
-| `like` | Matches results against a passed-in pattern. Uses wildcard `%` for any number of characters and `_` to match 1 character. Wildcard behavior mimics that of [Postgres](https://www.postgresql.org/docs/9.3/functions-matching.html). | All nodes whose specified fields match the given pattern | (name: {operator: “like”, value: “%M21%”})searches for "M21" anywhere in the name |
+| `like` | Matches results against a passed-in pattern. Uses wildcard `%` for any number of characters and `\_` to match 1 character. Wildcard behavior mimics that of [Postgres](https://www.postgresql.org/docs/9.3/functions-matching.html). | All nodes whose specified fields match the given pattern | (name: {operator: “like”, value: “%M21%”})searches for "M21" anywhere in the name |
 | `in` | Matches one result from an array of options. | All entries whose specified fields match one option in the array | (name: {operator: “in”, value: \[“test”, “test2”\]}) |
 | `between` | Matches results who’s specified value falls between a user defined range. | All entries who’s value fall between a range , used extensively when querying against the primary timestamp | (name: {operator: “in”, value: \[“test”, “test2”\]}) |
 | `>`, `<` , `<=` , `>=` | Check if a numerical field is less than or greater than a certain value. | All nodes whose specified fields are greater than or less than the given value) | dateTime:{ Operator: "between", value: \["2022-03-20", "2022-03-31"\] } |
