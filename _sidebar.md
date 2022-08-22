@@ -55,12 +55,12 @@ Sections marked with ! are in progress.
 
 
 #### Data Querying
- * [Querying Data - Legacy](Querying-Data)
  * [Exporting Data](Exporting-Data)
  * [Querying Data](Querying-Data-With-GraphQL)
  * [Querying Timeseries Data](Timeseries-Data-Sources)
  * [Querying Timeseries Data (Legacy)](Querying-Timeseries-Data)
  * [Querying Jazz Data](Querying-Jazz-Data)
+ * [Querying Data - Legacy](Querying-Data)
 
 #### Event System
  * [Creating and Listening to Events](Creating-and-Listening-to-Events)
