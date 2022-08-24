@@ -733,4 +733,4 @@ This would return the following object where `Asset` is the destination metatype
 
 ## Querying Timeseries Data
 
-For more information on querying timeseries data, check out the [Timeseries Data Source](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Timeseries-Data-Sources#via-the-rest-api) resource from the wiki.
+For more information on querying timeseries data, check out the [Timeseries Data Sources](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Timeseries-Data-Sources#via-the-rest-api) resource from the wiki.
