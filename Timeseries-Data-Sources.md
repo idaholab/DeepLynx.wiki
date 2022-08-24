@@ -134,7 +134,9 @@ Once you've selected your time range, click "Search". After you've searched you 
 
 ### Via the REST API
 
-**Note:** Like the Admin Web App, you must know what node your timeseries data is attached to prior to attempting a query. Eventually a way to query timeseries data without having to first attach it to a node will be created.
+There are two different endpoints by which you can POST your GraphQL queries for timeseries data. One of these methods, much like through the Admin Web App, is by knowing what node your timeseries data is attached to and using an endpoint which contains that node: `{{yourURL}}/containers/{{containerID}}/graphs/nodes/{{nodeID}}/timeseries`. 
+
+If you do not know the ID of the attached node, or if your timeseries data is not attached to a node, you can instead query the datasource directly with this url: `{{yourURL}}/containers/{{containerID}}/input/datasources/{{dataSourceID}}/data`. Using either of these methods to query your timeseries table should yield the same results.
 
 **Dynamic GraphQL Schema**
 
@@ -146,7 +148,7 @@ Currently, the generated schema's types map 1:1 to the timeseries data structure
 
 You can use introspection at any time to get a complete list of all potential types, and other information, at any time. This is useful as your schema might be different from another user's based on the container and node you are querying. This is also helpful because we must perform a slight conversion on your Transformation/Timeseries Table names to make them work with GraphQL – and introspection allows you to see exactly how we might have named your custom type.
 
-Much like normal queries, you would POST your introspection GraphQL query to `{{yourURL}}/containers/{{containerID}}/graphs/nodes/{{nodesID}}/timeseries` - and much like normal queries, your POST body should be a JSON body with the following two fields - query and variables. query is an escaped string containing your GraphQL query. variables is a JSON object containing any variables which were included in your query.
+Much like normal queries, you would POST your introspection GraphQL query to either `{{yourURL}}/containers/{{containerID}}/graphs/nodes/{{nodeID}}/timeseries` or `{{yourURL}}/containers/{{containerID}}/input/datasources/{{dataSourceID}}/data` - and much like normal queries, your POST body should be a JSON body with the following two fields - query and variables. query is an escaped string containing your GraphQL query. variables is a JSON object containing any variables which were included in your query.
 
 More information on formatting a query can be found here - <https://graphql.org/learn/serving-over-http/>.
 
@@ -163,7 +165,40 @@ Here is an example introspective query - this one simply returns a list of all p
 } 
 ```
 
-Note: Not all types that are returned by this query are Timeseries types Some might be native GraphQL types.
+**Note:** Not all types that are returned by this query are Timeseries types Some might be native GraphQL types.
+
+Optional - Just like on the main GraphQL schema, you can run an introspective query on your timeseries data type to see what fields may exist for you to request and query against. The following query illustrates how to accomplish this. The fields returned from this query represent all valid fields upon which you can filter or request, as well as their datatypes. The following query:
+
+```plaintext
+
+{
+    __type(name:"PrimaryHeatPipe1"){
+        fields{
+            name
+        }
+    }
+}
+```
+
+might yield these results:
+
+```plaintext
+
+{
+    "data": {
+        "__type": {
+            "name": "PrimaryHeatPipe1",
+            "fields": [
+                {
+                    "name": "_record"
+                },
+                {
+                    "name": "dateTime"
+                },
+                {
+                    "name": "heaterTemp"
+                } ...
+```
 
 **Writing Queries**
 
@@ -171,9 +206,15 @@ Note: Not all types that are returned by this query are Timeseries types Some mi
 
 We will not spend a large amount of this guide on \*how\* to make a GraphQL request. We feel this topic is covered well in other guides, as well as the [official documentation](https://graphql.org/learn/serving-over-http/) . We follow all standard practices in how a GraphQL query is structured as a JSON object for POSTing to an HTTP endpoint. This guide also assumes that while we display a GraphQL query in its object form, it must be encoded as a string and included in a JSON object as the `query` property.
 
-The \*\*most important thing\*\* to remember is that the endpoint to which you send all GraphQL queries (via HTTP POST request) is the following:
+The \*\*most important thing\*\* to remember is that the endpoint to which you send all timeseries GraphQL queries (via HTTP POST request) is one of the following:
+
+To query timeseries data based on the node it's attached to:
 
 `{{yourURL}}/containers/{{yourContainerID}}/graph/nodes/{{nodeID}}/timeseries`
+
+Or, to query the datasource directly:
+
+`{{yourURL}}/containers/{{containerID}}/input/datasources/{{dataSourceID}}/data`
 
 **Querying Timeseries Data**
 
@@ -183,7 +224,7 @@ The following steps will demonstrate how a user will receive timeseries data for
 
 A user must know the name of the GraphQL type for "PrimaryHeatPipe1". This is done most easily by running the introspective query listed earlier in this page and searching for a type by, or close to, that name. In this case the name of the GraphQL type should be the exact same – "PrimaryHeatPipe1". Note: table names that consist of more than one word will have their spaces replaced by the \_ character. So "Maintenance Entry" would become "Maintenance_Entry" in the GraphQL schema. A transformation table whose name starts with a number will have \_ prepended to its name. So "1 Maintenance" would become "\_1_Maintenance".
 
-Optional - Just like on the main GraphQL schema, you can run an introspective query on the "Requirement" type to see what fields may exist for you to request and query against. The following query illustrates how to accomplish this. The fields returned from this query represent all valid fields upon which you can filter or request, as well as their datatypes.
+Once you know the name of your datasource and the fields to query on (see the **Introspection** section above), you may send a query requesting only the fields you want to see returned. For example, given this query:
 
 ```plaintext
 {
@@ -192,17 +233,58 @@ Optional - Just like on the main GraphQL schema, you can run an introspective qu
         dateTime
         …… // the above fields and any additional fields map directly to the column names of the table the user designed
         _record {
-            count // total count of all records returned as part of query, regardless of limit and page	
-            metadata // json response containing metadata for entry, such as failed conversions
+            count // total count of all records returned as part of query, regardless of limit and page
         }
     }
 }
 ```
 
-You might see the following response
+You might see the following response:
 
 ```plaintext
 {
+    "data": {
+        "PrimaryHeatPipe1": [
+            {
+                "heaterTemp": 139.8,
+                "dateTime": "1648651239000",
+                "_record": {
+                    "count": 60
+                }
+            }, ….
+```
+
+Field names will map directly to your column names on the table you created via the transformation.
+
+**Filtering Results**
+
+There are many cases that instead of simply listing results users might need to filter our results based on column information or constraints. Each column in your created table will be available to be filtered upon as well as a \_record object which will allow you to sort by values and limit/page results. Here is a brief demonstration of a query on `PrimaryHeatPipe` that fetches results whose values lie between a certain date range and whose heater temperature is above a certain threshold.
+
+```plaintext
+{
+    PrimaryHeatPipe (_record: {sortBy: "dateTime",sortDesc: true} dateTime: {
+        operator: "between", value: ["2022-03-20", "2022-03-31"]
+        } heaterTemp: {operator: ">" ,value: 150}){
+        heaterTemp
+        dateTime
+        _record {
+            count
+        }
+    }
+}
+```
+
+Please note that for each potential column you must pass an object with the following properties: operator and value. Value may also be an array of values – and the type of this field must match the type of column of your created table. More information can be found when doing an introspective query for your type.
+
+The operator field may contain any of the following values.
+| Operator | Description | Returns | Example |
+|----------|-------------|---------|---------|
+| `eq` | Equals or equal to. This is the implicit behavior. | All timeseries with specified fields matching the expression | (name: {operator: “eq”, value: “test”}) |
+| `neq` | Non-equal or not equal to. | All entries except those with specified fields matching the expression | (name: {operator: “neq”, value: “test”}) |
+| `like` | Matches results against a passed-in pattern. Uses wildcard `%` for any number of characters and `_` to match 1 character. Wildcard behavior mimics that of [Postgres](https://www.postgresql.org/docs/9.3/functions-matching.html). | All nodes whose specified fields match the given pattern | (name: {operator: “like”, value: “%M21%”}) searches for "M21" anywhere in the name |
+| `in` | Matches one result from an array of options. | All entries whose specified fields match one option in the array | (name: {operator: “in”, value: \[“test”, “test2”\]}) |
+| `between` | Matches results who’s specified value falls between a user defined range. | All entries who’s value fall between a range , used extensively when querying against the primary timestamp | (dateTime:{operator: "between", value: \["2022-03-20", "2022-03-31"\]}) |
+| `>`, `<` , `<=` , `>=` | Check if a numerical field is less than or greater than a certain value. | All nodes whose specified fields are greater than or less than the given value) | (heaterTemp: {operator: “>”, value: 150}) |
     "data": {
         "PrimaryHeatPipe1": [
             {
