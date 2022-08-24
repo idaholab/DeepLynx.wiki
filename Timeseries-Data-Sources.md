@@ -148,7 +148,7 @@ Currently, the generated schema's types map 1:1 to the timeseries data structure
 
 You can use introspection at any time to get a complete list of all potential types, and other information, at any time. This is useful as your schema might be different from another user's based on the container and node you are querying. This is also helpful because we must perform a slight conversion on your Transformation/Timeseries Table names to make them work with GraphQL – and introspection allows you to see exactly how we might have named your custom type.
 
-Much like normal queries, you would POST your introspection GraphQL query to either `{{yourURL}}/containers/{{containerID}}/graphs/nodes/{{nodeID}}/timeseries` or `{{yourURL}}/containers/{{containerID}}/input/datasources/{{dataSourceID}}/data` - and much like normal queries, your POST body should be a JSON body with the following two fields - query and variables. query is an escaped string containing your GraphQL query. variables is a JSON object containing any variables which were included in your query.
+Much like normal queries, you would POST your introspection GraphQL query to either `{{yourURL}}/containers/{{containerID}}/graphs/nodes/{{nodeID}}/timeseries` or `{{yourURL}}/containers/{{containerID}}/input/datasources/{{dataSourceID}}/data` - and much like normal queries, your POST body should be a JSON body with the following two fields - query and variables. query is an escaped string containing your GraphQL query. variables is a JSON object containing any variables which were included in your query. **The only difference between these endpoints is that all datasources are queried as `Timeseries` under the datasource endpoint.**
 
 More information on formatting a query can be found here - <https://graphql.org/learn/serving-over-http/>.
 
@@ -172,7 +172,7 @@ Optional - Just like on the main GraphQL schema, you can run an introspective qu
 ```plaintext
 
 {
-    __type(name:"PrimaryHeatPipe1"){
+    __type(name:"Timeseries"){
         fields{
             name
         }
@@ -187,7 +187,7 @@ might yield these results:
 {
     "data": {
         "__type": {
-            "name": "PrimaryHeatPipe1",
+            "name": "Timeseries",
             "fields": [
                 {
                     "name": "_record"
@@ -211,10 +211,12 @@ The \*\*most important thing\*\* to remember is that the endpoint to which you s
 To query timeseries data based on the node it's attached to:
 
 `{{yourURL}}/containers/{{yourContainerID}}/graph/nodes/{{nodeID}}/timeseries`
+(timeseries graphQL type named according to the corresponding sources)
 
 Or, to query the datasource directly:
 
 `{{yourURL}}/containers/{{containerID}}/input/datasources/{{dataSourceID}}/data`
+(timeseries graphQL type always named `Timeseries`)
 
 **Querying Timeseries Data**
 
