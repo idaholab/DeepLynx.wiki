@@ -2,7 +2,7 @@
 _________
 #### **Requirements**
 
--   node.js 12.x, 14.x, 15.x, 16.x, 17.x
+-   node.js 14.x, 15.x, 16.x, 17.x
 -   Typescript ^4.x.x
 -   npm ^6.x
 
