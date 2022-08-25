@@ -77,8 +77,6 @@ Sections marked with ! are in progress.
 
  - [Domain Object Pattern](Domain Object-Pattern)
  - ! [Access Management](Access-Management)
- - ! [Data-Warehouse](Data-Warehouse)
- - ! [Event System](Event-System)
  - ! [HTTP Server](HTTP-Server)
  - ! [Services](Services)
  - ! [Tests](Tests)
@@ -87,8 +85,6 @@ Sections marked with ! are in progress.
  - ! [Repository Pattern](Repository-Pattern)
  - ! [Data Mapper Pattern](Data Mapper Pattern)
  - ! [Adding New Data Structures and Storage](Adding New Data Structures and Storage)
-#### HTTP Server
- - ! [Functionality and Pages](Functionality-and-Pages)
 
 #### Development Process
  * [Testing](Testing)
