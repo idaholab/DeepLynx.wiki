@@ -1,6 +1,6 @@
 Welcome to the DeepLynx wiki! 
 
-This wiki endeavors to be a comprehensive look at DeepLynx. If after reading you have additional questions, spot an error, or simply wish to clarify something already written please don't hesitate to reach out to our development team at grp-dicecontact@inl.gov
+This wiki endeavors to be a comprehensive look at DeepLynx. If after reading you have additional questions, spot an error, or simply wish to clarify something already written please don't hesitate to reach out to our development team at (GRP-deeplynx-team@inl.gov)[mailto:GRP-deeplynx-team@inl.gov]
 
 
 ## What is DeepLynx?
