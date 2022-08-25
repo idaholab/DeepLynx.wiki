@@ -45,11 +45,10 @@ Sections marked with ! are in progress.
  * [Creating a Node](Using-Standard-Source-To-Manually-Create-Nodes)
  * [Creating an Edge](Creating-an-Edge)
 ##### Automated Path
- - ! [Imports](Data-Source-Imports)
+ * [Imports](Data-Source-Imports)
  * [Type Mapping](Type-Mapping)
 ##### File/Blob Storage
  * [Uploading Files](Uploading-Files)
-
  * [Creating Test Data](Creating-Test-Data)
 
 
