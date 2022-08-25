@@ -80,8 +80,8 @@ Sections marked with ! are in progress.
  * [Services](Services)
  * [Tests](Tests)
 #### Data Access Layer
- * ! [Migrations](Migrations)
- * ! [Repository Pattern](Repository-Pattern)
+ * [Migrations](Migrations)
+ * [Repository Pattern](Repository-Pattern)
  * ! [Data Mapper Pattern](Data-Mapper-Pattern)
  * ! [Adding New Data Structures and Storage](Adding-New-Data-Structures-and-Storage)
 
