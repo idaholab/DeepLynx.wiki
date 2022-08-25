@@ -76,7 +76,6 @@ Sections marked with ! are in progress.
 #### Project Structure and Patterns
 
  - [Domain Object Pattern](Domain Object-Pattern)
- - ! [Access Management](Access-Management)
  - ! [HTTP Server](HTTP-Server)
  - ! [Services](Services)
  - ! [Tests](Tests)
