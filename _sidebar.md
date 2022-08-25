@@ -75,7 +75,7 @@ Sections marked with ! are in progress.
 
 #### Project Structure and Patterns
 
- - ! [Domain Object Pattern](Domain Object-Pattern)
+ - [Domain Object Pattern](Domain Object-Pattern)
  - ! [Access Management](Access-Management)
  - ! [Data-Warehouse](Data-Warehouse)
  - ! [Event System](Event-System)
