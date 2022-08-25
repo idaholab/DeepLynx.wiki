@@ -38,8 +38,8 @@ Sections marked with ! are in progress.
  * [Jazz/DNG Data Source](Jazz-Data-Source)
  * [Timeseries Data Source](Timeseries-Data-Sources)
  * [Timeseries Data (Legacy)](Querying-Timeseries-Data)
- - ! [HTTP Data Source](HTTP-Data-Source)
- - ! [Aveva Data Source](Aveva-Data-Source)
+ * [HTTP Data Source](HTTP-Data-Source)
+
 
 ##### Manual Path
  * [Creating a Node](Using-Standard-Source-To-Manually-Create-Nodes)
