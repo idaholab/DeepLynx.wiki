@@ -93,6 +93,6 @@ Sections marked with ! are in progress.
  - ! [Functionality and Pages](Functionality-and-Pages)
 
 #### Development Process
- - ! [Testing](Testing)
+ * [Testing](Testing)
  * [Creating Test Data](Creating-Test-Data)
  * [Creating Test Data Through DeepLynx](Creating-Test-Data-Through-DeepLynx)
