@@ -3,23 +3,23 @@ Sections marked with ! are in progress.
  * [Home](Home)
 
 ### DeepLynx Overview
- -  [How Data Warehouses Work](How-Data-Warehouses-Work)
- -  [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
+ * [How Data Warehouses Work](How-Data-Warehouses-Work)
+ * [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
 
 ### Getting Started
- -  [Installing and Running DeepLynx](Installing-and-Running-Deep-Lynx)
- -  [Verifying Installation](Verifying-Installation)
- -  [Next Steps](Next-Steps)
+ * [Installing and Running DeepLynx](Installing-and-Running-Deep-Lynx)
+ * [Verifying Installation](Verifying-Installation)
+ * [Next Steps](Next-Steps)
 
 #### Building From Source
- -  [DeepLynx Requirements](DeepLynx-Requirements)
- -  [Building DeepLynx](Building-DeepLynx)
- -  [Gotchas](Gotchas)
+ * [DeepLynx Requirements](DeepLynx-Requirements)
+ * [Building DeepLynx](Building-DeepLynx)
+ * [Gotchas](Gotchas)
 
 ### Admin Web App
- - [When to Use This Section](When-To-Use-AdminWebApp-Section)
- - [Requirements](Requirements)
- - [Installation](Administration-Web-App-Installation)
+ * [When to Use This Section](When-To-Use-AdminWebApp-Section)
+ * [Requirements](Requirements)
+ * [Installation](Administration-Web-App-Installation)
 
 ### Integrating with DeepLynx
  * [HTTP Authentication Methods](Authentication-Methods)
@@ -31,7 +31,7 @@ Sections marked with ! are in progress.
 #### Ontology
  * [Creating an Ontology](Creating-an-Ontology)
  * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
-* [Ontology Versioning](Ontology-Versioning)
+ * [Ontology Versioning](Ontology-Versioning)
 
 #### Data Ingestion
  * [Standard Data Source](Create-a-Data-Source)
@@ -75,15 +75,15 @@ Sections marked with ! are in progress.
 
 #### Project Structure and Patterns
 
- - [Domain Object Pattern](Domain-Object-Pattern)
- - ! [HTTP Server](HTTP-Server)
- - ! [Services](Services)
- - ! [Tests](Tests)
+ * [Domain Object Pattern](Domain-Object-Pattern)
+ * [HTTP Server](HTTP-Server)
+ * [Services](Services)
+ * [Tests](Tests)
 #### Data Access Layer
- - ! [Migrations](Migrations)
- - ! [Repository Pattern](Repository-Pattern)
- - ! [Data Mapper Pattern](Data-Mapper-Pattern)
- - ! [Adding New Data Structures and Storage](Adding-New-Data-Structures-and-Storage)
+ * ! [Migrations](Migrations)
+ * ! [Repository Pattern](Repository-Pattern)
+ * ! [Data Mapper Pattern](Data-Mapper-Pattern)
+ * ! [Adding New Data Structures and Storage](Adding-New-Data-Structures-and-Storage)
 
 #### Development Process
  * [Testing](Testing)
