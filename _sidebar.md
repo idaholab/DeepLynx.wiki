@@ -23,7 +23,7 @@ Sections marked with ! are in progress.
 
 ### Integrating with DeepLynx
  * [HTTP Authentication Methods](Authentication-Methods)
- * [Generating and Using API Keys for Tokens](Generating-and-Using-API-Keys-Token)
+ * [Generating and Exchanging API Keys for Tokens](Generating-and-Using-API-Keys-Token)
  * [Creating a DeepLynx Enabled OAuth2 App](DeepLynx-Enabled-OAuth-Application)
  * [Authentication with DeepLynx Enabled OAuth2 App](Authenticating-with-DeepLynx-Apps)
 ------------------------------
