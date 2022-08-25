@@ -82,7 +82,7 @@ Sections marked with ! are in progress.
 #### Data Access Layer
  * [Migrations](Migrations)
  * [Repository Pattern](Repository-Pattern)
- * ! [Data Mapper Pattern](Data-Mapper-Pattern)
+ * [Data Mapper Pattern](Data-Mapper-Pattern)
  * ! [Adding New Data Structures and Storage](Adding-New-Data-Structures-and-Storage)
 
 #### Development Process
