@@ -4,7 +4,6 @@ Sections marked with ! are in progress.
 
 ### DeepLynx Overview
  -  [How Data Warehouses Work](How-Data-Warehouses-Work)
- -  [Newsletters](Newsletters)
  -  [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
 
 ### Getting Started
