@@ -134,7 +134,7 @@ In the top-right corner of the screen, click "Create Metatype". You will see the
 
 Once the metatype is saved, there should be a banner that pops up notifying you that your metatype has been created successfully. To add keys, you can either click the pencil icon under "Actions" in your metatype listing, or click "Edit Metatype" in the banner.
 
-![image](uploads/688b0086a40780a89cbfd0590e8ace0a/image.png)
+![image](uploads/ca3f61664a07ece49b677ff7efd0de06/image.png)
 
 In the dialogue box that opens, click "new property" to create each metatype key. Note that the Property Name (the second field in the screenshot below) must not contain spaces, although it can contain underscores. Record the name and data type of the property, as well as a description and whether or not it is required. Scroll down and click "save "Create" when you're finished. Once you have added all the necessary properties, click save in the bottom right of the "Edit <metatype>" dialogue box.
 
