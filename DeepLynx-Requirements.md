@@ -9,6 +9,8 @@ _________
 
 **_Data Source Requirements_**
 
+These requirements are for a native install of PostgreSQL. You can alternatively build the database using docker as found in step 6a of [this guide](Building-DeepLynx).
+
 - **Required** - PostgreSQL ^12.x
 - **Required** - `pg-crypto` Postgres extension (automatically included with Postgres > 12 and in the Docker images)
 - [TimescaleDB Postgres Extension](https://www.timescale.com/) - needed for raw data retention and time-series data
