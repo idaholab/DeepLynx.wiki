@@ -35,7 +35,7 @@ Creating an ontology in Deep Lynx requires knowing both how an ontology is descr
 1. Create a Container
 A Container is like a bucket - in Deep Lynx it contains your ontology definitions as well as the data that you've ingested under that ontology. Containers have information about data sources, class mapping, user permissions, and more. A valid, active Container is required before a user can create an ontology, manage data sources, or ingest data.
 
-Creating a container is easy, simply POST this required information to `{baseURL}/containers`
+Creating a container is easy, simply POST this required information to `{baseURL}/containers`.
 
 ```
 {
