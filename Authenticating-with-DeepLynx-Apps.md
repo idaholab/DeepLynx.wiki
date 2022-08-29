@@ -1,8 +1,8 @@
 ## Prerequisite
-You must have created an application - see [Create DeepLynx App](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-a-DeepLynx-App) and have access to its id and secret keys.
+You must have created an application - see [Create DeepLynx App](DeepLynx-Enabled-OAuth-Application) and have access to its key and secret.
 
 ## Application
-Using the application flow this is the process for identifying and gaining access tokens for DeepLynx users. This flow is as close as possible to the OAuth2 Authorization Code grant flow, with all parameter names being pulled directly from the specification.
+Using the application flow, this is the process for identifying and gaining access tokens for DeepLynx users. This flow is as close as possible to the OAuth2 Authorization Code grant flow, with all parameter names being pulled directly from the specification.
 
 1. Users are redirected from the registered application to the DeepLynx identity provider.
 2. Users are either authenticated or registered and logged in by DeepLynx.
@@ -33,7 +33,7 @@ Now that you have your temporary access token, and verified that the state retur
 | ------------- | ------------- | ----------|
 | grant_type | `string` | **required**: value must be `authorization_code` - support for different requests coming soon |
 | code | `string` | **required**: this is the temporary token you just received |
-| redirect_uri | `string` | **required**: this is the original redirect uri you sent as part of the original request - this is for security purposes |
+| redirect_uri | `string` | **required**: this is the original redirect uri you sent as part of the original request - included for security purposes |
 | client_id | `string` | **required**: this is the application ID you gained when creating the application
 | client_secret | `string` | *optional*: if not including the `code_verifier` field, you must include the application secret you gained when creating the application |
 | code_verifier | `string` | *optional*: if using the PKCE flow, and you included the `code_challenge` and `code_challenge_method` parameters in the original request in step one you may include this parameter. This is the raw, unaltered string you included as your `code_challenge`

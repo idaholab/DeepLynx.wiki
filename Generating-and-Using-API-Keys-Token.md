@@ -17,18 +17,18 @@ A user may generate as many API Key/Secret pairs as they choose. These Key/Secre
 ![image](uploads/7c5171911659d8fc9d5d58dbdcd11392/image.png)
 
 ## Using an API Key/Secret pair
-Now that you have a valid key/secret pair you can now request an access token.
+Now that you have a valid key/secret pair you can request an access token.
 
-1. Create and send a GET request to `/oauth/token`. The POST request must have the following headers set
+1. Create and send a GET request to `/oauth/token`. The POST request must have the following headers set:
 
 | | |
 | ------------- | ------------- |
 | `x-api-key` | The API key from your key/secret pair |
 | `x-api-secret` | The API secret from your key/secret pair |
-| `x-api-expiry` | A string describing time span [vercel/ms](https://github.com/vercel/ms) - e.g `2 days`, `10h`, `7d`
+| `x-api-expiry` | A string describing time span in [vercel/ms](https://github.com/vercel/ms) format - e.g `2 days`, `10h`, `7d`
 ![image](uploads/4f028883a33f49322deb2d656711dcdf/image.png)
 
-2. Use the response value as an [Bearer Token](https://swagger.io/docs/specification/authentication/bearer-authentication/) when making any further API calls against DeepLynx
+2. Use the response value as a [Bearer Token](https://swagger.io/docs/specification/authentication/bearer-authentication/) when making any further API calls against DeepLynx
 
 ![image](uploads/0231c3be1623361f67f84402a8ace88a/image.png)
 
@@ -39,4 +39,4 @@ Now that you have a valid key/secret pair you can now request an access token.
  ![image](uploads/93a885aeea0dd7e0fe31f345eefc1507/image.png)
 
 
-Note: No extraneous characters such as " or {} should be present.
+Note: No extraneous characters such as " or {} should be present in your bearer token.
