@@ -167,3 +167,5 @@ In the hamburger menu on the left-hand side of the dashboard, click "Relationshi
 In the top-right corner of the screen, click "Create Metatype Relationship Pair". You will see the following dialogue box. After adding a name and description, select the appropriate metatypes you want to link and the relationship which links them. Note that a metatype can relate to itself or other metatypes. Select the relationship type: `one:one`, `many:many`, `one:many` or `many:one`. Click "Save".
 
 ![image](uploads/1e400a9a2e41976dc74eb41236e39c2d/image.png)
+
+Once you have imported or created your ontology, you can proceed with importing data, or creating test data of your own.
