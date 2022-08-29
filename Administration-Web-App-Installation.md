@@ -9,7 +9,7 @@ Login Page
 ![image](uploads/0d17ff45427dc1c7faf09b7cc55c0c02/image.png)
 
 Profile Page
-![image](uploads/5ecf2a948585d51daa6914b6e1cc2bd2/image.png)
+![image](uploads/3cc4862114ab97a531ce938f9f004ea7/image.png)
 
 2. In the bottom right-hand corner click on "Applications", you will be redirected to a page listing all current applications you've created for integration into Deep Lynx.
 
