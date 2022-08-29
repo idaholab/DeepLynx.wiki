@@ -1,13 +1,13 @@
 **Installation Gotchas**
 
-* If you have installed a version of PostgreSQL and are attempting to use the Docker version of PostgreSQL included in this repository, you will need to insure that your local copy of Postgres is not currently running. It will prioritize itself over the Docker PostgreSQL.
+* If you have installed a version of PostgreSQL and are attempting to use the Docker version of PostgreSQL included in this repository, you will need to ensure that your local copy of Postgres is not currently running. It will prioritize itself over the Docker PostgreSQL.
 
-* If you're planning on uploading actual files you **must** have the `FILE_STORAGE_METHOD` set. If you're using the `filesystem` storage method, insure that you have also set `FILESYSTEM_STORAGE_DIRECTORY` and that it points to a directory that the DL instance has read/write permissions to.
+* If you're planning on uploading actual files you **must** have the `FILE_STORAGE_METHOD` set in your `.env` file. If you're using the `filesystem` storage method, ensure that you have also set `FILESYSTEM_STORAGE_DIRECTORY` and that it points to a directory that the DL instance has read/write permissions to.
 
-* If you are having difficulties authenticating in the Admin Web GUI (when using it in a non-bundled moded) - insure that you've setup the OAuth Application correctly and that the Admin Web GUI is configured correctly. Find more information [here](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Admin-UI).
+* If you are having difficulties authenticating in the Admin Web GUI (when using it in a non-bundled moded) - ensure that you've setup the OAuth Application correctly and that the Admin Web GUI is configured correctly. Find more information [here](Admin-UI).
 
-* When attempting to access the bundled admin web GUI at `{{your base URL}}` fails, insure that you have either run `npm run build:dev` prior to running `npm run start`, or simply use `npm run start-with-web` to combine theses steps.
+* When an attempt to access the bundled admin web GUI at `{{your base URL}}` fails, ensure that you have run `npm run build:dev` prior to running `npm run start`.
 
-* When using the Dockerfile you must insure you update the environment variables inside the Dockerfile itself with the proper values.
+* When using the Dockerfile you must ensure you update the environment variables inside the Dockerfile itself with the proper values.
 
 * When developing the AdminWebApp, be sure to open the AdminWebApp folder in vscode as an individual project (instead of opening the DeepLynx folder) so that you can take advantage of intellisense. This also gets rid of many "errors" that the IDE detects. 
