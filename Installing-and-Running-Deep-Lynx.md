@@ -7,4 +7,6 @@ The easiest way to get DeepLynx up and running is to use Docker. Docker allows f
 5. Type `docker compose up` and hit enter
 6. To terminate hit Cntrl-C or Cntrl-D
 
-The initial startup might take a while as the operation must first fetch the pre-built containers from the internet. If you need to change any configuration values edit the `.docker-env` file included in your repository
+The initial startup might take a while as the operation must first fetch the pre-built containers from the internet. If you need to change any configuration values edit the `.docker-env` file included in your repository.
+
+**Note**: As an alternative option for developers, you can build DeepLynx manually by following the instructions found [here](Building-DeepLynx).
