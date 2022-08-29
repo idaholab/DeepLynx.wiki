@@ -16,7 +16,7 @@ Profile Page
 3. Click "Create New Key/Pair" and fill out the form on the subsequent page
 
 4. On successful creation you will be redirected back to the Application list page - but you should see a banner at the top of the page. That banner includes the ID and Secret for your newly created application. WRITE THEM DOWN as this is the only time you'll see that application's secret. There is NO WAY to retrieve an application's secret after this page.
-![image](uploads/0358b07950453c2c9e8e9b00e9486ea5/image.png)
+![image](uploads/6d15a239f72a903bf113370e81a27276/image.png)
 
 ## Setting up the UI
 1. If running in an IDE, create a new terminal as the Application Web App is a separate app from the DeepLynx repository.
