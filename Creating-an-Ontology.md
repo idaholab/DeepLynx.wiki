@@ -116,10 +116,54 @@ Instead of creating the ontology through the API, you may also choose to create 
 
 In your browser, navigate to `{yourDeepLynxURL}`. This defaults to `localhost:8090`. Log in using your credentials and then you should see the following screen.
 
+![image](uploads/6f52d2a0e1d94bcd6d694a9545bdce25/image.png)
 
+Select "Create New Container" and only fill out the "name" and "description" fields. Click Save.
+
+![image](uploads/cb87368d3b861c21aa525b991ecb9d73/image.png)
 
 2. Create Types/Classes (Metatypes)
 
+In the hamburger menu on the left-hand side of the dashboard, click "Metatypes" under "Ontology".
+
+![image](uploads/6fa3542de8b883bc816d043236d8caab/image.png)
+
+In the top-right corner of the screen, click "Create Metatype". You will see the following dialogue box. Create your metatype and then click "save". 
+
+![image](uploads/58001b642e27f7a4926e34017d924895/image.png)
+
+Once the metatype is saved, there should be a banner that pops up notifying you that your metatype has been created successfully. To add keys, you can either click the pencil icon under "Actions" in your metatype listing, or click "Edit Metatype" in the banner.
+
+![image](uploads/688b0086a40780a89cbfd0590e8ace0a/image.png)
+
+In the dialogue box that opens, click "new property" to create each metatype key. Note that the Property Name (the second field in the screenshot below) must not contain spaces, although it can contain underscores. Record the name and data type of the property, as well as a description and whether or not it is required. Scroll down and click "save "Create" when you're finished. Once you have added all the necessary properties, click save in the bottom right of the "Edit <metatype>" dialogue box.
+
+![image](uploads/88638c4c1aacb3297b959f123fc4c7ac/image.png)
+
 3. Create Relationship Types (Metatype Relationships)
 
+In the hamburger menu on the left-hand side of the dashboard, click "Relationship Types" under "Ontology".
+
+![image](uploads/5faa081376cd6e649b61eaddc4dc21e5/image.png)
+
+In the top-right corner of the screen, click "Create Metatype Relationship". You will see the following dialogue box. Create your relationship and then click "save". 
+
+![image](uploads/121a391aa031999ed18435e67a7d2f9f/image.png)
+
+Once the relationship is saved, there should be a banner that pops up notifying you that your relationship has been created successfully. To add keys, you can either click the pencil icon under "Actions" in your relationship listing, or click "Edit Metatype Relationship" in the banner.
+
+![image](uploads/0529d3812ab0596606cb28c6f42bc1a3/image.png)
+
+In the dialogue box that opens, click "new property" to create each metatype key. Note that the Property Name (the second field in the screenshot below) must not contain spaces, although it can contain underscores. Record the name and data type of the property, as well as a description and whether or not it is required. Scroll down and click "save "Create" when you're finished. Once you have added all the necessary properties, click save in the bottom right of the "Edit <metatype>" dialogue box.
+
+![image](uploads/1af9a65cd67703c1752e1e9425d84676/image.png)
+
 4. Associate Metatypes and Metatype Relationship Pairs
+
+In the hamburger menu on the left-hand side of the dashboard, click "Relationships" under "Ontology".
+
+![image](uploads/8eee7f9943aed176ada560039024e04c/image.png)
+
+In the top-right corner of the screen, click "Create Metatype Relationship Pair". You will see the following dialogue box. After adding a name and description, select the appropriate metatypes you want to link and the relationship which links them. Note that a metatype can relate to itself or other metatypes. Select the relationship type: `one:one`, `many:many`, `one:many` or `many:one`. Click "Save".
+
+![image](uploads/1e400a9a2e41976dc74eb41236e39c2d/image.png)
