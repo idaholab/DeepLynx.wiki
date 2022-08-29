@@ -1,4 +1,4 @@
-An important thing to understand when working with Deep Lynx is how a data warehouse functions. Here is a brief diagram illustrating how most data warehouses are organized. Note: Source systems refer to outside systems such as P6 and Aveva Everything 3D .
+An important thing to understand when working with Deep Lynx is how a data warehouse functions. Here is a brief diagram illustrating how most data warehouses are organized. **Note**: Source systems refer to outside systems such as P6 and Aveva Everything 3D.
 
 ![image](uploads/3865fa9866f5f8f0aae387a963368454/image.png)
 
