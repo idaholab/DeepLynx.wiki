@@ -6,9 +6,11 @@ You can create a Deep Lynx enabled application under your personal Deep Lynx acc
 1. Login to Deep Lynx (go to `{yourDeepLynxUrl}/oauth` in your browser) and navigate to the Profile page (should be the page you see immediately after login)
 
 Login Page
+
 ![image](uploads/0d17ff45427dc1c7faf09b7cc55c0c02/image.png)
 
 Profile Page
+
 ![image](uploads/3cc4862114ab97a531ce938f9f004ea7/image.png)
 
 2. In the bottom right-hand corner click on "Applications", you will be redirected to a page listing all current applications you've created for integration into Deep Lynx.
@@ -40,9 +42,9 @@ Profile Page
 
 6. Run `npm install` in the /Deep-Lynx/AdminWebApp directory
 
-7. Build with `npm run build`
+7. Either build with `npm run build` and manually open the resulting file or use the built-in web server by using `npm run serve` in the /Deep-Lynx/AdminWebApp directory
 
-8. Verify correct setup and deployment by going to 
+8. Verify correct setup and deployment by going to `{{your_app_url}}` (defaults to `localhost:8080`). If everything was set up correctly, you will see this screen:
 ![image](uploads/50390c2e2e0bcc21cb1eb7181f6b38a4/image.png)
 
-9. The next step would be establishing your ontology. https://gitlab.software.inl.gov/b650/Deep-Lynx/-/wikis/Creating-an-Ontology
+9. Click "Authorize Access" and you should see the container selection screen that you would normally see on the 8090 port.
