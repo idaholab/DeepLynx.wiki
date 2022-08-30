@@ -1,10 +1,10 @@
 ### Create Type Mapping Transformations
 
-For the chunked data to be inserted into DeepLynx, the system must know how to store it. Because DeepLynx stores data in a structured ontology, you must tell DeepLynx how your data maps to its known Metatypes, their keys, and Metatype Relationships along with their keys. Think of Type Mapping as teaching DeepLynx how to interpret and store your data using its known types.
+For imported data to be inserted into DeepLynx, the system must know how to store it. Because DeepLynx stores data in a structured ontology, you must tell DeepLynx how your data maps to its known Metatypes, their keys, and Metatype Relationships along with their keys. Think of Type Mapping as teaching DeepLynx how to interpret and store your data using its known types.
 
 
 #### Data Prepared for Type Mapping
-It is important to understand how DeepLynx prepares your data for type mapping, and the extent it goes to simplify your data. Currently DeepLynx will accept either a csv, or an array of JSON objects (see Data Ingestion). DeepLynx will then break down that data from those formats into individual records (e.g individual JSON objects or individual rows of your .csv document). It is those individual records which will then be assigned type mappings. DeepLynx does not attempt to flatten your data. (Chris: should we be attempting to do that?)
+It is important to understand how DeepLynx prepares your data for type mapping, and the extent it goes to simplify your data. Currently DeepLynx will accept either a csv, or an array of JSON objects (see Data Ingestion). DeepLynx will then break down that data from those formats into individual records (e.g individual JSON objects or individual rows of your .csv document). It is those individual records which will then be assigned type mappings.
 For example – given this data, can you tell how many objects will be created for DeepLynx to map?
 ```
 [
@@ -49,7 +49,7 @@ For example – given this data, can you tell how many objects will be created f
 ]
 ```
 
-The correct answer is two objects, who’s primary keys are “11” and “17”.  If this is not desired behavior, and instead you wish DeepLynx to work with the objects contained within the “11” and “17” arrays of the object, you might want to rethink how your present that data to DeepLynx - such as adding a new field to each object which refers to that value and flattening your data.
+The correct answer is two objects, whose primary keys are “11” and “17”.  If this is not desired behavior, and instead you wish DeepLynx to work with the objects contained within the “11” and “17” arrays of the object, you might want to rethink how your present that data to DeepLynx - such as adding a new field to each object which refers to that value and flattening your data.
 
 Here is another set of data – how many objects do you think will be created for DeepLynx to map?
 ```
@@ -118,7 +118,7 @@ The Type Mapping record and Transformation records are the workhorses of the typ
 **Transformation:**  A Transformation belongs to a Type Mapping, and a Type Mapping can have as many Transformations as it wants. These are the individual actions that DeepLynx should perform on an object matching a certain Type Mapping. Transformations are applied to an object to produce either a node or edge record, ready to be inserted into the DeepLynx database.
 
 
-To learn how these two work together, let us look at what happens once DeepLynx has accepted and split your data payload up into individual objects it then attempts to process them. The process loop is as follows (see Diagram 1 as well):
+To learn how these two work together, let us look at what happens. Once DeepLynx has accepted and split your data payload up into individual objects, it then attempts to process them. The process loop is as follows:
 
 1.	Shape of the object calculated – DeepLynx will compile and hash the “shape” of your object. It does this be compiling all the property keys (including nested keys) and their types into a string, and then hashing it. This give us a unique string identifier for the “shape” of your object. In the example right above, DeepLynx would create a “shape hash” for each of those objects. 
 2.	Type Mapping record assigned or created – Armed with the shape hash from the previous step, DeepLynx will then attempt to find a Type Mapping record with a matching shape hash. If none exists, a new Type Mapping (sans any Transformations) will be created.
@@ -156,10 +156,7 @@ Under Mapping, chose "Record" or "Relationship" in the dropdown box "Resulting D
 
 ![typemap3](uploads/6f3043874fb998641b3f9942b1ac0c49/typemap3.png)
 
-Scroll down and select the desired payload keys under the heading "Property Mapping", and be sure the six fields in the following screenshot are properly mapped. Scroll down to the bottom and click on "Create".
-
-![MappingProperty_1](uploads/dffa2f65058cac34b862b464bec0e4a9/MappingProperty_1.png)
-![MappingProperty_2](uploads/3828cae60402c2b7a9972734da7d517f/MappingProperty_2.png)
+Scroll down and select the desired payload keys under the heading "Property Mapping", and be sure the fields are properly mapped. Scroll down to the bottom and click on "Create".
 
 Once a Metatype or Metatype Relationship entry has been properly type mapped, the box is checked under the column "Enabled", as seen in the image below. Notice that the number of "Needs Transformations" has been reduced.
 

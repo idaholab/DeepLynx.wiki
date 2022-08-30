@@ -41,7 +41,7 @@ In order to do so there are a few steps:
 }
 ```
 
-Alternatively, test nodes and edges can be created by following [this guide](Creating-Test-Data).
+Alternatively, test nodes and edges can be created by following [this guide](Creating-Test-Data-Through-DeepLynx).
 
 6. Let's confirm that a node now exists
 

@@ -1,4 +1,4 @@
-**Note**: This page assumes you've read up on Data Sources and have successfully created a Standard Data Source. If this does not sound familiar to you, please read up on Standard Data Sources prior to using this information.
+**Note**: This page assumes you've read up on Data Sources and have successfully created a Standard Data Source. If this does not sound familiar to you, please read up on [Standard Data Sources](Create-a-Data-Source) prior to using this information.
 
 ## Imports
 

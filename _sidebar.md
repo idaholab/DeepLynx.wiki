@@ -49,7 +49,7 @@ Sections marked with ! are in progress.
  * [Type Mapping](Type-Mapping)
 ##### File/Blob Storage
  * [Uploading Files](Uploading-Files)
- * [Creating Test Data](Creating-Test-Data)
+ * [Creating Test Data](Creating-Test-Data-Through-DeepLynx)
 
 
 #### Data Querying
@@ -87,5 +87,4 @@ Sections marked with ! are in progress.
 
 #### Development Process
  * [Testing](Testing)
- * [Creating Test Data](Creating-Test-Data)
- * [Creating Test Data Through DeepLynx](Creating-Test-Data-Through-DeepLynx)
+ * [Creating Test Data](Creating-Test-Data-Through-DeepLynx)
