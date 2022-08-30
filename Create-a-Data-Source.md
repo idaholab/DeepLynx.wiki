@@ -9,7 +9,7 @@ Note on naming conventions: DeepLynx stores the names for metatypes, metatype re
   
 ### Create a Data Source
 
-In order to process data, you must first tell DeepLynx where and how to retrieve that data. Creating a Data Source instructs DeepLynx where and how to retrieve the data, keeps data separate from other ingestion sources, and allows for mapping specific to that Data Source. Data Sources are kept in the “data_sources” table.
+In order to process data, you must first tell DeepLynx where and how to retrieve that data. Creating a Data Source instructs DeepLynx where and how to retrieve the data, keeps data separate from other ingestion sources, and allows for mapping specific to that Data Source. Data Sources can be found in the "Data" section of the Admin Webapp.
 
 
 ![image](uploads/c6770cdbe4c60083dcfe8ca84422b3ea/image.png)
@@ -23,16 +23,15 @@ There are four Data Sources available at time of writing: Standard, HTTP Poller,
 ![image](uploads/8f5759bab8e56991424ca76ac7a6e80d/image.png)
 
 
-**Standard**: This data source allows a user to upload JSON metadata directly to DeepLynx. After data source creation you can use the endpoint containers/:id/import/datasources/:id/imports to upload data. This adapter expects data to be an array of JSON objects, a JSON file, or a .csv file.
+**Standard**: This data source allows a user to upload JSON metadata directly to DeepLynx. After data source creation you can use the endpoint `containers/:container_id/import/datasources/:source_id/imports` to upload data. This adapter expects data to be an array of JSON objects, a JSON file, or a .csv file.
 
-Here is an example: 
-
+Here is an example of creating a standard data source: 
 
 ![image](uploads/ccca2359efd221534ea79778a54d79cb/image.png)
 
 ```
 {
-    "adapter_type":"manual",
+    "adapter_type":"standard",
     "name": "Testing",
     "active": true,
 }
@@ -41,7 +40,8 @@ Here is an example:
 ![image](uploads/e56d636ac4ac833e8c2d6d48189a90a0/image.png)
 
 
-**HTTP Poller**: This Data Source allows the user to specify an HTTP endpoint and any authentication method needed to access it (currently Basic Authentication and Bearer Token methods supported). The HTTP data source, once created, will poll the provided HTTP endpoint at a configured interval, with each poll including a query parameter stating the last time a successful poll was executed.  HTTP expects that the response payload be an array of JSON objects. 
+**HTTP Poller**: This Data Source allows the user to specify an HTTP endpoint and any authentication method needed to access it (currently Basic Authentication and Bearer Token methods are supported). The HTTP data source, once created, will poll the provided HTTP endpoint at a configured interval, with each poll including a query parameter stating the last time a successful poll was executed.  HTTP expects that the response payload be an array of JSON objects. 
+
 Here is an example:
 ```
 {
@@ -50,7 +50,7 @@ Here is an example:
     "active": true,
     "data_format": "json",
     "config": {
-        "endpoint":"",
+        "endpoint":"<your endpoint>",
         "auth_method":"basic",
         "username": "test",
         "password": "test",
@@ -58,7 +58,4 @@ Here is an example:
     }
 }
 ```
-
-
-
 

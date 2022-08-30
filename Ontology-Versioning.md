@@ -29,23 +29,24 @@ The Ontology Versioning section consists of two main parts, a list of ontology v
 **Changelist:** A changelist is also a collection of Metatypes and their keys, Metatype Relationships and their keys, and the relationships between them. However, a changelist represents an ontology version that has not yet been approved or applied. Users are free to make any changes they see fit to a changelist prior to sending it out for approval.
 
 ### Ontology Versions Section
-The Ontology Versions section consists of a simple list the current and previously published ontology versions. This page allows users to see all versions immediately, or quickly start the rollback process. 
+The Ontology Versions section consists of a simple list of the current and previously published ontology versions. This page allows users to see all versions immediately, or quickly start the rollback process. 
 
 #### Rollback Process
 The rollback process for an ontology version is rather simple. Users find the ontology version they would like to return to and select this icon on its entry in the table.
+
 ![image](uploads/a71f11c5976c8f776f1a6faa0f6812cc/image.png)
  
- Keep in mind that this does not immediately rollback the ontology, rather this creates a changelist that would restore the current ontology version (no matter what it is) to the selected version. This changelist must still go through the same process of approval as all other changelists.
-Note: Users can browse the actual items in an ontology version by selecting it from the ontology version bar above each of the ontology management portions of Deep Lynx. This is explained above and a screenshot has been provided.
+Keep in mind that this does not immediately rollback the ontology, rather this creates a changelist that would restore the current ontology version (no matter what it is) to the selected version. This changelist must still go through the same process of approval as all other changelists.
+**Note**: Users can browse the actual items in an ontology version by selecting it from the ontology version bar above each of the ontology management portions of Deep Lynx. This is explained above and a screenshot has been provided.
 
 ### Changelists Section
 The Changelists section is more complicated than the Ontology Versions and contains more potential actions to be completed. For the following explanations, please refer to this screenshot of a single entry in the changelist table.
  ![image](uploads/18c3d93c86717195c3388622659fa2c3/image.png)
 
-Note: Unless you are a container administrator, you will only ever see and be able to edit changelists you have created. You will also be unable to approve or reject your own changelist once you’ve sent it to the container administrator for approval. You will, however, be able to apply your changelist once it has been approved.
+**Note**: Unless you are a container administrator, you will only ever see and be able to edit changelists you have created. You will also be unable to approve or reject your own changelist once you’ve sent it to the container administrator for approval. You will, however, be able to apply your changelist once it has been approved.
 
 
-You will note that this entry has more information than the ontology version, namely the addition of actions and a Status entry.The status entry reflects the current state of the changelist and could be any of the following: generating, ready, rejected, approved, pending, published.
+You will note that this entry has more information than the ontology version, namely the addition of actions and a Status entry.The status entry reflects the current state of the changelist and could be any of the following: `generating`, `ready`, `rejected`, `approved`, `pending`, `published`.
 
 The actions list should be self-explanatory, but if you hover over an icon a help icon should pop up indicating what action that the icon represents. As a non-administrator you will have the ability to send your changelist for approval and apply it after approval. As an administrator you will have the ability to perform all actions on a changelist.
 
@@ -57,7 +58,7 @@ Once you’ve entered Edit Mode you will need to create a new Changelist. You do
 
 Note: This process can take upwards of five minutes to complete if your ontology is a large or very interconnected one. Changelists in the process of being generated will have the status of “generating” and will not show up in the dropdown for editing. 
 
-Once your changelist has been generated and you’ve selected it, you shouldn’t see any obvious changes apart from the action icon changing from an eye to a pencil and trashcan. This indicates that you can now edit the entries as you see fit. Color coding on the entry itself will indicate whether or not that entry will be created, has been edited, or will be deleted when compared to the current ontology. Side by side view also exist for those entries which have matching counterparts in the existing ontology, like the picture below.
+Once your changelist has been generated and you’ve selected it, you shouldn’t see any obvious changes apart from the action icon changing from an eye to a pencil and trashcan. This indicates that you can now edit the entries as you see fit. Color coding on the entry itself will indicate whether or not that entry will be created, has been edited, or will be deleted when compared to the current ontology. Side by side view also exist for those entries which have matching counterparts in the existing ontology.
  
 
 ## Conclusion
