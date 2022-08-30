@@ -8,15 +8,15 @@ We found that the current method of timeseries data storage was not rapid enough
 
 We recognized early on that timeseries data rarely changed structure or naming schemes, and that petabytes of data could have the exact same structure for each individual reading. We were wasting valuable cycles running and checking transformations against data that really didn't need more than an initial structure presented to the system. We also recognized that the timeseries data was confusing and that the attachement to nodes was spotty at best. These reasons and more prompted us to redesign timeseries data storage.
 
-Instead of sending your data to the same data source, now you must create a Timeseries Data Source. Each of these Data Sources provide a receptacle for timeseries data, with the structure defined beforehand. Declaring structure upfront, or from an initial file, allows us to more rapidly ingest and process timeseries data.
+Instead of sending your timeseries data to the same data source as graph data, now you must create a Timeseries Data Source. Each of these Data Sources provide a receptacle for timeseries data, with the structure defined beforehand. Declaring structure upfront, or from an initial file, allows us to more rapidly ingest and process timeseries data.
 
-While the legacy method for storing timeseries data will still continue to be available, we highly recommend that you follow this new method.
+While the legacy method for storing timeseries data will still continue to be available, we **highly recommend** that you follow this new method.
 
 ## How Timeseries Storage Works
 
 ![TimeseriesAsDataSource.drawio__1\_](uploads/6c72ed4c2978a20faaef9289c4724238/TimeseriesAsDataSource.drawio__1\_.png)
 
-Above is a brief diagram outlining at least the basic changes to the Data Source system. Now, in order to ingest timeseries data users must first create a Data Source who's type is `timeseries`. As part of that creation process users teach DeepLynx the shape of the timeseries data flowing into that source. Below are instructions on how to create the data source and perform that initial data mapping.
+Above is a brief diagram outlining at least the basic changes to the Data Source system. Now, in order to ingest timeseries data users must first create a Data Source whose type is `timeseries`. As part of that creation process users teach DeepLynx the shape of the timeseries data flowing into that source. Below are instructions on how to create the data source and perform that initial data mapping.
 
 ## Creating a Timeseries Data Source
 
@@ -38,7 +38,7 @@ Selecting this option will present you with the following screen. Don't let this
 
 You should see two distinct sections: Table Design and Node Attachment Parameters. We will explain both in detail.
 
-#### Table Design
+#### **Table Design**
 
 You must design the database table in which your timeseries data will be stored in. This portion of the GUI is designed to reflect a literal database table which will be created after you save this source. **Note: you cannot currently edit this table after creation, only delete and recreate so be sure of your structure prior to saving.**
 
@@ -55,7 +55,7 @@ This is the format value. You must tell DeepLynx how your time is formatted so t
 For example – the timestamp "2022-03-30 08:39:40" can be represented as "YYYY-MM-DD HH:MI:SS". You can find more information on what consists of a valid time format string [here](https://www.postgresql.org/docs/current/functions-formatting.html#FUNCTIONS-FORMATTING-DATETIME-TABLE). **Note:** This is a valid format string for the Postgres database function for parsing time from a string.
 
 **Number/Number64:** If you select this option you will see that this field too has an additional value in a dropdown: Chunk Interval\
-![image](uploads/3b8eb04494b0a5287a1aa140dde73a91/image.png)We use TimescaleDB for out timeseries storage. As such, when you select a non-timestamp to serve as the primary key in your table you must tell the program how it should decide to partition and chunk your data. For example, if the data you have ranges between 1 and 1,000,000,000, and for each number there is only one value, you might decide to chunk it every 100,000 values. You need to think about how much data you'll have in each portion of your range and decide the value. Help can be found [here.](https://docs.timescale.com/timescaledb/latest/how-to-guides/hypertables/about-hypertables/#hypertable-partitioning)
+![image](uploads/3b8eb04494b0a5287a1aa140dde73a91/image.png)We use TimescaleDB for our timeseries storage. As such, when you select a non-timestamp to serve as the primary key in your table you must tell the program how it should decide to partition and chunk your data. For example, if the data you have ranges between 1 and 1,000,000,000, and for each number there is only one value, you might decide to chunk it every 100,000 values. You need to think about how much data you'll have in each portion of your range and decide the value. Help can be found [here.](https://docs.timescale.com/timescaledb/latest/how-to-guides/hypertables/about-hypertables/#hypertable-partitioning)
 
 Now that you've completed the primary timestamp field, you can add as many additional columns to your table as you'd like. For each column you must specify a unique name, a data type, and which property name from the payload you will be sending. For example given a JSON object like:
 
@@ -98,7 +98,7 @@ Timeseries data is ingested exactly the same way as standard data - by POSTing d
 /containers/:containerID/import/datasources/:sourceID/imports
 ```
 
-You may send an array of JSON objects, a csv file, a JSON file who's root object is an array of objects, or an XML file (note that XML is untested with timeseries data). DeepLynx will then note that its processing data for a timeseries data source, and will act accordingly. 
+You may send an array of JSON objects, a csv file, a JSON file whose root object is an array of objects, or an XML file (note that XML is untested with timeseries data). DeepLynx will then note that it's processing data for a timeseries data source, and will act accordingly. 
 
 During processing DeepLynx will attempt to map your data using the Property Name for each column that you specified in table creation. Additional, unmapped values will be ignored. Null or missing values will be ignored.
 
@@ -142,7 +142,7 @@ If you do not know the ID of the attached node, or if your timeseries data is no
 
 In GraphQL, schema is generally defined prior to running the application. The schema determines what kinds of queries can be made, how they're structured, and what functions they access in the program to populate the users' results. The first iteration of this functionality followed this pattern, but we found the system to be unwieldy and hard to understand. Instead, Deep Lynx dynamically generates a schema each time you interact with the GraphQL endpoint for a given container and node.
 
-Currently, the generated schema's types map 1:1 to the timeseries data structure attached to a node. So, for example if node contains timeseries data in two different formats, one named HeaterTempt and the other HeaterPower, you will able to query those two different structures differently. More information on how to accomplish these queries can be found in the next major section.
+Currently, the generated schema's types map 1:1 to the timeseries data structure attached to a node. So, for example if a node contains timeseries data in two different formats, one named HeaterTemp and the other HeaterPower, you will able to query those two different structures differently. More information on how to accomplish these queries can be found in the next major section.
 
 **Introspection**
 
@@ -165,7 +165,7 @@ Here is an example introspective query - this one simply returns a list of all p
 } 
 ```
 
-**Note:** Not all types that are returned by this query are Timeseries types Some might be native GraphQL types.
+**Note:** Not all types that are returned by this query are Timeseries types. Some might be native GraphQL types.
 
 Optional - Just like on the main GraphQL schema, you can run an introspective query on your timeseries data type to see what fields may exist for you to request and query against. The following query illustrates how to accomplish this. The fields returned from this query represent all valid fields upon which you can filter or request, as well as their datatypes. The following query:
 
@@ -211,7 +211,7 @@ The \*\*most important thing\*\* to remember is that the endpoint to which you s
 To query timeseries data based on the node it's attached to:
 
 `{{yourURL}}/containers/{{yourContainerID}}/graph/nodes/{{nodeID}}/timeseries`
-(timeseries graphQL type named according to the corresponding sources)
+(timeseries graphQL types named according to the corresponding sources)
 
 Or, to query the datasource directly:
 

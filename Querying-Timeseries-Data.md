@@ -1,11 +1,12 @@
 # DeepLynx Timeseries Data Storage and Querying Capability **LEGACY**
 
+This article contains information referring to the legacy method of ingesting and querying timeseries data. While this option is still available, we **highly** recomend instead using the newer method [found here](Timeseries-Data-Sources).
 ## History and Reasoning
 
 As of the 0.3.3-rc release, DeepLynx now has the capability to store and query timeseries data without having to first store that information on the graph. Prior to this release, time series data was handled a in the following ways, each considered suboptimal:
 
-- **Storing each timeseries entry as a node on the graph:** Considering the amount of time series data there is per sensor, this quickly overwhelms the graph and had the potential to drastically increase latency when querying or manipulating the graph. Storing as nodes also did not maintain order, order would have to be artificially enforced by choosing a property of the timeseries data to sort on.
-- **Storing timeseries data as files:** In this solution users would typically create a node with metadata about the series of measurements contained in a file or multiple files. They would then upload those files to DeepLynx&#39;s blob storage system and attach them to the relevant node. While this eliminated the problem of having an unwieldly number of nodes, hiding the files in blobs meant that DeepLynx lacked the capability to query parts of the data not contained or covered in the metadata stored earlier. This method also necessitated the user downloading the data and using a third-party program to display it.
+- **Storing each timeseries entry as a node on the graph:** Considering the amount of time series data there is per sensor, this quickly overwhelms the graph and had the potential to drastically increase latency when querying or manipulating the graph. Storing as nodes also did not maintain order- order would have to be artificially enforced by choosing a property of the timeseries data to sort on.
+- **Storing timeseries data as files:** In this solution users would typically create a node with metadata about the series of measurements contained in a file or multiple files. They would then upload those files to DeepLynx's blob storage system and attach them to the relevant node. While this eliminated the problem of having an unwieldly number of nodes, hiding the files in blobs meant that DeepLynx lacked the capability to query parts of the data not contained or covered in the metadata stored earlier. This method also necessitated the user downloading the data and using a third-party program to display it.
 
 To improve on the existing solutions, the following feature set was adopted as a target for DeepLynx timeseries data storage and querying capabilities.
 
@@ -15,11 +16,11 @@ To improve on the existing solutions, the following feature set was adopted as a
 - Users must be able to perform simple filtering and ordering on their timeseries data
 - Support for managing terabytes of timeseries data
 
-We&#39;re happy to note that the 0.3.3-rc release has met these goals.
+We're happy to note that the 0.3.3-rc release has met these goals.
 
 ## How Timeseries Storage Works
 
-While the initial data ingestion route remains the same for timeseries data (either POSTing to the manual import endpoint or setting up a polling HTTP Data Source) type mapping, storage, and querying timeseries data is considerably different than working with data on the graph. To facilitate understanding we&#39;ve included a brief diagram outlining the basic flow of timeseries data ingestion and management.
+While the initial data ingestion route remains the same for timeseries data (either POSTing to the manual import endpoint or setting up a polling HTTP Data Source) type mapping, storage, and querying timeseries data is considerably different than working with data on the graph. To facilitate understanding we've included a brief diagram outlining the basic flow of timeseries data ingestion and management.
 
 ![image](uploads/b48a367d352b42368edc896c44662724/image.png)
 
@@ -215,13 +216,12 @@ There are many cases that instead of simply listing results users might need to 
 Please note that for each potential column you must pass an object with the following properties: operator and value. Value may also be an array of values – and the type of this field must match the type of column of your created table. More information can be found when doing an introspective query for your type.
 
 The operator field may contain any of the following values.
-
 | Operator | Description | Returns | Example |
-| -------- | ----------- | ------- | ------- |
-| `eq` | Equals or equal to. This is the implicit behavior. | All timeseries with specified fields matching the expression | (name: {operator: “eq”,  value: “test”})|
-| `neq` | Non-equal or not equal to. | All entries except those with specified fields matching the expression | (name: {operator: “neq”,  value: “test”})
-| `like` | Matches results against a passed-in pattern. Uses wildcard `%` for any number of characters and `_` to match 1 character. Wildcard behavior mimics that of [Postgres](https://www.postgresql.org/docs/9.3/functions-matching.html). | All nodes whose specified fields match the given pattern | (name: {operator: “like”,  value: “%M21%”})searches for "M21" anywhere in the name |
-| `in` | Matches one result from an array of options. | All entries whose specified fields match one option in the array | (name: {operator: “in”,  value: [“test”, “test2”]})|
-| `between` | Matches results who’s specified value falls between a user defined range. |All entries who’s value fall between a range , used extensively when querying against the primary timestamp | (name: {operator: “in”,  value: [“test”, “test2”]})|
-| `>`, `<` , `<=` , `>=`| Check if a numerical field is less than or greater than a certain value. | All nodes whose specified fields are greater than or less than the given value)| dateTime:{ Operator: "between", value: ["2022-03-20", "2022-03-31"] }|
+|----------|-------------|---------|---------|
+| `eq` | Equals or equal to. This is the implicit behavior. | All timeseries with specified fields matching the expression | (name: {operator: “eq”, value: “test”}) |
+| `neq` | Non-equal or not equal to. | All entries except those with specified fields matching the expression | (name: {operator: “neq”, value: “test”}) |
+| `like` | Matches results against a passed-in pattern. Uses wildcard `%` for any number of characters and `_` to match 1 character. Wildcard behavior mimics that of [Postgres](https://www.postgresql.org/docs/9.3/functions-matching.html). | All nodes whose specified fields match the given pattern | (name: {operator: “like”, value: “%M21%”}) searches for "M21" anywhere in the name |
+| `in` | Matches one result from an array of options. | All entries whose specified fields match one option in the array | (name: {operator: “in”, value: \[“test”, “test2”\]}) |
+| `between` | Matches results who’s specified value falls between a user defined range. | All entries who’s value fall between a range , used extensively when querying against the primary timestamp | (dateTime:{operator: "between", value: \["2022-03-20", "2022-03-31"\]}) |
+| `>`, `<` , `<=` , `>=` | Check if a numerical field is less than or greater than a certain value. | All nodes whose specified fields are greater than or less than the given value) | (heaterTemp: {operator: “>”, value: 150}) |
 
