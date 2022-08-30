@@ -2,11 +2,12 @@
 Sections marked with ! are in progress.
  * [Home](Home)
 
-### DeepLynx Overview
+### Building DeepLynx
+#### DeepLynx Overview
  * [How Data Warehouses Work](How-Data-Warehouses-Work)
  * [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
 
-### Getting Started
+#### Getting Started
  * [Installing and Running DeepLynx](Installing-and-Running-Deep-Lynx)
  * [Verifying Installation](Verifying-Installation)
  * [Next Steps](Next-Steps)
@@ -16,11 +17,12 @@ Sections marked with ! are in progress.
  * [Building DeepLynx](Building-DeepLynx)
  * [Gotchas](Gotchas)
 
-### Admin Web App
+#### Admin Web App
  * [When to Use This Section](When-To-Use-AdminWebApp-Section)
  * [Requirements](Requirements)
  * [Installation](Administration-Web-App-Installation)
 
+------------------------------
 ### Integrating with DeepLynx
  * [HTTP Authentication Methods](Authentication-Methods)
  * [Generating and Exchanging API Keys for Tokens](Generating-and-Using-API-Keys-Token)
@@ -67,7 +69,7 @@ Sections marked with ! are in progress.
  * [Creating Data Targets](Creating-Data-Targets)
 
 -----------------------------------
-### Development and Collaboration
+### Developing DeepLynx
 #### Developer Overview
  * [Documentation Structure](Documentation-Structure)
  * [Common Tools](Common-Tools)

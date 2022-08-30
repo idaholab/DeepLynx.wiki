@@ -1,4 +1,4 @@
-While developing Deep Lynx the team has often found it advantageous to use tools for certain actions. Below is a list of those tools, how they're used in Deep Lynx development and a link to acquire them. Most are either free or have a free tier. 
+While developing Deep Lynx, the team has often found it advantageous to use tools for certain actions. Below is a list of those tools, how they're used in Deep Lynx development and a link to acquire them. Most are either free or have a free tier. 
 
 Please follow any software installation guidelines your organization might have before attempting to download any of these tools.
 

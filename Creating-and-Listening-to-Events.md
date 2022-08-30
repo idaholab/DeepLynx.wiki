@@ -27,8 +27,8 @@ Additionally, the `EMIT_EVENTS` parameter is a boolean flag that indicates wheth
 
 In order to listen for events, follow the steps below.
 
-1. An application should first query to determine the available containers or data sources and to retrieve the desired ID(s). IDs can be determined by calling the `List Containers` and `List Data Sources` APIs (see OpenAPI Swagger specification).
-2. Once the needed ID(s) have been obtained, the application can register for applicable event types (see table above) on that source. This is done through the `Create Event Action` API (POST `/event_actions`). A body must be included in the request that contains values for `event_type` (required, see list above), `action_type` (required. possible values are `default`, `send_data`, and `email_user`), `container_id`, `data_source_id`, `action_config` (optional object for future use), `destination` (the url to which DeepLynx should send events), `destination_data_source_id` (the id of the data source registering for events, if applicable), and `active` (optional boolean indicating whether the event action is active, defaults to `true`).
+1. An application should first query to determine the available containers or data sources and to retrieve the desired ID(s). IDs can be determined by calling the `List Containers` and `List Data Sources` API endpoints (see [OpenAPI Swagger specification](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/blob/development/API%20Documentation/Core.swagger_collection.yaml)).
+2. Once the needed ID(s) have been obtained, the application can register for applicable event types (see table above) on that source. This is done through the `Create Event Action` API endpoint (POST `/event_actions`). A body must be included in the request that contains values for `event_type` (required, see list above), `action_type` (required. possible values are `default`, `send_data`, and `email_user`), `container_id`, `data_source_id`, `action_config` (optional object for future use), `destination` (the url to which DeepLynx should send events), `destination_data_source_id` (the id of the data source registering for events, if applicable), and `active` (optional boolean indicating whether the event action is active, defaults to `true`).
 
 For example, if I wanted to listen to `data_ingested` events on a datasource with the ID `123`, in container `1`, my data source ID of `456` and at the url `http://myApp.com/listen`, I would supply the following body to the request:
 
@@ -58,11 +58,11 @@ For example, if I wanted to listen to `data_ingested` events on a datasource wit
 - An `action_type` of `send_data` will assume that the content of the `event` object within the event is a **valid QraphQL query**. To send an event with this payload, the `event` object should contain query and [variables](https://graphql.org/learn/queries/#variables) fields like the following:  
 ```json
 {
-    "query": "{ Document { id, file_name, primary_text }}",
+    "query": "{ Document { id    file_name    primary_text }}",
     "variables": {}
 }
 ```
-See the GraphQL section within this wiki for additional details. Assuming the query can be processed by DeepLynx correctly, DeepLynx will send an event with the following payload:  
+See the [GraphQL section](Querying-Data-with-GraphQL) within this wiki for additional details. Assuming the query can be processed by DeepLynx correctly, DeepLynx will send an event with the following payload:  
 ```json
 {
     "id": "the id of the event",
@@ -83,7 +83,7 @@ See the GraphQL section within this wiki for additional details. Assuming the qu
         "destination": "123"
     },
     "event": {
-        "query": "{ Document { id, file_name, primary_text }}",
+        "query": "{ Document { id   file_name   primary_text }}",
         "variables": {}
     }
 }

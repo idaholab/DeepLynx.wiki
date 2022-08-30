@@ -12,12 +12,12 @@ To create a DataTarget the user specifies the query they want to use, their targ
 (future implementations will have an option for pushing to queue on interval or on button click)
 
 ### Data Target Types
-- http  
+- HTTP  
 
   
 ### Creating Data Targets
 To create data targets you will need to use Postman or another http client (In the future, there will be a GUI for creation)  
-- The post request is found under DeepLynx/{container id}/export/datatargets{data target id}/ POST Create Data Target  
+- The post request is found under `containers/{container id}/export/datatargets/` POST Create Data Target  
 - Edit parameters to specify container  
 - Edit request body  
 ![image](uploads/6d74d06394eb8265affe5006e8fbd9fa/image.png)
