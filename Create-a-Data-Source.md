@@ -17,7 +17,7 @@ In order to process data, you must first tell DeepLynx where and how to retrieve
 
 In order to create a Data Source, you must POST information to the `containers/:id/import/datasources` endpoint. Each method below will contain a sample payload. API documentation included in the project also contains sample payloads.
 
-There are four Data Sources available at time of writing: Standard, HTTP Poller, Jazz, and Aveva.
+There are five Data Sources available at time of writing: Standard, HTTP Poller, Jazz, Aveva, and Timeseries. This article covers the creation of Standard, HTTP and Aveva data sources. For more information on Jazz data sources, click [here](Jazz-Data-Source). For more information on Timeseries data sources, click [here](Timeseries-Data-Sources).
 
 
 ![image](uploads/8f5759bab8e56991424ca76ac7a6e80d/image.png)
@@ -59,3 +59,4 @@ Here is an example:
 }
 ```
 
+![image](uploads/965b47676cf5899c389e5b916465b5ab/image.png)
