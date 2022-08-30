@@ -6,7 +6,7 @@ Every time you send data to DeepLynx we call this an "import" or "data import". 
 
 ### Via the API
 
-You can send your data to DeepLynx via it's RESTful api. Simply make a POST request to <span dir="">`{{baseUrl}}/containers/:container_id/import/datasources/:data_source_id/imports`</span>. This POST request should be one of the following:
+You can send your data to DeepLynx via it's RESTful api. Simply make a POST request to `/containers/:container_id/import/datasources/:data_source_id/imports`. This POST request should be one of the following:
 
 * Raw body consisting of an array of JSON objects - set Content-Type header to application/json
 * JSON file who's root object is an array of other objects

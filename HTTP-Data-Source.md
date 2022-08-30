@@ -14,6 +14,6 @@ Once enabled, the HTTP data source will _automatically_ run at the given interva
 
 Each time the data source runs, a GET request will be sent to the URL specified in the data source creation. DeepLynx expects that the response to this GET request to be either an array of JSON objects, a JSON file with an array of objects, a CSV file, or XML file. DeepLynx will download and create an import for the request.
 
-Each subsequent request to the endpoint will include a query parameter called `lastImportTime`who's value is a timestamp of the last **successfully** run poll. In this manner you can configure your endpoint to return an initial set of data on first call, when the query parameter is not present, and then only send changes or new data on any subsequent calls.
+Each subsequent request to the endpoint will include a query parameter called `lastImportTime` whose value is a timestamp of the last **successfully** run poll. In this manner you can configure your endpoint to return an initial set of data on first call, when the query parameter is not present, and then only send changes or new data on any subsequent calls.
 
 Data follows the same import and mapping process as all other data sources.
