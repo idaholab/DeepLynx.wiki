@@ -7,7 +7,7 @@ To insert data there is a need to fill out a body like below which creates a nod
 ```
 {
     "container_id": "previous created container's id",
-    "original_data_id": "fk_01",
+    "original_data_id": "fk_01", // optional
     "data_source_id": "previously created Data Source ID",
     "metatype_id": "Sensor Metatype ID",
     "properties": {}
@@ -34,10 +34,9 @@ In order to do so there are a few steps:
 
 ```
 {
-    "container_id": "previous created container's id",
-    "original_data_id": "fk_01",
-    "data_source_id": "previously created Data Source ID",
-    "metatype_id": "Sensor Metatype ID",
+    "container_id": "1",
+    "data_source_id": "98",
+    "metatype_id": "367",
     "properties": {}
 }
 ```
@@ -54,5 +53,4 @@ If using DeepLynx
 
 If using Postman
 
-
-![image](uploads/c20c4fb602ede15f6ff741deeaae2aba/image.png)
+![image](uploads/b55cb4007607095f32361ab455d6517c/image.png)
