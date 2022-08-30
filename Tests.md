@@ -2,7 +2,7 @@ DeepLynx uses [Mocha.js](https://mochajs.org/) for its test framework and [Chai.
 
 - `access_management`: tests regarding container invites, authorization, users and API keys
 - `data_warehouse`: tests pertaining to the actual data warehouse, with the subcategories `data`, `etl`, `export`, `import`, and `ontology`. 
-- `event_system`: tests for the event system
+- `event_system`: tests for the [event system](Creating-and-Listening-to-Events).
 - `graphql`: tests regarding schema generation and querying in graphql. For more information about the DeepLynx implementation of GraphQL, check out the article [here](Querying-Data-with-GraphQL).
 - `services`: tests regarding various [services](Services) which ship with DeepLynx
 
@@ -14,10 +14,12 @@ There are a few elements of writing tests for DeepLynx that are very important t
 ```typescript
 describe('The thing being tested', async() => {
     before(async function () {
+        await PostgresAdapter.Instance.init();
         //... do these things to set up tests
     });
     after(async function () {
         //... do these things to clean up
+        return PostgresAdapter.Instance.close();
     });
     it('can perform this task', async() => {
         //... do the task

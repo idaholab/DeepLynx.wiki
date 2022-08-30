@@ -9,3 +9,5 @@ All Data Mappers are contianed in `src->data_access_layer->mappers` and are sort
 - `task_runner`: data mappers associated with storing task records in DeepLynx
 
 Data Mappers send data received from repositories to the database directly using raw SQL statements. Mappers should not use validation or domain logic. Each mapper uses public methods which are called by the Repository layer, and these public methods execute the appropriate private SQL statement to interact with the database. Mappers may use methods from the default Mapper class to execute these statements. These methods can be used for starting, running, and rolling back translations, running statements singularly or in bulk, and retrieving one to many rows (or a row count) as the result of a query.
+
+To see how Mappers fit together with Repositories, Migrations and Domain Objects, click [here](Adding-New-Data-Structures-and-Storage).

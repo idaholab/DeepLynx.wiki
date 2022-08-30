@@ -88,5 +88,5 @@ Sections marked with ! are in progress.
  * [Adding New Data Structures and Storage](Adding-New-Data-Structures-and-Storage)
 
 #### Development Process
- * [Testing](Testing)
+ * [Testing](Tests)
  * [Creating Test Data](Creating-Test-Data-Through-DeepLynx)

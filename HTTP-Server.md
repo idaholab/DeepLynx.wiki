@@ -10,7 +10,7 @@ Contains the code to perform authentication tasks, such as generating tokens and
 Contains the code to run the server. The class `Server` found in this file is a singleton and wraps the express.js library and application.
 
 ## Middleware (`middleware.ts` and `routes/router.ts`)
-The `middleware.ts` file contains functions which handle authentication, as well as various context functions which attempt to fetch class instances by id. The `router.ts` file from the `routes` sub-folder conatins the proper mounting configuration for each grouping of routes, allowing the routes to call upon functions from the `middleware.ts` function. Middleware is then loaded into each endpoint call using the spread operator `...middleware`. For more information on routes and endpoints, see the section below.
+The `middleware.ts` file contains functions which handle authentication, as well as various context functions which attempt to fetch class instances by id. The `router.ts` file from the `routes` sub-folder conatins the proper mounting configuration for each grouping of routes, allowing the routes to call upon functions from the `middleware.ts` file. Middleware is then loaded into each endpoint call using the spread operator `...middleware`. For more information on routes and endpoints, see the section below.
 
 ## `routes`
 

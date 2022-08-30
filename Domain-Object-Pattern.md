@@ -14,3 +14,5 @@ Domain Objects need to follow some rules:
 - Naming should be explicit
 - Constructor's root parameters must be optional (class-transformer will break things otherwise)
 - Property names must be snake_case - this is so that we don't have to do any manipulation when dealing with PostgreSQL column names
+
+To see how Domain Objects are integrated with Mappers and Repositories in DeepLynx, check out [this article](Adding-New-Data-Structures-and-Storage).
