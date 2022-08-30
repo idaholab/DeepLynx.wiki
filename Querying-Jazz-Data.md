@@ -133,41 +133,44 @@ This will allow us to see which sub-fields may be queried in these `OBJECT`-type
 Note that the field names of the Requirement metatype will not appear the exact same as they do in the Jazz UI. Once a user knows all the possible Requirement data fields (found via introspection), they can then craft the query. Remember that GraphQL **only returns the data you explicitly request**. This means that if you leave a field off your request, the return value will also omit this field.
 
 The query below will request **all** possible fields for the “Requirement” Metatype *as it currently stands*. As these fields may change based on a different ontology, it is good practice to query "Requirement" introspectively to see if the fields have changed.
+**NOTE: there is an extra `metatypes` wrapper around this query as compared to the original query structure. Adding this layer around your Metatype queries will specify to GraphQL that you are searching on metatype and not metatype relationship.**
 
 ```
 { 
-  Requirement { # start the query with the GraphQL name of your metatype
-    id                  # represents the artifact ID found in Jazz
-    name                # artifact title
-    basis  
-    description
-    primary_text        # text found in left pane on artifact page
-    type                # eg System Requirement, etc
-    customer_specified
-    verification_method
-    verification_criteria
-    heading_type
-    experimenter_guide_flag
-    creation_date       # these reflect creation and modification in Jazz
-    creation_user
-    modified_date
-    modified_user
-    _record {   # contains metadata about the node
-      id                # DeepLynx id
-      data_source_id    # id corresponding with Jazz datasource
-      original_id 
-      import_id 
-      metatype_id
-      metatype_name 
-      created_at 
-      created_by 
-      modified_at 
-      modified_by 
-      metadata 
-      limit   # both limit and page are currently under construction 
-      page    # and do not affect the data 
-    } 
-  } 
+    metatypes{ # specify that we are querying metatypes
+        Requirement { # start the query with the GraphQL name of your metatype
+            id                  # represents the artifact ID found in Jazz
+            name                # artifact title
+            basis  
+            description
+            primary_text        # text found in left pane on artifact page
+            type                # eg System Requirement, etc
+            customer_specified
+            verification_method
+            verification_criteria
+            heading_type
+            experimenter_guide_flag
+            creation_date       # these reflect creation and modification in Jazz
+            creation_user
+            modified_date
+            modified_user
+            _record {   # contains metadata about the node
+                id                # DeepLynx id
+                data_source_id    # id corresponding with Jazz datasource
+                original_id 
+                import_id 
+                metatype_id
+                metatype_name 
+                created_at 
+                created_by 
+                modified_at 
+                modified_by 
+                metadata 
+                limit   # both limit and page are currently under construction 
+                page    # and do not affect the data 
+            } 
+        } 
+    }
 } 
 ```
 
@@ -177,31 +180,22 @@ There are many cases where, instead of simply listing all the instances of Requi
 
 ```
 {
-    Requirement(name: "M21 - Total Cesium Loading"){
-        id
-        name
-        type
-        basis
+    metatypes{
+        Requirement(name: {operator: "eq", value: "M21 - Total Cesium Loading"}){
+            id
+            name
+            type
+            basis
+        }
     }
 }
-
 ```
 
 This query would return all requirements with the specified name from DeepLynx, as well as their id, type, and basis.
 
 #### Using Operators
 
-The string portion of the query actually consists of two parts: a search operator, and the data to search on. As we can see from the query above, the search operator defaults to an implicit "eq". The same query could be rewritten as 
-
-```
-{
-    Requirement(name: "eq M21 - Total Cesium Loading"){
-        ... <fields>
-    }
-}
-```
-
-and would return identical results. The search operators are as follows:
+The object portion of the query actually consists of two parts: a search operator, and the data to search on. The search operators are as follows:
 
 | Operator | Description | Returns | Example |
 | -------- | ----------- | ------- | ------- |
@@ -217,14 +211,16 @@ There will likely be situations in which you want to filter on multiple fields w
 
 ```
 {
-    Requirement(
-        id: "> 200"
-        name: "like %M21%"
-    ){
-        id
-        name
-        type
-        basis
+    metatypes{
+        Requirement(
+            id: {operator: ">" value:"200"}
+            name: {operator: "like" value: "%M21%"}
+        ){
+            id
+            name
+            type
+            basis
+        }
     }
 }
 ```
@@ -237,24 +233,26 @@ As was covered in a previous section, each metatype node will contain metadata a
 
 ```
 { 
-  Requirement { 
-    _record {   # contains metadata about the node
-      id                # DeepLynx id
-      data_source_id    # id corresponding with Jazz datasource
-      original_id 
-      import_id 
-      metatype_id
-      metatype_name 
-      created_at 
-      created_by 
-      modified_at 
-      modified_by 
-      metadata 
-      limit   # both limit and page are currently under construction 
-      page    # and do not affect the data 
+    metatypes{ 
+        Requirement { 
+            _record {   # contains metadata about the node
+                id                # DeepLynx id
+                data_source_id    # id corresponding with Jazz datasource
+                original_id 
+                import_id 
+                metatype_id
+                metatype_name 
+                created_at 
+                created_by 
+                modified_at 
+                modified_by 
+                metadata 
+                limit   # both limit and page are currently under construction 
+                page    # and do not affect the data 
+            } 
+        } 
     } 
-  } 
-} 
+}
 ```
 
 This data will be returned according to what was requested, just like other fields in GraphQL syntax. There are a few sub-fields within this record information which can be queried on. They are: `data_source_id`, `original_id`, `import_id`, `page`, and `limit`. In the current state, `page` and `limit` are under construction so querying on them would not be useful. In future updates, these attributes will be used to implement pagination of results.
@@ -262,25 +260,36 @@ This data will be returned according to what was requested, just like other fiel
 To query on a sub-property of `_record`, the syntax is as follows:
 
 ```
-Requirement(
-    _record: {data_source_id: "2"}
-){
-    _record{
-        data_source_id
-        original_id
-        import_id
+{
+    metatypes{
+        Requirement(
+            _record: {id: {operator: ">", value:"200"}}
+        ){
+            _record{
+                data_source_id
+                original_id
+                import_id
+            }
+            name
+            type
+        }
     }
-    name
-    type
 }
 ```
 
 The main difference here is that, because `_record` is an Object, its sub-properties are queried using an additional set of curly braces (`{}`) to specify the sub-field. You can also query for multiple sub-fields just like with a normal query:
 
 ```
-Requirement(
-    _record: {data_source_id: "2" import_id: "1"}
-){
-    ... <fields>
+{
+    metatypes{
+        Requirement(
+            _record: {
+                id: {operator:">" value: "200"} 
+                data_source_id: { operator: "eq" , value :"2"}
+            }
+        ){
+            ... <fields>
+        }
+    }
 }
 ```

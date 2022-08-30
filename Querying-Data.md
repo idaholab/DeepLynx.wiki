@@ -1,11 +1,13 @@
-## Querying
+## Querying **LEGACY**
+
+This article contains information referring to the legacy method of querying data. While this option is still available, we **highly** recomend instead using the newer method [found here](Querying-Data-with-GraphQL).
 
 Querying data from DeepLynx is possible through the use of a GraphQL enabled endpoint. Using GraphQL a user can retrieve nodes, walk the graph, and query data based on different requirements. In order to facilitate easy querying, we've listed a few general queries, and the general method by which data is retrieved from DeepLynx. Please query the endpoint for information on what fields are available on what types. Since those might change frequently we will not take time here to illustrate any of the fields unless they accept arguments or are unique in the response they send.
 
 <br>
 
 #### _Note on Manual Querying_
-When querying the GraphQL enabled endpoint manually, using tools such as Postman or cURL, your "query" must be wrapped in a json payload. The payload must have a parameter named "query" who's value is an escaped string representing your GraphQL query. Most tools do this formatting automatically, but so you can see how this would be done if you had to do it all by hand here's an example.
+When querying the GraphQL enabled endpoint manually, using tools such as Postman or cURL, your "query" must be wrapped in a json payload. The payload must have a parameter named "query" who's value is an escaped string representing your GraphQL query. Most tools do this formatting automatically, but so you can see how this would be done if you had to do it all by hand, here's an example.
 
 ```
 {
@@ -13,7 +15,7 @@ When querying the GraphQL enabled endpoint manually, using tools such as Postman
 }
 ```
 
-While you _could_ send a raw body of text you must insure that the content type is not set to `application/json` or `application/graphql` if you expect this to work correctly.
+While you _could_ send a raw body of text you must ensure that the content type is not set to `application/json` or `application/graphql` if you expect this to work correctly.
 
 
 #### Fetching nodes or an individual node

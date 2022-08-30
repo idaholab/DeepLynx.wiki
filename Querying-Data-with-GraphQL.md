@@ -64,7 +64,9 @@ Here is an example introspective query - this one simply returns a list of all p
 
 Currently (3/25/22), there are three categories in which a user can query in GraphQL. Theses are `metatypes`, in which you can request all nodes of a certain metatype, `relationships`, in which you can request all edges of a certain metatype relationship, and `graph`, in which you can specify a "root node" and "depth" and get all node-edge-node objects in the graph structure that are `n` layers away from the root (where `n` is the depth specified).
 
-We will not spend a large amount of this guide on *how* to make a GraphQL request. We feel this topic is covered well in other guides, as well as the [official documentation]( https://graphql.org/learn/serving-over-http/) . We follow all standard practices in how a GraphQL query is structured as a JSON object for POSTing to an HTTP endpoint. This guide also assumes that while we display a GraphQL query in its object form, it must be encoded as a string and included in a JSON object as the `query` property.  
+Using a different endpoint, users may also query timeseries data using GraphQL. For more information, please visit [this article](Timeseries-Data-Sources#via-the-rest-api).
+
+We will not spend a large amount of this guide on *how* to make a GraphQL request. We feel this topic is covered well in other guides, as well as the [official documentation]( https://graphql.org/learn/serving-over-http/). We follow all standard practices in how a GraphQL query is structured as a JSON object for POSTing to an HTTP endpoint. This guide also assumes that while we display a GraphQL query in its object form, it must be encoded as a string and included in a JSON object as the `query` property.  
 
  
 
@@ -298,7 +300,7 @@ To query on a sub-property of `_record`, the syntax is as follows:
 {
     metatypes{
         Requirement(
-            _record: {id: {operator: ">", value:"> 200"}}
+            _record: {id: {operator: ">", value:"200"}}
         ){
             _record{
                 data_source_id
@@ -318,7 +320,10 @@ The main difference here is that, because `_record` is an Object, its sub-proper
 {
     metatypes{
         Requirement(
-            _record: {id: {operator:">" value: "200"} data_source_id: { operator: "eq" , value :"2"}}
+            _record: {
+                id: {operator:">" value: "200"} 
+                data_source_id: { operator: "eq" , value :"2"}
+            }
         ){
             ... <fields>
         }
@@ -689,7 +694,7 @@ This would return only records that contain both an `Asset` metatype and the `in
     }
 }
 ```
-Note that `Asset` can be either the origin or the destination. If you want to search for a metatype in only the origin or destination position, simply search for `<name>_<property>` where name can be `origin` or `destination` and property is `id` or `name`. For example, to search only for relationships where Asset is the `destination`(outer node), you could type:
+Note that `Asset` can be either the origin or the destination. If you want to search for a metatype in only the origin or destination position, simply search for `<location>_<property>` where location can be `origin` or `destination` and property is `id` or `name`. For example, to search only for relationships where Asset is the `destination`(outer node), you could type:
 ```
 {
     graph(

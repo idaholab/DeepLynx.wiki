@@ -56,9 +56,9 @@ Sections marked with ! are in progress.
  * [Exporting Data](Exporting-Data)
  * [Querying Data](Querying-Data-With-GraphQL)
  * [Querying Timeseries Data](Timeseries-Data-Sources)
- * [Querying Timeseries Data (Legacy)](Querying-Timeseries-Data)
  * [Querying Jazz Data](Querying-Jazz-Data)
  * [Querying Data - Legacy](Querying-Data)
+ * [Querying Timeseries Data - Legacy](Querying-Timeseries-Data)
 
 #### Event System
  * [Creating and Listening to Events](Creating-and-Listening-to-Events)
