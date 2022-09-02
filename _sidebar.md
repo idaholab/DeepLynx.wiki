@@ -1,6 +1,7 @@
 # DeepLynx Wiki
 Sections marked with ! are in progress.
  * [Home](Home)
+ * [Documentation Structure](Documentation-Structure)
 
 ### Building DeepLynx
 #### DeepLynx Overview
@@ -71,7 +72,6 @@ Sections marked with ! are in progress.
 -----------------------------------
 ### Developing DeepLynx
 #### Developer Overview
- * [Documentation Structure](Documentation-Structure)
  * [Common Tools](Common-Tools)
  * [Collaboration-Guidelines](Collaboration-Guidelines)
 
