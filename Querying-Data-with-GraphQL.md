@@ -188,12 +188,11 @@ The query below will request **all** possible fields for the “Requirement” M
 {
     metatypes{ # specify that we are querying metatypes
         Requirement { # name of the metatype being queried for
-            active 
             type   # these fields map to the Metatype’s properties and 
             id     # match those returned from the introspective query 
             name
-            _record { # special object with metadata about the node
-                id    # itself, such as its Deep Lynx id, etc 
+            _record { # special object with metadata about the node
+                id    # itself, such as its Deep Lynx id, etc 
                 data_source_id 
                 original_id 
                 import_id 
@@ -204,8 +203,6 @@ The query below will request **all** possible fields for the “Requirement” M
                 modified_at 
                 modified_by 
                 metadata 
-                page    # both page and limit are currently under 
-                limit   # construction and do not affect the data 
             }
         }
     }
