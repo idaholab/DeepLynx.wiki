@@ -95,8 +95,8 @@ A user must know the name of the GraphQL type for “Requirement”. This is don
 **Optional** - Just like on the main GraphQL schema, you can run an introspective query on the “Requirement” type to see what fields may exist for you to request and query against. The following query illustrates how to accomplish this.  The fields returned from this query represent all valid fields upon which you can filter or request, as well as their datatypes.
 
 ``` 
-{ 
-  __type(name: "Requirement") { 
+{
+  __type(name: "Requirement") { 
     name 
     fields { 
       name 
