@@ -6,6 +6,7 @@ Deep Lynx ships with the ability to query data that you have ingested in previou
 
 This guide assumes basic knowledge of querying using GraphQL. You can find a good tutorial and write-up here - https://graphql.org/learn/. You should pay particular attention to how queries are built, how GraphQL returns only the data you explicitly request, and any documentation specific to the language you hope to use to interact with this functionality.  
 
+#### **Please note that there may be whitespace parsing issues if copying these example queries directly into your API client. It is recommended that you type out the example queries if possible and save them for further use. **
  
 
 ## Dynamic GraphQL Schema 
