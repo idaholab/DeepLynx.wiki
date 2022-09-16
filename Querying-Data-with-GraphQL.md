@@ -6,7 +6,7 @@ Deep Lynx ships with the ability to query data that you have ingested in previou
 
 This guide assumes basic knowledge of querying using GraphQL. You can find a good tutorial and write-up here - https://graphql.org/learn/. You should pay particular attention to how queries are built, how GraphQL returns only the data you explicitly request, and any documentation specific to the language you hope to use to interact with this functionality.  
 
-#### **Please note that there may be whitespace parsing issues if copying these example queries directly into your API client. It is recommended that you type out the example queries if possible and save them for further use. **
+#### **Please note that there may be whitespace parsing issues if copying these example queries directly into your API client. It is recommended that you type out the example queries if possible and save them for further use. Comments are also blocked from actual queries so please remove any comments before sending. **
  
 
 ## Dynamic GraphQL Schema 
@@ -185,6 +185,7 @@ The query below will request **all** possible fields for the “Requirement” M
 **NOTE: there is an extra `metatypes` wrapper around this query as compared to the original query structure. Adding this layer around your Metatype queries will specify to GraphQL that you are searching on metatype and not metatype relationship.**
 
 ```
+# NOTE THAT COMMENTS ARE BLOCKED FROM QUERYING PROD. PLEASE REMOVE COMMENTS.
 {
     metatypes{ # specify that we are querying metatypes
         Requirement { # name of the metatype being queried for
@@ -267,6 +268,7 @@ This query would return all requirements whose id matches the condition "> 200" 
 As was covered in a previous section, each metatype node will contain metadata about the node record as stored in the `_record` field:
 
 ```
+# NOTE THAT COMMENTS ARE BLOCKED FROM QUERYING PROD. PLEASE REMOVE COMMENTS.
 { 
     metatypes{
         Requirement { 
@@ -520,6 +522,7 @@ The `graph` wrapper allows users to query the graph-like structure of DeepLynx w
 In order to return the data of this graph-like structure, queries can be executed with the following syntax:
 
 ```
+# NOTE THAT COMMENTS ARE BLOCKED FROM QUERYING PROD. PLEASE REMOVE COMMENTS.
 {
     graph(  # the filters below are required for the graph query
         root_node: "595"    # the id of the root node
@@ -544,6 +547,7 @@ In order to introspectively discover the possible fields for return, you can que
 ```
 The following unique fields can be queried on for origin, edge and node (put into a query here for convenience):
 ```
+# NOTE THAT COMMENTS ARE BLOCKED FROM QUERYING PROD. PLEASE REMOVE COMMENTS.
 {
     graph(  # the filters below are required for the graph query
         root_node: "595"    # the id of the root node
@@ -641,6 +645,7 @@ Notice that the sample object with a depth of 2 has its `origin_id` as 593, whic
 
 In order to whittle down results to match only a specified Metatype or Metatype Relationship, filters have been provided on Metatype Name/ID and Relationship Name/ID as follows:
 ```
+# NOTE THAT COMMENTS ARE BLOCKED FROM QUERYING PROD. PLEASE REMOVE COMMENTS.
 {
     graph(
         root_node: "595"
