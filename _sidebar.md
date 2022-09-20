@@ -40,6 +40,7 @@ Sections marked with ! are in progress.
  * [Standard Data Source](Create-a-Data-Source)
  * [Jazz/DNG Data Source](Jazz-Data-Source)
  * [Timeseries Data Source](Timeseries-Data-Sources)
+ * [Timeseries Data Source via API](TimeseriesCreationViaApi)
  * [Timeseries Data (Legacy)](Querying-Timeseries-Data)
  * [HTTP Data Source](HTTP-Data-Source)
 
