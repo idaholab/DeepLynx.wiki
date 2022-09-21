@@ -11,3 +11,19 @@
 * When using the Dockerfile you must ensure you update the environment variables inside the Dockerfile itself with the proper values.
 
 * When developing the AdminWebApp, be sure to open the AdminWebApp folder in vscode as an individual project (instead of opening the DeepLynx folder) so that you can take advantage of intellisense. This also gets rid of many "errors" that the IDE detects. 
+
+* In order to get Email working correctly, you must fill out at least some of the environment variables dictating to DeepLynx what SMTP server to use. Below find the environment variables you need to set.
+```
+# SMTP Mail server specific settings
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_HOST=
+SMTP_PORT=25
+SMTP_TLS=true
+
+# SMTP OAuth2 settings
+SMTP_CLIENT_ID=
+SMTP_CLIENT_SECRET=
+SMTP_REFRESH_TOKEN=
+SMTP_ACCESS_TOKEN=
+```
