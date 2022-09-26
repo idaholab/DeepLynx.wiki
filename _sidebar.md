@@ -51,6 +51,7 @@ Sections marked with ! are in progress.
 ##### Automated Path
  * [Imports](Data-Source-Imports)
  * [Type Mapping](Type-Mapping)
+ * [Type Mapping via API](Type-Mapping-Via-API)
 ##### File/Blob Storage
  * [Uploading Files](Uploading-Files)
  * [Creating Test Data](Creating-Test-Data-Through-DeepLynx)
