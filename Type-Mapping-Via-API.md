@@ -107,7 +107,11 @@ Using the mapping ID returned from the results of our previous request, we can P
 - `keys` - list of json objects: Each of these objects should contain a `key` corresponding to the original data key, and `metatype_key_id` which can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes/:metatype_id/keys`.
 - `unique_identifier_key` - string: This should point to the original data key which uniquely identifies each entity in your dataset.
 
-Here is an example of what transformation payload you might send for the `Asset` metatype found in the `asset` shape in the example json:
+To create a transformation that looks like this:
+
+![image](uploads/16bb51964b738c434350ee3abe10a7af/image.png)
+
+You could send something like this:
 
 ``` {json}
 {
@@ -152,7 +156,11 @@ Multiple transformations can be created using the same type mapping ID. The use 
 - `destination_data_source_id` - string: This should be the data source ID supplied in the URL
 - `destination_metatype_id` - string: This ID can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes?name={{metatype_name}}`
 
-Here is an example of what transformation payload you might send for the `Action : references : Asset` relationship found in the `asset` shape in the example json:
+To create an edge mapping like this:
+
+![Pasted_Graphic_2](uploads/9494c7b9ce714888982cfcf3c491726d/Pasted_Graphic_2.png)
+
+You might send a payload like this:
 
 ``` {json}
 {
@@ -175,4 +183,6 @@ Here is an example of what transformation payload you might send for the `Action
 
 ### Enabling your type mappings
 
-To enable your type mappings (allowing them to be applied and ingest data), send a PUT request to the appropriate type mapping address: `{{baseUrl}}containers/:container_id/import/datasources/:data_source_id/mappings/:mapping_id`. The body of the request should simply be the result of running a GET request against the same endpoint (excluding the `value` and `isError` wrappers), but with the `active` field changed from `false` to `true`.
+To enable your type mappings (allowing them to be applied and ingest data), send a PUT request to the appropriate type mapping address: `{{baseUrl}}containers/:container_id/import/datasources/:data_source_id/mappings/:mapping_id`. The body of the request should simply be the result of running a GET request against the same endpoint (excluding the `value` and `isError` wrappers), but with the `active` field changed from `false` to `true`. This is the equivalent of checking the "Enable Type Mapping" button in the UI.
+
+![Enable_Type_Mapping](uploads/91d70d22f0a1fe351f2fed62bd7b77b8/Enable_Type_Mapping.png)
