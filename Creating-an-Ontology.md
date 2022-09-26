@@ -2,11 +2,7 @@
 
 Using an .owl file or URL, a container may be created from an existing ontology (.owl) file. If you previously completed installing the Admin GUI, you may use that to import an the owl file. This is the recommended method of importing an ontology. Please note that this is also available as an HTTP endpoint you can interact with directly. Please see the [API documentation](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/blob/master/API%20Documentation/Core.swagger_collection.yaml) included in the DeepLynx codebase for more information.
 
-![image](uploads/bcb97888cfd0aeee28175bddff3f9a20/image.png)
-
 ![image](uploads/2afb87944f47871dbc301e31a9caeebe/image.png)
-
-![image](uploads/0e01c4baacce7570bf3f9cba21185ddb/image.png)
 
 This functionality is also provided through an API endpoint `/containers/import`. Either a local file or URL pointing to a `.owl` file may be provided. Please note that if the URL is pointing to a file in GitHub, you must provide the link to the `raw` version of the file.
 
@@ -17,7 +13,7 @@ The ontology must be in a certain format to be properly parsed and stored in Dee
 * An ontology (.owl) file can be saved in various formats. The currently supported format in Deep Lynx is `RDF/XML Syntax`. **Please ensure that you are attempting to upload an ontology in this format**. There are tools available like Protege that can be used for converting between different ontology file formats. 
 * Each class, relationship, and data property should have at most one definition annotation. 
 * It is expected that the `obo:IAO_0000115` annotation is used for class definitions. Please open a GitLab issue if this will not work for your needs.
-* Classes, relationships (object properties), and data properties must have the `rdfs:label` annotation which provides the name of the item to be created.  
+* Classes, relationships (object properties), and data properties **must have** the `rdfs:label` annotation which provides the name of the item to be created.  
 * Certain special characters cannot be parsed correctly. A container import attempts to remove such characters, but please open a GitLab issue if you are unable to import the ontology file due to this sort of issue. In general, please avoid the use of special characters outside the range of [a-zA-Z0-9_-] and space (in names and labels).
 
 **Example - Populating Deep Lynx with the DIAMOND Ontology**
