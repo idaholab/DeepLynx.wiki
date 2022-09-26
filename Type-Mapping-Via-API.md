@@ -100,11 +100,17 @@ The important thing to note here is the `id` field which is returned (right unde
 
 Using the mapping ID returned from the results of our previous request, we can POST to this endpoint: `{{baseUrl}}containers/:container_id/import/datasources/:data_source_id/mappings/:mapping_id/transformations` with a body that specifies which metatype to map to as well as how the keys from our object will align with metatype keys. The request body should contain the following top-level fields: 
 
-- `config` - json config object:
-- `type` - string:
-- `name` - string:
+- `config` - json config object: this object tells DeepLynx how to handle failures when attempting to run this transformation
+  - `on_conversion_error` - string: this value can be `fail`, `fail on required` and `ignore` - dictates what DeepLynx should do if it fails to convert a value from the payload to the correct value of a metatype 
+  - `on_key_extraction_error` - string: this value can be `fail`, `fail on required` and `ignore` - dictates what DeepLynx should do if it fails to extra a key from the payload
+- `type` - string: The type of record to be generated - can be `node` or `edge`
+- `root_array` - string or `null`: This field can be pointed to an array within the payload, if filled the transformation will run for each entry in the specified array of the payload
+- `name` - string: *Optional* This is the name of the transformation - not unique across a mapping
 - `metatype_id` - string: This can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes?name={{metatype_name}}`
 - `keys` - list of json objects: Each of these objects should contain a `key` corresponding to the original data key, and `metatype_key_id` which can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes/:metatype_id/keys`.
+  - `key` - string: The JSON property key in the payload that should be extracted
+  - `metatype_key_id` - string : The ID of a Metatype Key associated with the Metatype chosen for the transformation
+  - `value` - any *Optional if Key is missing* : You can always specify a constant value vs. a key to extract for the mapping
 - `unique_identifier_key` - string: This should point to the original data key which uniquely identifies each entity in your dataset.
 
 To create a transformation that looks like this:
@@ -120,6 +126,7 @@ You could send something like this:
         "on_key_extraction_error": "fail on required"
     },
     "type": "node",
+    "root_array": "",
     "name": "",
     "metatype_id": "3968",
     "keys": [
@@ -144,17 +151,24 @@ You could send something like this:
 
 Multiple transformations can be created using the same type mapping ID. The use case for this is if a given import object contains data representing multiple nodes, multiple edges, or a combination of nodes and edges. In our case, the `asset` data shape contains a `rels` array which points to a target id. This target id represents the given Asset's relationship with a certain Action. Much like creating a node transformation, an edge transformation is created by POSTing to the endpoint `{{baseUrl}}containers/:container_id/import/datasources/:data_source_id/mappings/:mapping_id/transformations`. The main difference is the contents of the body. The body should contain the following top-level fields:
 
-- `config` - json config object:
-- `type` - string:
-- `name` - string:
-- `root_array` - string:
+
+- `config` - json config object: this object tells DeepLynx how to handle failures when attempting to run this transformation
+    - `on_conversion_error` - string: this value can be `fail`, `fail on required` and `ignore` - dictates what DeepLynx should do if it fails to convert a value from the payload to the correct value of a metatype
+    - `on_key_extraction_error` - string: this value can be `fail`, `fail on required` and `ignore` - dictates what DeepLynx should do if it fails to extra a key from the payload
+- `type` - string: The type of record to be generated - can be `node` or `edge`
+- `root_array` - string or `null`: This field can be pointed to an array within the payload, if filled the transformation will run for each entry in the specified array of the payload
+- `name` - string: *Optional* This is the name of the transformation - not unique across a mapping
 - `metatype_relationship_pair_id` - string: This ID can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatype_relationship_pairs?name={{origin_metatype_name}}%{{destination_metatype_name}}`
-- `origin_id_key` - string:
+- `origin_id_key` - string: This should be the origin node's original node id - specified by whatever transformation created it
 - `origin_data_source_id` - string: This should be the data source ID supplied in the URL
 - `origin_metatype_id` - string: This ID can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes?name={{metatype_name}}`
-- `destination_id_key` - string:
+- `destination_id_key` - string: This should be the destination node's original node id - specified by whatever transformation created it
 - `destination_data_source_id` - string: This should be the data source ID supplied in the URL
 - `destination_metatype_id` - string: This ID can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes?name={{metatype_name}}`
+- `keys` - list of json objects: Each of these objects should contain a `key` corresponding to the original data key, and `metatype_key_id` which can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes/:metatype_id/keys`.
+  - `key` - string: The JSON property key in the payload that should be extracted
+  - `metatype_relationship_key_id` - string : The ID of a Metatype Relationship Key associated with the Metatype Relationship chosen as part of the pairing for the transformation
+  - `value` - any *Optional if Key is missing* : You can always specify a constant value vs. a key to extract for the mapping
 
 To create an edge mapping like this:
 
