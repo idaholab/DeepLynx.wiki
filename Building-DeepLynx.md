@@ -23,7 +23,7 @@ If each of the following numbered steps are completed, then DeepLynx will be ins
      - Verify that image is properly created. See the screenshot below from Docker Desktop.
 ![image](uploads/e1d906d0399b1e4f890bf61035e5b64c/image.png)
      - Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `npm run mac:docker:postgres:run`).  
-     - **Alternatively** you may use `npm run docker:timescale:run` to run a Postgres Docker image with the TimescaleDB extension already installed - to use TimescaleDB change the `.env` environment variable `TIMESCALEDB_ENABLED` to be `true`
+     - **Alternatively** you may use `npm run docker:timescale:run` (`npm run mac:docker:timescale:run` for Mac)to run a Postgres Docker image with the TimescaleDB extension already installed - to use TimescaleDB change the `.env` environment variable `TIMESCALEDB_ENABLED` to be `true`
 
 - 6b) Building the database using a dedicated PostgreSQL database:  
      - Ensure PostgreSQL is installed. You can find the download here: https://www.postgresql.org/download/. Please see [this page](DeepLynx-Requirements) for the latest requirements on PostgreSQL version.  
