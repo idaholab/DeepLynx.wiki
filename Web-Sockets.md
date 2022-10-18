@@ -34,30 +34,38 @@ In addition to the URL, you will need to authenticate your request using an API 
 
 Once you have your key and secret, select the "Headers" tab and enter them into fields entitled `x-api-key` and `x-api-secret` as follows:
 
-![](key-secret)
+![#5](key-secret)
 
 ### Checking your connection
 
 In order to establish a connection with your websocket, you can either click the "Connect" button to the right of your server address, or you can simply attempt to send a request.
 
-![](connect)
+![#6](connect)
 
 After your first successful connection to the web socket, you should see a response message similar to this:
 
-![](status-ready)
+![#7](status-ready)
 
 In order to further test connection, you can send a `ping` message to the server by typing `ping` in the "Compose" text field and sending your message. If everything is working as planned, you should recieve a `pong` message in return.
 
-![](ping)
+![#8](ping)
 
-Connection errors could be due to multiple causes. Check out the [Error Handling section]() for more information.
+Connection errors could be due to multiple causes. Check out the [Error Handling section](Web-sockets#error-handling) for more information.
+
+### Standard Data Ingestion
+
+test test 123
+
+### Timeseries Data Ingestion
+
+test test 123
 
 ### Error Handling
 
 There are two expected error codes generated from a DeepLynx web socket connection: `401` and `404`. `401` indicates an authorization error and could mean that your key and secret are misconfigured. If you are working locally, this error could also occur as the result of a missing library. Be sure that you are on a branch of DeepLynx which supports websockets and that you have run `npm upgrade` and `npm install` recently to update any new node packages that may be needed.
 
-![](401)
+![#9](401)
 
 `404` could indicate that your server address points to an invalid endpoint, or that there is an error in your request message. Ususally in the latter case, you will receive an error message telling you what is wrong with your payload.
 
-![](404)
+![#10](404)
