@@ -43,6 +43,7 @@ Sections marked with ! are in progress.
  * [Timeseries Data Source via API](TimeseriesCreationViaApi)
  * [Timeseries Data (Legacy)](Querying-Timeseries-Data)
  * [HTTP Data Source](HTTP-Data-Source)
+ * [Web Sockets](Web-sockets)
 
 
 ##### Manual Path
