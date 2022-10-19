@@ -52,7 +52,7 @@ In order to further test connection, you can send a `ping` message to the server
 
 ![Pasted_Graphic_3](uploads/69f2997f4db05deb20f821fb40de349b/Pasted_Graphic_3.png)
 
-Connection errors could be due to multiple causes. Check out the [Error Handling section](Web-sockets#error-handling) below for more information.
+Connection errors could be due to multiple causes. Check out the *Error Handling* section below for more information.
 
 ## Standard Data Ingestion
 
@@ -176,6 +176,8 @@ Note that all the fields are null except timestamp. We should see similar result
 ```
 
 ![Pretty_Raw](uploads/ddec349a533b804ec0a9e27994344052/Pretty_Raw.png)
+
+For a more broad overview of Timeseries data and Timeseries querying in DeepLynx, checkout [this link](Timeseries-Data-Sources).
 
 ### Error Handling
 
