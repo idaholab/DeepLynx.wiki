@@ -1,4 +1,6 @@
-![Lynx_logo-11](uploads/edd45c6c28fa27abe3624586ae3e853f/Lynx_logo-11.png) Welcome to the DeepLynx wiki!
+![Lynx_logo-11](uploads/edd45c6c28fa27abe3624586ae3e853f/Lynx_logo-11.png) 
+
+Welcome to the DeepLynx wiki!
 
 This wiki endeavors to be a comprehensive look at DeepLynx. If after reading you have additional questions, spot an error, or simply wish to clarify something already written please don't hesitate to reach out to our development team at GRP-deeplynx-team@inl.gov
 
