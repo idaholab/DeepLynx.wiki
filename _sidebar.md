@@ -38,6 +38,7 @@ Sections marked with ! are in progress.
 
 #### Data Ingestion
  * [Standard Data Source](Create-a-Data-Source)
+ * [P6 Data Source](P6-Data-Source)
  * [Jazz/DNG Data Source](Jazz-Data-Source)
  * [Timeseries Data Source](Timeseries-Data-Sources)
  * [Timeseries Data Source via API](TimeseriesCreationViaApi)
