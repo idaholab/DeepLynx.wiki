@@ -106,7 +106,7 @@ WHERE thisTable.name = 'bob'
 <td>columnName(operator, value)</td>
 <td>
 
-**operator**: comparison or matching operator for filter <br/> **value**: value to match or compare to
+**operator**: comparison or matching operator for filter <br/><br/> **value**: value to match or compare to
 
 </td>
 <td>
@@ -135,7 +135,7 @@ GROUP BY id
 <td>groupBy(fields, table?)</td>
 <td>
 
-**fields**: string or array of strings specifying fields to group by. <br/>**table** (optional): alias of table to select from (uses default table if none specfied)
+**fields**: string or array of strings specifying fields to group by. <br/><br/>**table** (optional): alias of table to select from (uses default table if none specfied)
 
 </td>
 <td>
@@ -166,7 +166,7 @@ LIMIT 25
 <td>list({limit})</td>
 <td>
 
-**limit**: integer specifying number of records to limit to. <br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
+**limit**: integer specifying number of records to limit to. <br/><br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
 
 </td>
 <td>
@@ -191,7 +191,7 @@ ORDER BY name DESC
 <td>list({sortBy, sortDesc})</td>
 <td>
 
-**sortBy**: column to sort by <br/>**sortDesc**: boolean indicating whether to sort descending. Defaults to false, which sorts query in ascending order. <br/>These are two of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
+**sortBy**: column to sort by <br/><br/>**sortDesc**: boolean indicating whether to sort descending. Defaults to false, which sorts query in ascending order. <br/><br/>These are two of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
 
 </td>
 <td>
@@ -220,7 +220,7 @@ OFFSET 10
 <td>list({offset})</td>
 <td>
 
-**offset**: integer specifying number of records to skip. <br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
+**offset**: integer specifying number of records to skip. <br/><br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
 
 </td>
 <td>
@@ -245,7 +245,7 @@ SELECT DISTINCT t.*
 <td>list({distinct})</td>
 <td>
 
-**distinct**: boolean specifying whether to SELECT DISTINCT. <br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
+**distinct**: boolean specifying whether to SELECT DISTINCT. <br/><br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
 
 </td>
 <td>
@@ -270,7 +270,7 @@ SELECT DISTINCT ON (t.id) t.*
 <td>list({distinct_on})</td>
 <td>
 
-**distinct_on**: string specifying column to select distinct on. <br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
+**distinct_on**: string specifying column to select distinct on. <br/><br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
 
 </td>
 <td>
@@ -297,7 +297,7 @@ SELECT t.x, t.y, t.z
 <td>select(fields, table?)</td>
 <td>
 
-**fields**: string or array of strings specifying fields to be selected. This replaces the default select-list. <br/>**table** (optional): alias of table to select from (uses default table if none specfied)
+**fields**: string or array of strings specifying fields to be selected. This replaces the default select-list. <br/><br/>**table** (optional): alias of table to select from (uses default table if none specfied)
 
 </td>
 <td>
@@ -322,7 +322,7 @@ SELECT t.*, t2.name
 <td>addFields(fields, table?)</td>
 <td>
 
-**fields**: string or array of strings specifying fields to be selected. This adds to the default select-list. <br/>**table** (optional): alias of table to select from (uses default table if none specfied)
+**fields**: string or array of strings specifying fields to be selected. This adds to the default select-list. <br/><br/>**table** (optional): alias of table to select from (uses default table if none specfied)
 
 </td>
 <td>
@@ -349,7 +349,7 @@ FROM new_table nt
 <td>from(table, alias?)</td>
 <td>
 
-**table**: name of new table to select from <br/> **alias** (optional): alias of new table (if none specified, alias will be auto-generated)
+**table**: name of new table to select from <br/><br/>**alias** (optional): alias of new table (if none specified, alias will be auto-generated)
 
 </td>
 <td>
@@ -376,7 +376,7 @@ ON b.author_id = a.id
 <td>join(destination, options, origin?)</td>
 <td>
 
-**destination**: table you want to join to <br/>**options**: conditions for the join clause, alias of destination table, and join type. See below for more details. <br/>**origin** (optional): table you want to join from (uses default table if none specified)
+**destination**: table you want to join to <br/><br/>**options**: conditions for the join clause, alias of destination table, and join type. See below for more details. <br/><br/>**origin** (optional): table you want to join from (uses default table if none specified)
 
 </td>
 <td>
@@ -409,7 +409,7 @@ WHERE notThisTable.name = 'bob'
 <td>query(column, operator, value, conditions?)</td>
 <td>
 
-**column**: the column to query on <br/>**operator**: comparison or matching operator for filter <br/>**value**: value to match or compare to <br/>**conditions**: data type (for casting value), table name and table alias (if none specified, uses default table). For details on query conditions, see below.
+**column**: the column to query on <br/><br/>**operator**: comparison or matching operator for filter <br/><br/>**value**: value to match or compare to <br/><br/>**conditions**: data type (for casting value), table name and table alias (if none specified, uses default table). For details on query conditions, see below.
 
 </td>
 <td>
@@ -435,7 +435,7 @@ WHERE properties->>'name' = 'bob'
 <td>queryJsonb(key, column, operator, string, conditions?)</td>
 <td>
 
-**key**: subproperty to filter on <br/>**column**: name of JSON column which contains subproperty <br/>**operator**: comparison or matching operator for filter <br/>**value**: value to match or compare to <br/>**conditions**: data type (for casting value), table name and table alias (if none specified, uses default table). For details on query conditions, see below.
+**key**: subproperty to filter on <br/><br/>**column**: name of JSON column which contains subproperty <br/><br/>**operator**: comparison or matching operator for filter <br/><br/>**value**: value to match or compare to <br/><br/>**conditions**: data type (for casting value), table name and table alias (if none specified, uses default table). For details on query conditions, see below.
 
 </td>
 <td>
