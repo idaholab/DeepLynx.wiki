@@ -41,7 +41,7 @@ Below is a table describing various SQL query clauses, their repo equivalent, an
 
 <table>
 <tr>
-<td>Desired Output</td> <td>SQL Clause</td> <td>Repo Method</td> <td>Arguments</td> <td>Example</td>
+<td>Desired Output</td> <td>SQL Clause</td> <td width=60%>Repo Method</td> <td>Arguments</td> <td>Example</td>
 </tr>
 <!--REPO FUNCTIONS-->
 <tr> <td colspan="5" style="text-align: center"> <h3> Repository-specific Functions <h3> </td> </tr>
