@@ -51,7 +51,8 @@ Below is a table describing various SQL query clauses, their repo equivalent, an
 <td>
 
 ```sql
-SELECT t.* FROM table t
+SELECT t.*
+FROM table t
 ```
 
 </td>
@@ -74,7 +75,8 @@ repo.list()
 <td>
 
 ```sql
-SELECT COUNT(*) FROM nodes
+SELECT COUNT(*)
+FROM nodes
 ```
 
 </td>
@@ -124,7 +126,9 @@ repo.where().name('eq', 'bob')
 <td>
 
 ```sql
-SELECT id, COUNT(*) FROM nodes GROUP BY id
+SELECT id, COUNT(*)
+FROM nodes
+GROUP BY id
 ```
 
 </td>
@@ -363,7 +367,9 @@ repo.from('new_table', 'nt')
 <td>
 
 ```sql
-FROM books b INNER JOIN authors a ON b.author_id = a.id
+FROM books b
+INNER JOIN authors a
+ON b.author_id = a.id
 ```
 
 </td>
@@ -448,7 +454,8 @@ repo.where()
 <td>
 
 ```sql
-WHERE name = 'bob' AND state = 'ID'
+WHERE name = 'bob'
+AND state = 'ID'
 ```
 
 </td>
@@ -474,7 +481,8 @@ repo.where()
 <td>
 
 ```sql
-WHERE name = 'bob' OR state = 'ID'
+WHERE name = 'bob'
+OR state = 'ID'
 ```
 
 </td>
@@ -502,7 +510,8 @@ repo.where()
 <td>
 
 ```sql
-WHERE containerID = 1 AND (name = 'bob' OR state = 'ID')
+WHERE containerID = 1
+AND (name = 'bob' OR state = 'ID')
 ```
 
 </td>
@@ -534,7 +543,8 @@ repo.where()
 <td>
 
 ```sql
-WHERE containerID = 1 OR (name = 'bob' AND state = 'ID')
+WHERE containerID = 1 OR
+(name = 'bob' AND state = 'ID')
 ```
 
 </td>
@@ -566,7 +576,11 @@ repo.where()
 <td>
 
 ```sql
-WHERE import_id IN (SELECT sub.id FROM imports sub WHERE sub.data_source_id = 123)
+WHERE import_id IN (
+    SELECT sub.id
+    FROM imports sub
+    WHERE sub.data_source_id = 123
+)
 ```
 
 </td>
