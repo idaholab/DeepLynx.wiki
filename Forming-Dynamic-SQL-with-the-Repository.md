@@ -37,578 +37,87 @@ If you find yourself needing something more complex or dynamic than what the map
 
 ### Quick Reference
 
-Below is a table describing various SQL query clauses, their repo equivalent, any arguments the method may take, and examples of those arguments. These functions will be described in more detail below the table.
-
-<table>
-<tr>
-<td>Desired Output</td> <td>SQL Clause</td> <td>Repo Method</td> <td>Arguments</td> <td>Example</td>
-</tr>
-<!--REPO FUNCTIONS-->
-<tr> <td colspan="5" style="text-align: center"> <h3> Repository-specific Functions <h3> </td> </tr>
-<!--vanilla listing function-->
-<tr>
-<td>Select all fields from table</td>
-<td>
-
-```sql
-SELECT t.*
-FROM table t
-```
-
-</td>
-<td>list() with no arguments</td>
-<td>
-N/A
-</td>
-<td>
-
-```javascript
-repo.list()
-```
-
-</td>
-</tr>
-
-<!--count-->
-<tr>
-<td>Count all rows in table</td>
-<td>
-
-```sql
-SELECT COUNT(*)
-FROM nodes
-```
-
-</td>
-<td>count()</td>
-<td>
-N/A
-</td>
-<td>
-
-```javascript
-repo.count()
-```
-
-</td>
-</tr>
-
-<!--specific query-->
-<tr>
-<td>Filter on a specific column using a wrapper function from the repository</td>
-<td>
-
-```sql
-WHERE thisTable.name = 'bob'
-```
-
-</td>
-<td>columnName(operator, value)</td>
-<td>
-
-**operator**: comparison or matching operator for filter <br/><br/> **value**: value to match or compare to
-
-</td>
-<td>
-
-```javascript
-repo.where().name('eq', 'bob')
-```
-
-</td>
-</tr>
-
-<!--LISTING OPTIONS-->
-<tr> <td colspan="5" style="text-align: center"> <h3> Listing Options <h3> </td> </tr>
-<!--group by-->
-<tr>
-<td>Use grouping to aggregate data</td>
-<td>
-
-```sql
-SELECT id, COUNT(*)
-FROM nodes
-GROUP BY id
-```
-
-</td>
-<td>groupBy(fields, table?)</td>
-<td>
-
-**fields**: string or array of strings specifying fields to group by. <br/><br/>**table** (optional): alias of table to select from (uses default table if none specfied)
-
-</td>
-<td>
-
-```javascript
-repo.addFields('id')
-    .groupBy('id')
-    .count()
-```
-
-</td>
-</tr>
-
-<!--limit-->
-<tr>
-<td>
-
-Limit (select first *n*) results
-
-</td>
-<td>
-
-```sql
-LIMIT 25
-```
-
-</td>
-<td>list({limit})</td>
-<td>
-
-**limit**: integer specifying number of records to limit to. <br/><br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
-
-</td>
-<td>
-
-```javascript
-repo.list({limit: 25})
-```
-
-</td>
-</tr>
-
-<!--order by-->
-<tr>
-<td>Order results</td>
-<td>
-
-```sql
-ORDER BY name DESC
-```
-
-</td>
-<td>list({sortBy, sortDesc})</td>
-<td>
-
-**sortBy**: column to sort by <br/><br/>**sortDesc**: boolean indicating whether to sort descending. Defaults to false, which sorts query in ascending order. <br/><br/>These are two of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
-
-</td>
-<td>
-
-```javascript
-repo.list({sortBy: 'name', sortDesc: true})
-```
-
-</td>
-</tr>
-
-<!--offset-->
-<tr>
-<td>
-
-Offset (skip first *n*) results
-
-</td>
-<td>
-
-```sql
-OFFSET 10
-```
-
-</td>
-<td>list({offset})</td>
-<td>
-
-**offset**: integer specifying number of records to skip. <br/><br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
-
-</td>
-<td>
-
-```javascript
-repo.list({offset: 10})
-```
-
-</td>
-</tr>
-
-<!--distinct-->
-<tr>
-<td>Eliminate duplicate records</td>
-<td>
-
-```sql
-SELECT DISTINCT t.*
-```
-
-</td>
-<td>list({distinct})</td>
-<td>
-
-**distinct**: boolean specifying whether to SELECT DISTINCT. <br/><br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
-
-</td>
-<td>
-
-```javascript
-repo.list({distinct: true})
-```
-
-</td>
-</tr>
-
-<!--distinct on-->
-<tr>
-<td>Eliminate duplicates for one field</td>
-<td>
-
-```sql
-SELECT DISTINCT ON (t.id) t.*
-```
-
-</td>
-<td>list({distinct_on})</td>
-<td>
-
-**distinct_on**: string specifying column to select distinct on. <br/><br/>This is one of many query options. Note that there may be another argument to `.list()` before options, as this function is repo-specific.
-
-</td>
-<td>
-
-```javascript
-repo.list({distinct_on: 'id'})
-```
-
-</td>
-</tr>
-
-<!--SELECT-->
-<tr> <td colspan="5" style="text-align: center"> <h3> Manipulating the SELECT-list <h3> </td> </tr>
-<!--replace select-->
-<tr>
-<td>Select specific fields from table (replacing the default SELECT *)</td>
-<td>
-
-```sql
-SELECT t.x, t.y, t.z
-```
-
-</td>
-<td>select(fields, table?)</td>
-<td>
-
-**fields**: string or array of strings specifying fields to be selected. This replaces the default select-list. <br/><br/>**table** (optional): alias of table to select from (uses default table if none specfied)
-
-</td>
-<td>
-
-```javascript
-repo.select(['x', 'y', 'z'], 't')
-```
-
-</td>
-</tr>
-
-<!--add fields-->
-<tr>
-<td>Add fields to current select-list (in addition to the default SELECT *)</td>
-<td>
-
-```sql
-SELECT t.*, t2.name
-```
-
-</td>
-<td>addFields(fields, table?)</td>
-<td>
-
-**fields**: string or array of strings specifying fields to be selected. This adds to the default select-list. <br/><br/>**table** (optional): alias of table to select from (uses default table if none specfied)
-
-</td>
-<td>
-
-```javascript
-repo.addFields(['name'], 't2')
-```
-
-</td>
-</tr>
-
-<!--FROM-->
-<tr> <td colspan="5" style="text-align: center"> <h3> Choosing Tables to Query From <h3> </td> </tr>
-<!--from-->
-<tr>
-<td>Override default table</td>
-<td>
-
-```sql
-FROM new_table nt
-```
-
-</td>
-<td>from(table, alias?)</td>
-<td>
-
-**table**: name of new table to select from <br/><br/>**alias** (optional): alias of new table (if none specified, alias will be auto-generated)
-
-</td>
-<td>
-
-```javascript
-repo.from('new_table', 'nt')
-```
-
-</td>
-</tr>
-
-<!--join-->
-<tr>
-<td>Join two tables</td>
-<td>
-
-```sql
-FROM books b
-INNER JOIN authors a
-ON b.author_id = a.id
-```
-
-</td>
-<td>join(destination, options, origin?)</td>
-<td>
-
-**destination**: table you want to join to <br/><br/>**options**: conditions for the join clause, alias of destination table, and join type. See below for more details. <br/><br/>**origin** (optional): table you want to join from (uses default table if none specified)
-
-</td>
-<td>
-
-```javascript
-repo.from('books', 'b')
-    .join('authors', {
-            conditions: {origin_col: 'author_id', destination_col: 'id'}, 
-            destination_alias: 'a', 
-            join_type: 'INNER'
-        }
-    )
-```
-
-</td>
-</tr>
-
-<!--BASIC QUERYING-->
-<tr> <td colspan="5" style="text-align: center"> <h3> Basic Querying <h3> </td> </tr>
-<!--general query-->
-<tr>
-<td>Filter on a column that does not have a repo wrapper function</td>
-<td>
-
-```sql
-WHERE notThisTable.name = 'bob'
-```
-
-</td>
-<td>query(column, operator, value, conditions?)</td>
-<td>
-
-**column**: the column to query on <br/><br/>**operator**: comparison or matching operator for filter <br/><br/>**value**: value to match or compare to <br/><br/>**conditions**: data type (for casting value), table name and table alias (if none specified, uses default table). For details on query conditions, see below.
-
-</td>
-<td>
-
-```javascript
-repo.where()
-    .query('name', 'eq', 'bob', {tableAlias: 'notThisTable'})
-```
-
-</td>
-</tr>
-
-<!--jsonb query-->
-<tr>
-<td>Filter on property of JSON column</td>
-<td>
-
-```sql
-WHERE properties->>'name' = 'bob'
-```
-
-</td>
-<td>queryJsonb(key, column, operator, string, conditions?)</td>
-<td>
-
-**key**: subproperty to filter on <br/><br/>**column**: name of JSON column which contains subproperty <br/><br/>**operator**: comparison or matching operator for filter <br/><br/>**value**: value to match or compare to <br/><br/>**conditions**: data type (for casting value), table name and table alias (if none specified, uses default table). For details on query conditions, see below.
-
-</td>
-<td>
-
-```javascript
-repo.where()
-    .queryJsonb('name', 'properties', 'eq', 'bob')
-```
-
-</td>
-</tr>
-
-<!--and query-->
-<tr>
-<td>Combine two filters</td>
-<td>
-
-```sql
-WHERE name = 'bob'
-AND state = 'ID'
-```
-
-</td>
-<td>query(...args).and().query(...args)</td>
-<td>
-N/A
-</td>
-<td>
-
-```javascript
-repo.where()
-    .name('eq', 'bob')
-    .and()
-    .state('eq', 'ID')
-```
-
-</td>
-</tr>
-
-<!--or query-->
-<tr>
-<td>Use one filter or another</td>
-<td>
-
-```sql
-WHERE name = 'bob'
-OR state = 'ID'
-```
-
-</td>
-<td>query(...args).or().query(...args)</td>
-<td>
-N/A
-</td>
-<td>
-
-```javascript
-repo.where()
-    .name('eq', 'bob')
-    .or()
-    .state('eq', 'ID')
-```
-
-</td>
-</tr>
-
-<!--ADVANCED QUERYING-->
-<tr> <td colspan="5" style="text-align: center"> <h3> Advanced Querying <h3> </td> </tr>
-<!--and or query-->
-<tr>
-<td>Use one filter, then one or another</td>
-<td>
-
-```sql
-WHERE containerID = 1
-AND (name = 'bob' OR state = 'ID')
-```
-
-</td>
-<td>and(repo)</td>
-<td>
-
-**repo**: a new repository object containing the nested filters
-
-</td>
-<td>
-
-```javascript
-repo.where()
-    .containerID('eq', 1)
-    .and(
-        new MyRepository()
-            .name('eq', 'bob')
-            .or()
-            .state('eq', 'ID')
-    )
-```
-
-</td>
-</tr>
-
-<!--or and query-->
-<tr>
-<td>Use one filter or a combination of other filters</td>
-<td>
-
-```sql
-WHERE containerID = 1 OR
-(name = 'bob' AND state = 'ID')
-```
-
-</td>
-<td>or(repo)</td>
-<td>
-
-**repo**: a new repository object containing the nested filters
-
-</td>
-<td>
-
-```javascript
-repo.where()
-    .containerID('eq', 1)
-    .or(
-        new MyRepository()
-            .name('eq', 'bob')
-            .and()
-            .state('eq', 'ID')
-    )
-```
-
-</td>
-</tr>
-
-<!--subquery-->
-<tr>
-<td>Filter using a subquery</td>
-<td>
-
-```sql
-WHERE import_id IN (
-    SELECT sub.id
-    FROM imports sub
-    WHERE sub.data_source_id = 123
-)
-```
-
-</td>
-<td>subquery(repo)</td>
-<td>
-
-**repo**: a new repository object containing the subquery
-
-</td>
-<td>
-
-```javascript
-const sub = repo.subquery(
-    new MyRepository()
-        .select('id', 'sub')
-        .from('imports', 'sub')
-        .where()
-        .query('data_source_id', 'eq', 123, {tableAlias: 'sub'})
-)
-repo = repo.where().import_id('in', sub)
-```
-
-</td>
-</tr>
-
-</table>
+Below is a table describing common query actions, a SQL example, and the repository equivalent. Not all the examples will have every argument option listed, but more detail on arguments as well as examples and use cases will be given in corresponding wiki sections below the table.
+
+|| Desired Output | SQL Example | Repo Method
+---|---|---|---
+|<td colspan=3 style="text-align: center">**Repository-Specific Functions**
+|| Select all fields from table|`SELECT t.* FROM table t`|list() with no args
+||Count all rows in table|`SELECT COUNT(*) FROM table`|count()
+||Filter on a local domain property (column known to this repository)|`WHERE column = 'value'`|where().column(operator, value)
+|<td colspan=3 style="text-align: center">**Basic Querying**
+||Filter on any property|`WHERE column = 'value'`|query(column, operator, value)
+||Filter on a sub-property of a JSON column|`WHERE column->>'key' = 'value'`|queryJsonb(key, column, operator, value)
+||Use multiple filters together (AND conjunction)|`WHERE A AND B`|query().and().query()
+||Use one filter or another (OR conjunction)|`WHERE A OR B`|query().or().query()
+|<td colspan=3 style="text-align: center">**Select-list Manipulation**
+||Override default SELECT * with custom fields|`SELECT t.x, t.y FROM table t`|select(newFields, table?)
+||Add fields to current select-list|`SELECT t.*, t.x, t.y FROM table t`|addFields(newFields, table?)
+||Eliminate duplicate records|`SELECT DISTINCT t.*`|list({distinct: true})
+||Eliminate duplicates for a specific field|`SELECT DISTINCT ON (t.id) t.*`|list({distinct_on: {table: 't', column: 'id'} })
+|<td colspan=3 style="text-align: center">**Table manipulation**
+||Override default table|`FROM different_table dt`|from(table, alias?)
+||Join tables|`FROM origin o JOIN destination d ON o.join_col = d.join_col`|join(destination, {conditions: {origin_col, destination_col}, destination_alias?}, origin?)
+|<td colspan=3 style="text-align: center">**Advanced Concepts**
+||Nested AND logic|`WHERE A AND (B OR C)`|query().and(`new repo object with ANDed clauses`)
+||Nested OR logic|`WHERE A OR (B AND C)`|query().or(`new repo object with ORed clauses`)
+||Add a subquery to the from or where clause|`WHERE id IN (SELECT id FROM table WHERE condition = 'value')`<br/><br/>`SELECT id, sub.name FROM (SELECT name FROM table WHERE condition = 'value') sub`|query('id', 'in', subquery(`new repo object specifying subquery`)<br/><br/>from(subquery(`new repo object specifying subquery`), 'sub')
+||Group by certain columns when aggregating data|`GROUP BY id`|groupBy(fields, table?)
+|<td colspan=3 style="text-align: center">**Listing Options**
+||Sort data by field(s)|`ORDER BY id DESC`|list({sortBy: 'id', sortDesc: true})
+||Limit results to the first *n* results|`LIMIT 25`|list({limit: 25})
+||Skip first *n* results (typically used with LIMIT for pagination)|`OFFSET 10`|list({offset: 10})
 
 ### Repository-specific Functions
+
+Each domain-specific repository is derived from the base Repository object. The constructor for these domain-specific repositories sets up a base query for listing data, starting at the bare minimum `SELECT * FROM table`. This query can then be run using the `.list()` function, or built upon by chaining together query objects. A `.count()` method is also available in most repositories. In order to execute a straightforward list function for a given domain (let's say `nodes`), the following code can be used:
+
+``` javascript
+// initialize the repository
+let repo = new NodeRepository();
+
+// list the results- executes SELECT * FROM current_nodes
+const results = await repo.list();
+
+// ...or count them- executes SELECT COUNT(*) FROM current_nodes
+const count = await repo.count();
+```
+
+Note that the `repo` object is declared using `let` instead of `const`. This will come in handy later when chaining together repo query objects.
+
+Domain repositories have their own query functions that can be used for ease of access. Query functions take the structure of `columnName(operator, value)`. There are several different operator types available:
+
+Operator | Description | Example
+---------|-------------|--------
+'eq' or '==' | equals | `name = 'bob'`
+'neq' or '!=' | not equals | `name != 'bob'`
+'like' | wildcard pattern matching (uses `_` and `%` as wildcards) | `name ILIKE 'b_b'` - returns 'bob', 'bib', etc <br/><br/> `name ILIKE 'b%b'` - returns 'bob', 'barb', 'bathtub', etc
+'<' | less than | `id < 1000`
+'>' | greater than | `id > 10`
+'%' | trigram matching [(click here for more info)](https://www.postgresql.org/docs/current/pgtrgm.html) | `name % 'bob'`
+'in' | check if object is in list | `name in ('billy','bob','joe')`
+'between' | check if object is between two values | `id between 10 AND 1000`
+'is null' | checks for null. does not take a value. | `name IS NULL`
+'is not null' | checks for not null. does not take a value. | `name IS NOT NULL`
+
+Below is an example of using a few query functions to narrow down list results from the node repository:
+
+``` javascript
+let repo = new NodeRepository();
+
+const metatypeNames = ['Asset', 'Action', 'Requirement']
+
+// the where function initializes a where clause
+repo = repo.where()
+    .containerID('eq', 123)
+    .and()
+    .metatypeName('in', metatypeNames)
+    .list()
+// SQL of above statement:
+// SELECT * FROM current_nodes
+// WHERE container_id = 123
+// AND metatype_name IN ('Asset', 'Action', 'Requirement')
+```
 
 ### Listing Options
 
@@ -619,5 +128,3 @@ repo = repo.where().import_id('in', sub)
 ### Basic Querying
 
 ### Advanced Querying
-
-### Examples
