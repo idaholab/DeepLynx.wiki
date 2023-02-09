@@ -153,7 +153,89 @@ repo = repo.where()
 
 ### Select-list manipulation
 
-stuff
+There may be scenarios in which you find that you need a more specific field list than just the default `SELECT *`. The following functions are used to meet these needs.
+
+#### Override the Select-list
+
+To override the existing select-list, use the `select(fields, tableName)` function. The parameters are as follows:
+
+`fields`: string or list of string specifying fields to add (eg `'name'` or `['name', 'id', 'description']`)
+
+`tableName` (optional): used to qualify columns. By default, columns will be qualified using the default table alias if no table name or alias is specified here. Typically only used when pulling from multiple tables.
+
+Here is a usage example:
+
+``` javascript
+let repo = new NodeRepository();
+
+// will return results of SELECT * FROM current_nodes
+let results = await repo.list();
+
+// now we replace the select-list
+repo = repo.select(['id', 'name'])
+
+// will return results of SELECT id, name FROM current_nodes
+results = await repo.list();
+```
+
+#### Add to the Select-list
+
+To add fields to the select-list, use the `addFields(fields, tableName)` function. The parameters are the same as the `select` parameters, with an addition to the fields param (see below for more details). `addFields` is typically only used when pulling from multiple tables or adding aggregate functions to the select-list.
+
+`fields`: takes a string or list of strings, **OR an object of fields and aliases.** If a field-alias object is supplied, each field supplied in this context will have its respective alias applied to it. See the example below.
+
+``` javascript
+let repo = new NodeRepository();
+const edgeRepo = new EdgeRepository();
+const table = edgeRepo._tableName
+
+// addFields can be called multiple times 
+// to account for various field types
+repo = repo
+    // fake join syntax for this example
+    .join(edgeRepo)
+    // add singluar field
+    .addFields('metatype_relationship_name', table)
+    //add multiple fields
+    .addFields(['origin_id', 'destination_id'], table)
+    // add fields with aliases
+    .addFields({id: 'edge_id', properties: 'edge_properties'}, table)
+
+const results = await repo.list()
+```
+
+This code is the equivalent of the following query (but will use, auto-generaged aliases)
+
+``` sql
+SELECT n.*, -- included by default
+    e.metatype_relationship_name, -- added in first addFields
+    e.origin_id, e.destination_id, -- second addFields
+    e.id AS edge_id, -- fields with aliases from third addFields
+    e.properties AS edge_properties
+FROM current_nodes n
+JOIN current_edges e ... -- join logic will be discussed later
+```
+
+#### Eliminating duplicate rows
+
+You may find yourself needing to select only unique records, or eliminate duplicates of a certain column value (such as ID). This can be accomplished using the following listing options like so:
+
+``` javascript
+const repo = new NodeRepository();
+
+// returns SELECT DISTINCT * FROM current_nodes,
+// eliminating rows where all fields are duplicated
+let results = await repo.list({distinct: true})
+
+// returns SELECT DISTINCT ON (n.id) n.* FROM current_nodes n,
+// eliminating rows where n.id is duplicated. The sortBy of
+// createdAt DESC will be used to determine which row is kept
+// (fetching only the most recently created nodes in this case)
+let results = await repo.list({
+    distinct_on: {column: 'id', table: 'current_nodes'},
+    sortBy: 'createdAt', sortDesc: true
+})
+```
 
 ### Table manipulation
 
