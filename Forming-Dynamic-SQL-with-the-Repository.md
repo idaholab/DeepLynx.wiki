@@ -63,7 +63,7 @@ Desired Output | SQL Example | Repo Method
 |Nested OR logic|`WHERE A OR (B AND C)`|query().or(`new repo object with ORed clauses`)
 |Add a subquery to the from or where clause|`WHERE id IN (SELECT id FROM table WHERE condition = 'value')`<br/><br/>`SELECT id, sub.name FROM (SELECT name FROM table WHERE condition = 'value') sub`|query('id', 'in', subquery(`new repo object specifying subquery`)<br/><br/>from(subquery(`new repo object specifying subquery`), 'sub')
 |Group by certain columns when aggregating data|`GROUP BY id`|groupBy(fields, table?)
-|>|**Select-list Manipulation**|<
+|>|**Listing Options**|<
 |Sort data by field(s)|`ORDER BY id DESC`|list({sortBy: 'id', sortDesc: true})
 |Limit results to the first *n* results|`LIMIT 25`|list({limit: 25})
 |Skip first *n* results (typically used with LIMIT for pagination)|`OFFSET 10`|list({offset: 10})
@@ -85,7 +85,21 @@ const count = await repo.count();
 
 Note that the `repo` object is declared using `let` instead of `const`. This will come in handy later when chaining together repo query objects.
 
-Domain repositories have their own query functions that can be used for ease of access. Query functions take the structure of `columnName(operator, value)`. There are several different operator types available:
+Domain repositories have their own query functions that can be used for ease of access. Query functions take the structure of `columnName(operator, value)`. These functions are wrapper functions around the core query functions, which are discussed below in the **"Basic Querying"** section. 
+
+### Basic Querying
+
+#### The `.query()` function
+
+As mentioned in the previous section, repository wrapper functions such as `.containerID(operator, value)` are built upon the foundation of the basic query function. The basic query function syntax is as follows:
+
+`repo.query(column, operator, value, {options})`
+
+Column is the query you want to query on, operator determines which comparison to make for the given filter (see the next section), and the value is what to compare to. The other parameters, contained in an `options` object, are completely optional and are detailed in the "Query Options" section below.
+
+#### Query Operators
+
+There are several different operator types available:
 
 Operator | Description | Example
 ---------|-------------|--------
@@ -100,7 +114,25 @@ Operator | Description | Example
 'is null' | checks for null. does not take a value. | `name IS NULL`
 'is not null' | checks for not null. does not take a value. | `name IS NOT NULL`
 
-Below is an example of using a few query functions to narrow down list results from the node repository:
+#### The `.queryJsonb()` function
+
+The queryJsonb function is very similar to the query function, with the sole difference being the inclusion of a `key` parameter which is used to specify a sub-property to query on. QueryJsonb should only be used when attempting to query specific values from a jsonb column in Postgres. The syntax is as follows:
+
+`repo.queryJsonb(key, column, operator, value, {options})`
+
+#### Query Options
+
+The query options are as follows:
+
+`dataType`: this option can be used when one needs to explicitly type-cast a value before comparison takes place in Postgres. It is most frequently used when comparing date values (eg `query(date, 'eq', '2011-01-01', {dataType: 'date'})`).
+
+`tableName`: Used to fully qualify the given field (eg `column.table`). This defaults to the native repo table or view (eg `current_nodes`) if not specified. If an alias exists for this table, the function will use the alias for the given table name instead.
+
+`tableAlias`: Used to fully qualify the given field (eg `column.table`). If you supplied a tableName, you don't need to supply tableAlias.
+
+#### Query Chaining
+
+Here is an example of using a few query functions together to narrow down list results from the node repository:
 
 ``` javascript
 let repo = new NodeRepository();
@@ -111,7 +143,7 @@ const metatypeNames = ['Asset', 'Action', 'Requirement']
 repo = repo.where()
     .containerID('eq', 123)
     .and()
-    .metatypeName('in', metatypeNames)
+    .query('metatype_name', 'in', metatypeNames)
     .list()
 // SQL of above statement:
 // SELECT * FROM current_nodes
@@ -119,12 +151,18 @@ repo = repo.where()
 // AND metatype_name IN ('Asset', 'Action', 'Requirement')
 ```
 
+### Select-list manipulation
+
+stuff
+
+### Table manipulation
+
+stuff
+
+### Advanced Concepts
+
+stuff
+
 ### Listing Options
 
-### Manipulating the SELECT-list
-
-### Choosing Tables to Query From
-
-### Basic Querying
-
-### Advanced Querying
+stuff
