@@ -39,34 +39,34 @@ If you find yourself needing something more complex or dynamic than what the map
 
 Below is a table describing common query actions, a SQL example, and the repository equivalent. Not all the examples will have every argument option listed, but more detail on arguments as well as examples and use cases will be given in corresponding wiki sections below the table.
 
-|| Desired Output | SQL Example | Repo Method
----|---|---|---
-|<td colspan=3 style="text-align: center">**Repository-Specific Functions**
-|| Select all fields from table|`SELECT t.* FROM table t`|list() with no args
-||Count all rows in table|`SELECT COUNT(*) FROM table`|count()
-||Filter on a local domain property (column known to this repository)|`WHERE column = 'value'`|where().column(operator, value)
-|<td colspan=3 style="text-align: center">**Basic Querying**
-||Filter on any property|`WHERE column = 'value'`|query(column, operator, value)
-||Filter on a sub-property of a JSON column|`WHERE column->>'key' = 'value'`|queryJsonb(key, column, operator, value)
-||Use multiple filters together (AND conjunction)|`WHERE A AND B`|query().and().query()
-||Use one filter or another (OR conjunction)|`WHERE A OR B`|query().or().query()
-|<td colspan=3 style="text-align: center">**Select-list Manipulation**
-||Override default SELECT * with custom fields|`SELECT t.x, t.y FROM table t`|select(newFields, table?)
-||Add fields to current select-list|`SELECT t.*, t.x, t.y FROM table t`|addFields(newFields, table?)
-||Eliminate duplicate records|`SELECT DISTINCT t.*`|list({distinct: true})
-||Eliminate duplicates for a specific field|`SELECT DISTINCT ON (t.id) t.*`|list({distinct_on: {table: 't', column: 'id'} })
-|<td colspan=3 style="text-align: center">**Table manipulation**
-||Override default table|`FROM different_table dt`|from(table, alias?)
-||Join tables|`FROM origin o JOIN destination d ON o.join_col = d.join_col`|join(destination, {conditions: {origin_col, destination_col}, destination_alias?}, origin?)
-|<td colspan=3 style="text-align: center">**Advanced Concepts**
-||Nested AND logic|`WHERE A AND (B OR C)`|query().and(`new repo object with ANDed clauses`)
-||Nested OR logic|`WHERE A OR (B AND C)`|query().or(`new repo object with ORed clauses`)
-||Add a subquery to the from or where clause|`WHERE id IN (SELECT id FROM table WHERE condition = 'value')`<br/><br/>`SELECT id, sub.name FROM (SELECT name FROM table WHERE condition = 'value') sub`|query('id', 'in', subquery(`new repo object specifying subquery`)<br/><br/>from(subquery(`new repo object specifying subquery`), 'sub')
-||Group by certain columns when aggregating data|`GROUP BY id`|groupBy(fields, table?)
-|<td colspan=3 style="text-align: center">**Listing Options**
-||Sort data by field(s)|`ORDER BY id DESC`|list({sortBy: 'id', sortDesc: true})
-||Limit results to the first *n* results|`LIMIT 25`|list({limit: 25})
-||Skip first *n* results (typically used with LIMIT for pagination)|`OFFSET 10`|list({offset: 10})
+Desired Output | SQL Example | Repo Method
+---|---|---
+|>|**Repository-Specific Functions**|<
+| Select all fields from table|`SELECT t.* FROM table t`|list() with no args
+|Count all rows in table|`SELECT COUNT(*) FROM table`|count()
+|Filter on a local domain property (column known to this repository)|`WHERE column = 'value'`|where().column(operator, value)
+|>|**Basic Querying**|<
+|Filter on any property|`WHERE column = 'value'`|query(column, operator, value)
+|Filter on a sub-property of a JSON column|`WHERE column->>'key' = 'value'`|queryJsonb(key, column, operator, value)
+|Use multiple filters together (AND conjunction)|`WHERE A AND B`|query().and().query()
+|Use one filter or another (OR conjunction)|`WHERE A OR B`|query().or().query()
+|>|**Select-list Manipulation**|<
+|Override default SELECT * with custom fields|`SELECT t.x, t.y FROM table t`|select(newFields, table?)
+|Add fields to current select-list|`SELECT t.*, t.x, t.y FROM table t`|addFields(newFields, table?)
+|Eliminate duplicate records|`SELECT DISTINCT t.*`|list({distinct: true})
+|Eliminate duplicates for a specific field|`SELECT DISTINCT ON (t.id) t.*`|list({distinct_on: {table: 't', column: 'id'} })
+|>|**Table manipulation**|<
+|Override default table|`FROM different_table dt`|from(table, alias?)
+|Join tables|`FROM origin o JOIN destination d ON o.join_col = d.join_col`|join(destination, {conditions: {origin_col, destination_col}, destination_alias?}, origin?)
+|>|**Advanced Concepts**|<
+|Nested AND logic|`WHERE A AND (B OR C)`|query().and(`new repo object with ANDed clauses`)
+|Nested OR logic|`WHERE A OR (B AND C)`|query().or(`new repo object with ORed clauses`)
+|Add a subquery to the from or where clause|`WHERE id IN (SELECT id FROM table WHERE condition = 'value')`<br/><br/>`SELECT id, sub.name FROM (SELECT name FROM table WHERE condition = 'value') sub`|query('id', 'in', subquery(`new repo object specifying subquery`)<br/><br/>from(subquery(`new repo object specifying subquery`), 'sub')
+|Group by certain columns when aggregating data|`GROUP BY id`|groupBy(fields, table?)
+|>|**Select-list Manipulation**|<
+|Sort data by field(s)|`ORDER BY id DESC`|list({sortBy: 'id', sortDesc: true})
+|Limit results to the first *n* results|`LIMIT 25`|list({limit: 25})
+|Skip first *n* results (typically used with LIMIT for pagination)|`OFFSET 10`|list({offset: 10})
 
 ### Repository-specific Functions
 
