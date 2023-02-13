@@ -41,29 +41,29 @@ Below is a table describing common query actions, a SQL example, and the reposit
 
 Desired Output | SQL Example | Repo Method
 ---|---|---
-|>|**Repository-Specific Functions**|<
+|>|**[Repository-Specific Functions](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#repository-specific-functions)**|<
 | Select all fields from table|`SELECT t.* FROM table t`|list() with no args
 |Count all rows in table|`SELECT COUNT(*) FROM table`|count()
 |Filter on a local domain property (column known to this repository)|`WHERE column = 'value'`|where().column(operator, value)
-|>|**Basic Querying**|<
+|>|**[Basic Querying](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#basic-querying)**|<
 |Filter on any property|`WHERE column = 'value'`|query(column, operator, value)
-|Filter on a sub-property of a JSON column|`WHERE column->>'key' = 'value'`|queryJsonb(key, column, operator, value)
+|Filter on a sub-property of a JSON column|`WHERE column->>'key' = 'value'`|[queryJsonb](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#the-queryjsonb-function)(key, column, operator, value)
 |Use multiple filters together (AND conjunction)|`WHERE A AND B`|query().and().query()
 |Use one filter or another (OR conjunction)|`WHERE A OR B`|query().or().query()
-|>|**Select-list Manipulation**|<
-|Override default SELECT * with custom fields|`SELECT t.x, t.y FROM table t`|select(newFields, tableName?)
-|Add fields to current select-list|`SELECT t.*, t.x, t.y FROM table t`|addFields(newFields, tableName?)
-|Eliminate duplicate records|`SELECT DISTINCT t.*`|list({distinct: true})
+|>|**[Select-list Manipulation](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#select-list-manipulation)**|<
+|Override default SELECT * with custom fields|`SELECT t.x, t.y FROM table t`|[select](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#override-the-select-list)(newFields, tableName?)
+|Add fields to current select-list|`SELECT t.*, t.x, t.y FROM table t`|[addFields](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#add-to-the-select-list)(newFields, tableName?)
+|[Eliminate duplicate records](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#eliminating-duplicate-rows)|`SELECT DISTINCT t.*`|list({distinct: true})
 |Eliminate duplicates for a specific field|`SELECT DISTINCT ON (t.id) t.*`|list({distinct_on: {table: 't', column: 'id'} })
-|>|**Table manipulation**|<
-|Override default table|`FROM different_table dt`|from(table, alias?)
-|Join tables|`FROM origin o JOIN destination d ON o.join_col = d.join_col`|join(destination, conditions?, options?)
-|>|**Advanced Concepts**|<
-|Nested AND logic|`WHERE A AND (B OR C)`|query().and(`new repo object with ANDed clauses`)
+|>|**[Table manipulation](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#table-manipulation)**|<
+|Override default table|`FROM different_table dt`|[from](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#replace-the-initial-table)(table, alias?)
+|Join tables|`FROM origin o JOIN destination d ON o.join_col = d.join_col`|[join](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#join-to-other-tables)(destination, conditions?, options?)
+|>|**[Advanced Concepts](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#advanced-concepts)**|<
+|[Nested AND logic](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#complex-filter-logic)|`WHERE A AND (B OR C)`|query().and(`new repo object with ANDed clauses`)
 |Nested OR logic|`WHERE A OR (B AND C)`|query().or(`new repo object with ORed clauses`)
-|Add a subquery to the from or where clause|`WHERE id IN (SELECT id FROM table WHERE condition = 'value')`<br/><br/>`SELECT id, sub.name FROM (SELECT name FROM table WHERE condition = 'value') sub`|query('id', 'in', subquery(`new repo object specifying subquery`)<br/><br/>from(subquery(`new repo object specifying subquery`), 'sub')
-|Group by certain columns when aggregating data|`GROUP BY id`|groupBy(fields, tableName?)
-|>|**Listing Options**|<
+|[Add a subquery](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#using-subqueries) to the from or where clause|`WHERE id IN (SELECT id FROM table WHERE condition = 'value')`<br/><br/>`SELECT id, sub.name FROM (SELECT name FROM table WHERE condition = 'value') sub`|query('id', 'in', subquery(`new repo object specifying subquery`)<br/><br/>from(subquery(`new repo object specifying subquery`), 'sub')
+|Group by certain columns when aggregating data|`GROUP BY id`|[groupBy](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#group-by-function)(fields, tableName?)
+|>|**[Listing Options](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#listing-options)**|<
 |Sort data by field(s)|`ORDER BY id DESC`|list({sortBy: 'id', sortDesc: true})
 |Limit results to the first *n* results|`LIMIT 25`|list({limit: 25})
 |Skip first *n* results (typically used with LIMIT for pagination)|`OFFSET 10`|list({offset: 10})
@@ -105,7 +105,7 @@ As mentioned in the previous section, repository wrapper functions such as `.con
 
 `repo.query(column, operator, value, {options})`
 
-Column is the query you want to query on, operator determines which comparison to make for the given filter (see the next section), and the value is what to compare to. The other parameters, contained in an `options` object, are completely optional and are detailed in the "Query Options" section below.
+Column is the query you want to query on, operator determines which comparison to make for the given filter (see the next section), and the value is what to compare to. The other parameters, contained in an `options` object, are completely optional and are detailed in the ["Query Options"](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#query-options) section below.
 
 #### Query Operators
 
@@ -167,6 +167,8 @@ repo = repo.where()
 // AND metatype_name IN ('Asset', 'Action', 'Requirement')
 ```
 
+For more complex query logic, see [this section](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#complex-filter-logic).
+
 ### Select-list manipulation
 
 There may be scenarios in which you find that you need a more specific field list than just the default `SELECT *`. The following functions are used to meet these needs.
@@ -196,7 +198,7 @@ results = await repo.list();
 
 #### Add to the Select-list
 
-To add fields to the select-list, use the `addFields(fields, tableName)` function. The parameters are the same as the `select` parameters. `addFields` is typically only used when pulling from multiple tables or adding aggregate functions to the select-list. See the example velow for various applications of the `fields` parameter:
+To add fields to the select-list, use the `addFields(fields, tableName)` function. The parameters are the same as the `select` parameters. `addFields` is typically only used when pulling from multiple tables or adding aggregate functions to the select-list. See the example below for various applications of the `fields` parameter:
 
 ``` javascript
 let repo = new NodeRepository();
@@ -297,11 +299,11 @@ repo1.from('edges', 'e')
     .query('id', 'eq', 123)
 ```
 
-For more information on working with table aliases, see "A Word about Tables and Aliases" above.
+For more information on working with table aliases, see ["A Word about Tables and Aliases"](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#complex-filter-logic) above.
 
 #### Join to other tables
 
-The `.join()` function allows you to combine multiple tables and even draw data from subqueries (see "Advanced Concepts" below). The syntax of the join function is as follows:
+The `.join()` function allows you to combine multiple tables and [even draw data from subqueries](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#using-subqueries). The syntax of the join function is as follows:
 
 `join(destination, conditions, origin?, options?)`
 
@@ -546,11 +548,11 @@ The key component to retrieving your data after you have used the other function
 
 `sortDesc`: Sort ascending or descending. Building on the previous example, using `list({sortBy: 'name', sortDesc: true})` adds `ORDER BY name DESC` and sorts results by name in reverse alphabetical order.
 
-`distinct`: Eliminate duplicate rows. See the "Eliminating duplicate rows" section for more details.
+`distinct`: Eliminate duplicate rows. See the ["Eliminating duplicate rows"](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#eliminating-duplicate-rows) section for more details.
 
 `distinct_on`: Eliminate rows that duplicate a specific column's value. See the "Eliminating duplicate rows" section for more details.
 
-`groupBy`: Column to group by. To group by more than one column, you may pass in a string with commas in it (eg `'id, name'`). However, it is encouraged to use the `.groupBy` function (detailed above in the )
+`groupBy`: Column to group by. To group by more than one column, you may pass in a string with commas in it (eg `'id, name'`). However, it is encouraged to use the [`.groupBy` function](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#group-by-function) instead in this case.
 
 `tableName`: Used to qualify field(s) from the `groupBy` option if different from the default table.
 
