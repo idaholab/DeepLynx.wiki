@@ -5,7 +5,9 @@ If each of the following numbered steps are completed, then DeepLynx will be ins
 
 2. Clone the DeepLynx [repository](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/tree/master).
 
-3. Run `npm update` and `npm install` in your local DeepLynx directory.
+3. Run `cargo clean && npm install` in the NodeLibraries/dl-fast-load directory - this preps the dl-fast-load rust module for installation
+
+4. Run `npm upgrade && npm ci` in your local DeepLynx directory.
 
 ![image](uploads/65508cb1b9f6ef6f8ad7c29ca7ae502c/image.png)
 ![image](uploads/1036fcc0f2a8a7691e93e521c6d38e6c/image.png)
