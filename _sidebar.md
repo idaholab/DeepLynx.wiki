@@ -85,9 +85,11 @@ Sections marked with ! are in progress.
  * [HTTP Server](HTTP-Server)
  * [Services](Services)
  * [Tests](Tests)
+
 #### Data Access Layer
  * [Migrations](Migrations)
  * [Repository Pattern](Repository-Pattern)
+ * [Dynamic SQL with the Repository](Forming-Dynamic-SQL-with-the-Repository)
  * [Data Mapper Pattern](Data-Mapper-Pattern)
  * [Adding New Data Structures and Storage](Adding-New-Data-Structures-and-Storage)
 
