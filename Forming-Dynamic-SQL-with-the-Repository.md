@@ -54,7 +54,7 @@ Desired Output | SQL Example | Repo Method
 |Override default SELECT * with custom fields|`SELECT t.x, t.y FROM table t`|[select](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#override-the-select-list)(newFields, tableName?)
 |Add fields to current select-list|`SELECT t.*, t.x, t.y FROM table t`|[addFields](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#add-to-the-select-list)(newFields, tableName?)
 |[Eliminate duplicate records](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#eliminating-duplicate-rows)|`SELECT DISTINCT t.*`|list({distinct: true})
-|Eliminate duplicates for a specific field|`SELECT DISTINCT ON (t.id) t.*`|list({distinct_on: {table: 't', column: 'id'} })
+|Eliminate duplicates for a specific field|`SELECT DISTINCT ON (t.id) t.*`|[distinctOn](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#selecting-distinct-on-specific-fields)(distinctFields, tableName)
 |>|**[Table manipulation](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#table-manipulation)**|<
 |Override default table|`FROM different_table dt`|[from](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#replace-the-initial-table)(table, alias?)
 |Join tables|`FROM origin o JOIN destination d ON o.join_col = d.join_col`|[join](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#join-to-other-tables)(destination, conditions?, options?)
@@ -64,7 +64,7 @@ Desired Output | SQL Example | Repo Method
 |[Add a subquery](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#using-subqueries) to the from or where clause|`WHERE id IN (SELECT id FROM table WHERE condition = 'value')`<br/><br/>`SELECT id, sub.name FROM (SELECT name FROM table WHERE condition = 'value') sub`|query('id', 'in', subquery(`new repo object specifying subquery`)<br/><br/>from(subquery(`new repo object specifying subquery`), 'sub')
 |Group by certain columns when aggregating data|`GROUP BY id`|[groupBy](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#group-by-function)(fields, tableName?)
 |>|**[Listing Options](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#listing-options)**|<
-|Sort data by field(s)|`ORDER BY id DESC`|list({sortBy: 'id', sortDesc: true})
+|Sort data by field(s)|`ORDER BY id DESC`|[sortBy](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#sorting)(fields, tableName)
 |Limit results to the first *n* results|`LIMIT 25`|list({limit: 25})
 |Skip first *n* results (typically used with LIMIT for pagination)|`OFFSET 10`|list({offset: 10})
 
@@ -251,6 +251,42 @@ let results = await repo.list({
     distinct_on: {column: 'id', table: 'current_nodes'},
     sortBy: 'createdAt', sortDesc: true
 })
+```
+
+#### Selecting Distinct on Specific Fields
+
+If your needs go beyond the basic "DISTINCT" clause and you need to ensure uniqueness on more than one field, use the `distinctOn` function instead of the listing option. The distinct function's arguments are as follows:
+
+`fields`: takes a string or list of strings. These will be the fields to select distinct on.
+
+`tableName` (optional): used to qualify columns. By default, columns will be qualified using the default table alias if no table name or alias is specified here. You may call `distinctOn` several times if you need to select distinct from different tables.
+
+Here is an example of using `distinctOn`:
+
+``` javascript
+// get all edges and establish uniqueness with
+// a combination of origin_id, destination_id,
+// data_source_id, and relationship_pair_id
+let repo = new EdgeRepository();
+
+repo = repo
+    .distinctOn([
+        'origin_id', 'destination_id', 
+        'data_source_id', 'relationship_pair_id'
+    ]) // next we need to also sort by these fields
+    .sortBy([
+        'origin_id', 'destination_id',
+        'data_source_id', 'realtionship_pair_id'
+    ]) // also sort by created_at DESC to get most recent
+    .sortBy('created_at', tableName=undefined, desc=true)
+
+results = await repo.list();
+// returns results of
+// SELECT DISTINCT ON (origin_id, destination_id, 
+//      data_source_id, realtionship_pair_id)
+// FROM edges
+// ORDER BY origin_id, destination_id, data_source_id,
+//      relationship_pair_id, created_at DESC;
 ```
 
 ### Table manipulation
@@ -542,15 +578,15 @@ The key component to retrieving your data after you have used the other function
 
 `limit`: Limit your results to the first *n* records. For example, `list({limit: 10})` adds `LIMIT 10` to the SQL statement.
 
-`offset`: Skip the first *n* records. For example, `list({offset: 5})` adds `OFFSET 5` to the SQL statement. Offset is typically used together with limit for pagination of results. See the 'pagination' section for an example.
+`offset`: Skip the first *n* records. For example, `list({offset: 5})` adds `OFFSET 5` to the SQL statement. Offset is typically used together with limit for pagination of results. See the "Pagination" section below for an example.
 
-`sortBy`: Sort the fields based on this column. For example `list({sortBy: 'name'})` adds `ORDER BY name` to the SQL statement and sorts results alphabetically by name.
+`sortBy`: Sort the fields based on this column. For example `list({sortBy: 'name'})` adds `ORDER BY name` to the SQL statement and sorts results alphabetically by name. For more complex sorting (multiple fields, multiple orders) see the "Sorting" section below.
 
 `sortDesc`: Sort ascending or descending. Building on the previous example, using `list({sortBy: 'name', sortDesc: true})` adds `ORDER BY name DESC` and sorts results by name in reverse alphabetical order.
 
 `distinct`: Eliminate duplicate rows. See the ["Eliminating duplicate rows"](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#eliminating-duplicate-rows) section for more details.
 
-`distinct_on`: Eliminate rows that duplicate a specific column's value. See the "Eliminating duplicate rows" section for more details.
+`distinct_on`: Eliminate rows that duplicate a specific column's value. See the ["Selecting Distinct on Specific Fields"](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#selecting-distinct-on-specific-fields) section for more details.
 
 `groupBy`: Column to group by. To group by more than one column, you may pass in a string with commas in it (eg `'id, name'`). However, it is encouraged to use the [`.groupBy` function](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#group-by-function) instead in this case.
 
@@ -575,4 +611,45 @@ await this.listPageItems(1, pageLimit) // lists items 0-25
 await this.listPageItems(2, pageLimit) // lists items 26-30
 // ...
 await this.listPageItems(6, pageLimit) // lists items 125-134
+```
+
+#### Sorting
+
+If you find yourself needing to list more than one field, or have one field sorted ascending and another descending, or find some other sorting needs, it is suggested you use the `sortBy` function over the listing option of the same name. `sortBy` taks the following arguments:
+
+`fields`: takes a string or list of strings. These will be the fields to order your results on.
+
+`tableName` (optional): used to qualify columns. By default, columns will be qualified using the default table alias if no table name or alias is specified here. You may call `sortBy` several times if you need to order by columns from different tables.
+
+`desc` (optional): A boolean used to specify to sort descending. If you need some columns ascending and others descending, use multiple `sortBy` functions.
+
+This example using `distinctOn` and `sortBy` illustrates:
+
+Here is an example of using `distinctOn`:
+
+``` javascript
+// get all edges and establish uniqueness with
+// distinct on. sort on these fields, as well
+// as created_at descending to get the most 
+// recent edges.
+let repo = new EdgeRepository();
+
+repo = repo
+    .distinctOn([
+        'origin_id', 'destination_id', 
+        'data_source_id', 'relationship_pair_id'
+    ])
+    .sortBy([
+        'origin_id', 'destination_id',
+        'data_source_id', 'realtionship_pair_id'
+    ])
+    .sortBy('created_at', tableName=undefined, desc=true)
+
+results = await repo.list();
+// returns results of
+// SELECT DISTINCT ON (origin_id, destination_id, 
+//      data_source_id, realtionship_pair_id)
+// FROM edges
+// ORDER BY origin_id, destination_id, data_source_id,
+//      relationship_pair_id, created_at DESC;
 ```
