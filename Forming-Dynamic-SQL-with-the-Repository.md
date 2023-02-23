@@ -545,7 +545,7 @@ The `.groupBy` function is structured similarly to the `select` and `addFields` 
 
 `fields`: a string or list of strings which will be the fields to group by.
 
-`tableName`: the table alias with which the grouping fields will be qualified. If none specified, uses the default table name. Multiple `groupBy` functions may be called if using columns from multiple tables to group.
+`tableName`: the table alias with which the grouping fields will be qualified. If none specified, uses the default table name. Multiple `groupBy` functions may be called if using columns from multiple tables to group. If `null` is supplied as tableName, don't qualify these fields.
 
 Here is an example, retrieving data source ID, data source name, import ID, and a count of data records per import:
 
@@ -561,7 +561,11 @@ repo = repo
         {destination_alias: 'data'})
     .groupBy(['id', 'name'], 'src')
     .groupBy('import_id', 'data')
-    .list({sortBy: 'records', sortDesc: true})
+    .list({
+        sortBy: 'records',
+        tableName: null, //don't qualify this field
+        sortDesc: true
+    })
 // this returns the results of
 // SELECT src.id, src.name, 
 //     data.import_id, COUNT(data.id) AS records
@@ -590,7 +594,7 @@ The key component to retrieving your data after you have used the other function
 
 `groupBy`: Column to group by. To group by more than one column, you may pass in a string with commas in it (eg `'id, name'`). However, it is encouraged to use the [`.groupBy` function](https://github.com/idaholab/Deep-Lynx/wiki/Forming-Dynamic-SQL-with-the-Repository#group-by-function) instead in this case.
 
-`tableName`: Used to qualify field(s) from the `groupBy` option if different from the default table.
+`tableName`: Used to qualify field(s) from the `groupBy` or `sortBy` option if different from the default table. If `null` is used as tableName, don't qualify these fields.
 
 #### Pagination
 
@@ -619,7 +623,7 @@ If you find yourself needing to list more than one field, or have one field sort
 
 `fields`: takes a string or list of strings. These will be the fields to order your results on.
 
-`tableName` (optional): used to qualify columns. By default, columns will be qualified using the default table alias if no table name or alias is specified here. You may call `sortBy` several times if you need to order by columns from different tables.
+`tableName` (optional): used to qualify columns. By default, columns will be qualified using the default table alias if no table name or alias is specified here. You may call `sortBy` several times if you need to order by columns from different tables. If `null` is supplied as tableName, don't qualify these fields.
 
 `desc` (optional): A boolean used to specify to sort descending. If you need some columns ascending and others descending, use multiple `sortBy` functions.
 
