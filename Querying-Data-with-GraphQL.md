@@ -283,16 +283,14 @@ As was covered in a previous section, each metatype node will contain metadata a
                 created_by 
                 modified_at 
                 modified_by 
-                metadata 
-                page    # both page and limit are currently under  
-                limit   # construction and do not affect the data 
+                metadata
             } 
         } 
     }
 } 
 ```
 
-This data will be returned according to what was requested, just like other fields in GraphQL syntax. There are a few sub-fields within this record information which can be queried on. They are: `id`, `data_source_id`, `original_id`, `import_id`, `page`, and `limit`. In the current state, `page` and `limit` are under construction so querying on them would not be useful. In future updates, these attributes will be used to implement pagination of results.
+This data will be returned according to what was requested, just like other fields in GraphQL syntax. There are a few sub-fields within this record information which can be queried on. They are: `id`, `data_source_id`, `original_id`, `import_id`, `page`, and `limit`.
 
 To query on a sub-property of `_record`, the syntax is as follows:
 
@@ -330,6 +328,27 @@ The main difference here is that, because `_record` is an Object, its sub-proper
     }
 }
 ```
+
+### Limiting returned records
+
+You may use the `_record: { limit: n }` filter to limit the number of results that are returned from your query. This works for both graph data and timeseries data. Here is an example: 
+
+```
+{
+    metatypes{
+        Requirement(
+            _record: {
+                limit: 10
+            }
+        ){
+            id
+            name
+        }
+    }
+}
+```
+
+This query would return only 10 requirements with their id and name.
 
 ### Querying on Edges
 
