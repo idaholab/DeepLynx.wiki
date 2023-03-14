@@ -287,3 +287,24 @@ The operator field may contain any of the following values.
 | `in` | Matches one result from an array of options. | All entries whose specified fields match one option in the array | (name: {operator: “in”, value: \[“test”, “test2”\]}) |
 | `between` | Matches results who’s specified value falls between a user defined range. | All entries who’s value fall between a range , used extensively when querying against the primary timestamp | (dateTime:{operator: "between", value: \["2022-03-20", "2022-03-31"\]}) |
 | `>`, `<` , `<=` , `>=` | Check if a numerical field is less than or greater than a certain value. | All nodes whose specified fields are greater than or less than the given value) | (heaterTemp: {operator: “>”, value: 150}) |
+
+**Limiting returned records**
+
+You may use the `_record: { limit: n }` filter to limit the number of results that are returned from your query. This works for both graph data and timeseries data. Here is an example: 
+
+```
+{
+    metatypes{
+        Requirement(
+            _record: {
+                limit: 10
+            }
+        ){
+            id
+            name
+        }
+    }
+}
+```
+
+This query would return only 10 requirements with their id and name.
