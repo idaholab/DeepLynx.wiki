@@ -150,6 +150,10 @@ with the import timeseries function mentioned in the previous section.
 
 ![img_11.png](uploads/timeseries%20article/img_11.png)
 
+## Downloading Timeseries Data
+
+You can download your timeseries data as a csv by sending a GET request to the endpoint `/containers/:containerID/import/datasources/:sourceID/download`.
+
 ## Querying Timeseries Data
 
 Viewing and downloading your timeseries data in the DeepLynx UI is nice for initial exploratory analysis of your data, but
