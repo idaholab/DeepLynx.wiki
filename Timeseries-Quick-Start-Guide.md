@@ -152,7 +152,11 @@ with the import timeseries function mentioned in the previous section.
 
 ## Downloading Timeseries Data
 
-You can download your timeseries data as a csv by sending a GET request to the endpoint `/containers/:containerID/import/datasources/:sourceID/download`.
+You can download your timeseries data as a csv by sending a GET request to the endpoint
+`/containers/:containerID/import/datasources/:sourceID/download`. You may include `startTime` and `endTime` as query parameters
+to limit the resulting csv file to only records within the range of starting and ending times or indexes. Note that this filter
+will only apply to your primary key column (first column you created), even if you included other columns as unique as part of
+a composite primary key.
 
 ## Querying Timeseries Data
 
