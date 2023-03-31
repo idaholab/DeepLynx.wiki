@@ -44,7 +44,7 @@ Sections marked with ! are in progress.
  * [Web Sockets](Web-sockets)
 
 #### Timeseries Data
- * [Timeseries Quick Start](creating-and-using-timeseries)
+ * [Timeseries Quick Start](Timeseries-Quick-Start-Guide)
  * [Timeseries Data Source](Timeseries-Data-Sources)
  * [Timeseries Data Source via API](TimeseriesCreationViaApi)
  * [Timeseries Data (Legacy)](Querying-Timeseries-Data)
