@@ -124,7 +124,7 @@ eventually be added).
 Here is an example showing that our new data source should be associated with every node from a specific data source and
 matching a specific Metatype.
 
-![image](uploads/76fb321be7569cd5d7d3b41d0b8f8d26/image.png)
+![image](https://user-images.githubusercontent.com/115493430/229587082-c9f644c5-422c-4dec-a0ea-7218260b8bbc.png)
 
 **Note:** Unlike the table design, you can edit these conditions at any point in time. The associations will then be
 updated automatically.
