@@ -28,11 +28,15 @@ Now that you have a valid key/secret pair you can request an access token.
 | `x-api-expiry` | A string describing time span in [vercel/ms](https://github.com/vercel/ms) format - e.g `2 days`, `10h`, `7d`
 ![image](uploads/4f028883a33f49322deb2d656711dcdf/image.png)
 
-2. Use the response value as a [Bearer Token](https://swagger.io/docs/specification/authentication/bearer-authentication/) when making any further API calls against DeepLynx
+2. If you receive an errant response with the warning "SSL Error: Self signed certificate in certificate chain", you may have to turn off certificate verification in Postman. This can be done in the settings pane of your request.
+
+![image](https://user-images.githubusercontent.com/115493430/229608715-a62c3bb2-702a-4ce1-b3de-d536f0addafa.png)
+
+3. Use the response value as a [Bearer Token](https://swagger.io/docs/specification/authentication/bearer-authentication/) when making any further API calls against DeepLynx
 
 ![image](uploads/0231c3be1623361f67f84402a8ace88a/image.png)
 
-3. (**Optional**) If you will be doing Development work using this token and Postman you can save some effort. You can make it so the token automatically gets added to your requests.
+4. (**Optional**) If you will be doing Development work using this token and Postman you can save some effort. You can make it so the token automatically gets added to your requests.
 
 ![image](uploads/4cd68c463d9c73f04a48c3388ed0a7e6/image.png)
 
