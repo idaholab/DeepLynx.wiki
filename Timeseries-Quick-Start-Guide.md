@@ -62,7 +62,7 @@ and start time. We will use "time" as our primary key, and include "start time" 
 ensure that values are read in properly for each experiment start time and sensor ID. Below is a snapshot of what our
 test data set will look like.
 
-![img_7.png](uploads/timeseries%20article/img_7.png)
+![image](https://user-images.githubusercontent.com/115493430/229596193-23cd0516-4e9e-40a6-a0d9-04d809a1b13e.png)
 
 Let's begin with the first column, "time". Clicking "Add Column" will result in the screen below. Note that for the 
 first column, the data type defaults to "date". This is because for your primary key (or primary timestamp), you can 
