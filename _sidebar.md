@@ -24,6 +24,10 @@ Sections marked with ! are in progress.
  * [Installation](Administration-Web-App-Installation)
 
 ------------------------------
+### Deploying DeepLynx
+ * [Deploying DeepLynx to Kubernetes](On-Prem-Production-Deployment)
+
+------------------------------
 ### Integrating with DeepLynx
  * [HTTP Authentication Methods](Authentication-Methods)
  * [Generating and Exchanging API Keys for Tokens](Generating-and-Using-API-Keys-Token)
