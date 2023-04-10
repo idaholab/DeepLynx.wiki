@@ -132,10 +132,13 @@ updated automatically.
 
 ## Uploading Timeseries Data
 
-Timeseries data can be ingested by POSTing data or a file to the following endpoint:
-`/containers/:containerID/import/datasources/:sourceID/imports`. Currently there is not yet a way to upload timeseries
-data via the UI, however that feature is in development. See below for an example in Postman on how a timeseries data
-upload should look.
+Timeseries data can be ingested via file upload by navigating to the "Imports" page, selecting the "Timeseries 
+Data Sources" tab, and uploading a file to your timeseries source as seen in the screenshot below.
+
+<img width="1393" alt="Pasted Graphic 1" src="https://user-images.githubusercontent.com/115493430/230929852-eef161ec-d5e7-43fa-b3f3-8be51bfcf8fa.png">
+
+Alternatively, your data can be ingested through the API by POSTing data or a file to the following endpoint:
+`/containers/:containerID/import/datasources/:sourceID/imports`.
 
 ![img_3.png](uploads/timeseries%20article/img_3.png)
 
@@ -144,11 +147,16 @@ upload should look.
 Once you have uploaded your timeseries data, you may view it in the DeepLynx GUI by navigating to the "Data Viewer" tab
 and selecting a node that fits the attachment parameters you specified earlier. Click on the appropriate node and you
 should see a panel that says "Timeseries Data". Click to expand the panel and click the "View" button, which will lead
-you to the timeseries viewer page. Plans are also underway to develop a way to enter this page from the imports tab so
-you can see your timeseries data when you upload it on a per-source basis. This feature should be rolled out in conjunction
-with the import timeseries function mentioned in the previous section.
+you to the timeseries viewer page.
 
 ![img_11.png](uploads/timeseries%20article/img_11.png)
+
+You may also access this page via the Data Sources page or the Imports page. On either page, navigate to the "Timeseries
+Data Sources" tab and click the eye icon on the row that has your desired data source. On the imports page, these icons will
+all link to the same data source, whereas on the data sources page, each icon links to a separate data source, as seen in the
+screenshot below.
+
+<img width="1394" alt="Pasted Graphic 3" src="https://user-images.githubusercontent.com/115493430/230930356-50c64379-5e12-41d0-b257-6c1886afab45.png">
 
 ## Downloading Timeseries Data
 
