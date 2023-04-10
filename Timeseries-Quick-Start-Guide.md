@@ -142,6 +142,9 @@ Alternatively, your data can be ingested through the API by POSTing data or a fi
 
 ![img_3.png](uploads/timeseries%20article/img_3.png)
 
+Note that your upload will not have a processing percentage like a typical data upload. To confirm the upload of your data,
+you can view it using one of the methods below, or query it by following the instructions in the "Querying Data" section.
+
 ## Viewing Timeseries Data
 
 Once you have uploaded your timeseries data, you may view it in the DeepLynx GUI by navigating to the "Data Viewer" tab
