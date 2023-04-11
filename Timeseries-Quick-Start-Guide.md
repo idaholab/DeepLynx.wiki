@@ -90,10 +90,13 @@ column name will be set in stone once the source is created.
 Next, let's add the "start time" column and talk a bit about unique columns and timestamp formatting. Click the "add column"
 button. You can see from the screenshot below that, when you include a date column in your timeseries source, you need to
 supply a Date Format String. This string allows DeepLynx to convert your supplied date from a string into a valid timestamp.
+
 **FOR NON-JESTER IMPORTS**, 
 you can follow [this link](https://www.postgresql.org/docs/current/functions-formatting.html#FUNCTIONS-FORMATTING-DATETIME-TABLE)
 for guidance on how to set up your date format string, or just click the link in DeepLynx when formatting and it will open a
-new tab. **FOR JESTER IMPORTS**, you must use a different formatting string. *The common, Postgres formatting will not work*. 
+new tab. 
+
+**FOR JESTER IMPORTS**, you must use a different formatting string. *The common, Postgres formatting will not work*. 
 Instead use this [formatting guide](https://docs.rs/chrono/0.4.24/chrono/format/strftime/index.html) - which is very similar 
 to how you'd parse a string to time in C.
 
