@@ -108,7 +108,7 @@ We can also add the sensor and value columns as we see below. Note that "Sensor"
 as part of our composite primary key to determine unique data records. Below is a screenshot of what the final "Table
 Design" section should look like.
 
-![img_10.png](uploads/timeseries%20article/img_10.png)
+![image](https://user-images.githubusercontent.com/11288390/231221230-fd5cc044-772a-4fe1-8f76-4f32687ebeb3.png)
 
 #### Attachment Parameters
 
