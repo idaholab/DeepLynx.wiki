@@ -94,6 +94,9 @@ You can follow [this link](https://www.postgresql.org/docs/current/functions-for
 for guidance on how to set up your date format string, or just click the link in DeepLynx when formatting and it will open a
 new tab.
 
+#### Formatting Timestamps for use with Jester
+In order to ingest timestamped data with Jester, you must use a different formatting string. **The common, Postgres formatting will not work*. Instead use this [formatting guide](https://docs.rs/chrono/0.4.24/chrono/format/strftime/index.html) - which is very similar to how you'd parse a string to time in C.
+
 We will also mark the "start time" column as "unique". Marking a column as unique allows it to be used in conjunction with
 our primary key to determine row uniqueness. Since our records are made unique by using a combination of experiment start
 time, time index and sensor ID, we will use each of these properties together as our composite primary key. Otherwise, there
