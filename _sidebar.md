@@ -70,7 +70,6 @@ Sections marked with ! are in progress.
  * [Querying Timeseries Data](Timeseries-Data-Sources)
  * [Querying Jazz Data](Querying-Jazz-Data)
  * [Querying Data - Legacy](Querying-Data)
- * [Querying Timeseries Data - Legacy](Querying-Timeseries-Data)
 
 #### Event System
  * [Creating and Listening to Events](Creating-and-Listening-to-Events)
