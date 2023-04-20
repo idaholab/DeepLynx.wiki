@@ -10,8 +10,6 @@ We recognized early on that timeseries data rarely changed structure or naming s
 
 Instead of sending your timeseries data to the same data source as graph data, now you must create a Timeseries Data Source. Each of these Data Sources provide a receptacle for timeseries data, with the structure defined beforehand. Declaring structure upfront, or from an initial file, allows us to more rapidly ingest and process timeseries data.
 
-While the legacy method for storing timeseries data will still continue to be available, we **highly recommend** that you follow this new method.
-
 ## How Timeseries Storage Works
 
 ![TimeseriesAsDataSource.drawio__1\_](uploads/6c72ed4c2978a20faaef9289c4724238/TimeseriesAsDataSource.drawio__1\_.png)
