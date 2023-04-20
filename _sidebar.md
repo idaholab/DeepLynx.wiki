@@ -51,7 +51,6 @@ Sections marked with ! are in progress.
  * [Timeseries Quick Start](Timeseries-Quick-Start-Guide)
  * [Timeseries Data Source](Timeseries-Data-Sources)
  * [Timeseries Data Source via API](TimeseriesCreationViaApi)
- * [Timeseries Data (Legacy)](Querying-Timeseries-Data)
 
 ##### Manual Path
  * [Creating a Node](Using-Standard-Source-To-Manually-Create-Nodes)
