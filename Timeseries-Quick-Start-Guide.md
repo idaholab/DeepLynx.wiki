@@ -195,27 +195,17 @@ to a node, I would see a response like this to my GET request:
 ```
 {
   "value": {
-    "Source_A": [
-      false,
-      "123"
-    ],
-    "Source_B": [
-      false,
-      "124"
-    ],
-    "Source_C": [
-      false,
-      "125"
-    ],
+    "Source_A": "123",
+    "Source_B": "124",
+    "Source_C": "125",
   },
   "isError": false
 }
 ```
 
-As you can see, for each source there is a source name, followed by a tuple including a boolean and a number. The boolean
-indicates whether or not this timeseries data source is a legacy source or not (most sources will read false here), and
-the number indicates the timeseries source ID. You can use the timeseries source ID to query a source individually (see
-the next section for details), or you can query all attached sources at once using GraphQL on this endpoint.
+As you can see, for each source there is a source name, and the associated ID. You can use the timeseries source ID
+to query a source individually (see the next section for details), or you can query all attached sources at once 
+using GraphQL on this endpoint.
 
 #### Discovering Source Fields
 
