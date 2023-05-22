@@ -128,7 +128,7 @@ have multiple filters, but they will be applied using AND - not OR (support for 
 eventually be added).
 
 Here is an example showing that our new data source should be associated with every node from a specific data source and
-matching a specific Metatype.
+matching a specific Class.
 
 ![image](https://user-images.githubusercontent.com/115493430/229587082-c9f644c5-422c-4dec-a0ea-7218260b8bbc.png)
 

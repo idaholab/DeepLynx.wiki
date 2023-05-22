@@ -1,6 +1,6 @@
 We follow the Domain Object design pattern. Some information on that can be found [here](https://martinfowler.com/eaaCatalog/domainModel.html).
 
-All Domain Objects in our code base consist of a class representing a domain. The `Metatype` class, for example, represents a type in the ontology. Each domain object also contains the validation rules for each field in the data structure which the class can be converted to.
+All Domain Objects in our code base consist of a class representing a domain. The `Metatype` class, for example, represents a Class in the ontology. Each domain object also contains the validation rules for each field in the data structure which the class can be converted to.
 
 All Domain Objects are contained in `src->domain_objects` and are sorted and organized in a manner which represents the system as a whole. This organization is reflected throughout the rest of the application and is as follows
 - access_management: regarding users, api keys, and interactions with the rest of the system

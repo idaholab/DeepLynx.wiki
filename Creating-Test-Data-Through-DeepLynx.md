@@ -14,7 +14,7 @@ Creating Nodes and Edges inside DeepLynx is easy. In this article, we will go ov
    
 ![image](uploads/Test-Data/Select-Data-Source.png)
 
-3. To create an edge, you need to have two nodes already created, so let's do that. Click on create a node and select your desired metatype, then click on save. 
+3. To create an edge, you need to have two nodes already created, so let's do that. Click on "Create Node" and select your desired class, then click on save. 
    
 ![image](uploads/Test-Data/Click-Create-Node.png)
 

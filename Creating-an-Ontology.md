@@ -42,17 +42,17 @@ Creating a container is easy, simply POST this required information to `{baseURL
 }
 ```
 
-2. Create Types/Classes (Metatypes)
-The next step in creating your ontology is uploading your classes or types. In Deep Lynx we refer to classes/types as Metatypes and their properties as Metatype Keys.
+2. Create Classes (sometimes referred to as metatypes)
+The next step in creating your ontology is uploading your classes and their properites
 
-Creating a Metatype is easy, simply POST this required information to `{baseURL}/containers/{container-id}/metatypes`. (keep in mind that you cannot create two Metatypes with the same name.)
+Creating a Class is easy, simply POST this required information to `{baseURL}/containers/{container-id}/metatypes`. (keep in mind that you cannot create two Classes with the same name.)
 ```
 {
     name: "Test Class",
     description: "Test Class Description"
 }
 ```
-Once you've successfully created a Metatype, you can add its properties by adding Metatype Keys to it by POSTing a similar request body below to `{baseURL}/containers/{container-id}/metatypes/{metatype-id}/keys`. Please see the API Documentation for more information on the request body and the optional parameters not shown here.
+Once you've successfully created a Class, you can add its properties by adding Class Properties to it by POSTing a similar request body below to `{baseURL}/containers/{container-id}/metatypes/{class-id}/keys`. Please see the API Documentation for more information on the request body and the optional parameters not shown here.
 
 ```
 {
@@ -65,10 +65,10 @@ Once you've successfully created a Metatype, you can add its properties by addin
 }
 ```
 
-3. Create Relationship Types (Metatype Relationships)
-The next step in creating your ontology is uploading your relationship types, or Metatype Relationships.
+3. Create Relationship Types
+The next step in creating your ontology is uploading your relationship types.
 
-Creating a Metatype Relationship is easy, simply POST this required information to `{baseURL}/containers/{container-id}/metatype_relationships`. (keep in mind that you cannot create two Metatype Relationships with the same name.)
+Creating a Relationship Type is easy, simply POST this required information to `{baseURL}/containers/{container-id}/metatype_relationships`. (keep in mind that you cannot create two Relationship Types with the same name.)
 
 ```
 {
@@ -77,7 +77,7 @@ Creating a Metatype Relationship is easy, simply POST this required information 
 }
 ```
 
-Once you've successfully created a Metatype relationship, you can add its properties by adding Metatype Relationship Keys to it by POSTing a similar request body below to `{baseURL}/containers/{container-id}/metatype_relationships/{metatype-relationship-id}/keys`. Please see the API Documentation for more information on the request body and the optional parameters not shown here.
+Once you've successfully created a relationship type, you can add its properties by adding Relationship Properties (sometimes referred to as relationship keys) to it by POSTing a similar request body below to `{baseURL}/containers/{container-id}/metatype_relationships/{metatype-relationship-id}/keys`. Please see the API Documentation for more information on the request body and the optional parameters not shown here.
 
 ```
 {
@@ -90,8 +90,8 @@ Once you've successfully created a Metatype relationship, you can add its proper
 }
 ```
 
-4. Associate Metatypes and Metatype Relationship Pairs
-Now that you've created Metatypes and Metatype Relationships, along with their keys, you can start creating relationships between types. In order to do this you must have the three things - the parent Metatype ID, the child Metatype ID, and a Metatype Relationship ID of the type you wish this relationship to be. With this information you can now create a Metatype Relationship Pair
+4. Create Relationships (associate Classes using Relationship Types)
+Now that you've created Classes and Relationship Types, along with their properties, you can start creating relationships. In order to do this you must have the three things - the parent Class ID, the child Class ID, and a Relationship Type ID of the type you wish this relationship to be. With this information you can now create a Relationship.
 
 Once you have that relationship information POST it to `{baseURL}/containers/{container-id}/metatype_relationship_pairs`
 
@@ -99,10 +99,11 @@ Once you have that relationship information POST it to `{baseURL}/containers/{co
 {
 	"name": "Relationship Pair Test",
 	"description": "Relationship Pair Test Description",
-	"origin_metatype_id": "",
-	"destination_metatype_id": "",
-	"relationship_id": "",
-	"relationship_type": "many:many" // valid values are many:many, one:one, one:many, many:one
+	"origin_metatype_id": "",		// origin class ID
+	"destination_metatype_id": "",	// destination class ID
+	"relationship_id": "",			// relationship type ID
+	"relationship_type": "many:many" // aka cardinality
+				// valid values are many:many, one:one, one:many, many:one
 }
 ```
 
@@ -120,49 +121,49 @@ Select "Create New Container" and only fill out the "name" and "description" fie
 
 ![image](uploads/cb87368d3b861c21aa525b991ecb9d73/image.png)
 
-2. Create Types/Classes (Metatypes)
+2. Create Classes
 
-In the hamburger menu on the left-hand side of the dashboard, click "Metatypes" under "Ontology".
+In the hamburger menu on the left-hand side of the dashboard, click "Classes" under "Ontology".
 
 ![image](uploads/6fa3542de8b883bc816d043236d8caab/image.png)
 
-In the top-right corner of the screen, click "Create Metatype". You will see the following dialogue box. Create your metatype and then click "save". 
+In the top-right corner of the screen, click "Create Class". You will see the following dialogue box. Create your class and then click "save". 
 
 ![image](uploads/58001b642e27f7a4926e34017d924895/image.png)
 
-Once the metatype is saved, there should be a banner that pops up notifying you that your metatype has been created successfully. To add keys, you can either click the pencil icon under "Actions" in your metatype listing, or click "Edit Metatype" in the banner.
+Once the class is saved, there should be a banner that pops up notifying you that your class has been created successfully. To add properties, you can either click the pencil icon under "Actions" in your class listing, or click "Edit Class" in the banner.
 
 ![image](uploads/ca3f61664a07ece49b677ff7efd0de06/image.png)
 
-In the dialogue box that opens, click "new property" to create each metatype key. Note that the Property Name (the second field in the screenshot below) must not contain spaces, although it can contain underscores. Record the name and data type of the property, as well as a description and whether or not it is required. Scroll down and click "save "Create" when you're finished. Once you have added all the necessary properties, click save in the bottom right of the "Edit <metatype>" dialogue box.
+In the dialogue box that opens, click "new property" to create each class property. Note that the Property Name (the second field in the screenshot below) must not contain spaces, although it can contain underscores. Record the name and data type of the property, as well as a description and whether or not it is required. Scroll down and click "save "Create" when you're finished. Once you have added all the necessary properties, click save in the bottom right of the "Edit <ClassName>" dialogue box.
 
 ![image](uploads/88638c4c1aacb3297b959f123fc4c7ac/image.png)
 
-3. Create Relationship Types (Metatype Relationships)
+3. Create Relationship Types
 
 In the hamburger menu on the left-hand side of the dashboard, click "Relationship Types" under "Ontology".
 
 ![image](uploads/5faa081376cd6e649b61eaddc4dc21e5/image.png)
 
-In the top-right corner of the screen, click "Create Metatype Relationship". You will see the following dialogue box. Create your relationship and then click "save". 
+In the top-right corner of the screen, click "Create Relationship Type". You will see the following dialogue box. Create your relationship type and then click "save". 
 
 ![image](uploads/121a391aa031999ed18435e67a7d2f9f/image.png)
 
-Once the relationship is saved, there should be a banner that pops up notifying you that your relationship has been created successfully. To add keys, you can either click the pencil icon under "Actions" in your relationship listing, or click "Edit Metatype Relationship" in the banner.
+Once the relationship is saved, there should be a banner that pops up notifying you that your relationship has been created successfully. To add keys, you can either click the pencil icon under "Actions" in your relationship listing, or click "Edit Relationship Type" in the banner.
 
 ![image](uploads/0529d3812ab0596606cb28c6f42bc1a3/image.png)
 
-In the dialogue box that opens, click "new property" to create each metatype key. Note that the Property Name (the second field in the screenshot below) must not contain spaces, although it can contain underscores. Record the name and data type of the property, as well as a description and whether or not it is required. Scroll down and click "save "Create" when you're finished. Once you have added all the necessary properties, click save in the bottom right of the "Edit <metatype>" dialogue box.
+In the dialogue box that opens, click "new property" to create each relationship property. Note that the Property Name (the second field in the screenshot below) must not contain spaces, although it can contain underscores. Record the name and data type of the property, as well as a description and whether or not it is required. Scroll down and click "save "Create" when you're finished. Once you have added all the necessary properties, click save in the bottom right of the "Edit <RelationshipTypeName>" dialogue box.
 
 ![image](uploads/1af9a65cd67703c1752e1e9425d84676/image.png)
 
-4. Associate Metatypes and Metatype Relationship Pairs
+4. Create Relationships (associate Classes using Relationship Types)
 
 In the hamburger menu on the left-hand side of the dashboard, click "Relationships" under "Ontology".
 
 ![image](uploads/8eee7f9943aed176ada560039024e04c/image.png)
 
-In the top-right corner of the screen, click "Create Metatype Relationship Pair". You will see the following dialogue box. After adding a name and description, select the appropriate metatypes you want to link and the relationship which links them. Note that a metatype can relate to itself or other metatypes. Select the relationship type: `one:one`, `many:many`, `one:many` or `many:one`. Click "Save".
+In the top-right corner of the screen, click "Create Relationship". You will see the following dialogue box. After adding a name and description, select the appropriate classes you want to link and the relationship type which links them. Note that a class can relate to itself or other classes. Select the cardinality: `one:one`, `many:many`, `one:many` or `many:one`. Click "Save".
 
 ![image](uploads/1e400a9a2e41976dc74eb41236e39c2d/image.png)
 

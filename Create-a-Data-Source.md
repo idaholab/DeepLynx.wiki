@@ -3,9 +3,9 @@
 This guide assumes you have:
 1. Created a container 
 2. Upload or created your own ontology.
-3. Set up the Metatypes, Metatype Keys, and Metatype Relationships. This guide also assumes basic knowledge of HTTP and REST APIs and that the user has access to the schema of the DeepLynx database.  
+3. Set up the Classes, Class Properties, and Relationships. This guide also assumes basic knowledge of HTTP and REST APIs and that the user has access to the schema of the DeepLynx database.  
   
-Note on naming conventions: DeepLynx stores the names for metatypes, metatype relationships, and relationship pairs directly as submitted via an ontology. However, underscores are used to replace spaces in the property names of metatype keys to create snake case (e.g. `manufacturer_name`). If you are defining the data structure of an application, it may be useful to keep in mind that the properties of nodes and edges will be returned in this format.  
+Note on naming conventions: DeepLynx stores the names for classes, relationship types, and relationships directly as submitted via an ontology. However, underscores are used to replace spaces in the property names of class properties to create snake case (e.g. `manufacturer_name`). If you are defining the data structure of an application, it may be useful to keep in mind that the properties of nodes and edges will be returned in this format.  
   
 ### Create a Data Source
 

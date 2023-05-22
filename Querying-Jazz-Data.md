@@ -4,13 +4,13 @@ Deep Lynx ships with the ability to query data that you have ingested in previou
 
 This guide assumes basic knowledge of querying using GraphQL. You can find a good tutorial and write-up here - https://graphql.org/learn/. You should pay particular attention to how queries are built, how GraphQL returns only the data you explicitly request, and any documentation specific to the language you hope to use to interact with this functionality.  
 
-## Jazz data Metatypes
+## Jazz data Classes
 
-In the DeepLynx data warehouse implementation of the DIAMOND ontology, Jazz data is referenced by the "Requirement" metatype. As such, the queries in this documentation will refer to Jazz data as "Requirements".
+In the DeepLynx data warehouse implementation of the DIAMOND ontology, Jazz data is referenced by the "Requirement" class. As such, the queries in this documentation will refer to Jazz data as "Requirements".
 
 ## Introspection 
 
-You can use introspection at any time to get a complete list of all potential types, and other information. This is useful as your schema might be different from another user’s based on the container you are querying. This is also helpful because we must perform a slight conversion on your Metatype names to make them work with GraphQL – and introspection allows you to see exactly how we might have named your custom Metatype. 
+You can use introspection at any time to get a complete list of all potential types, and other information. This is useful as your schema might be different from another user’s based on the container you are querying. This is also helpful because we must perform a slight conversion on your Class names to make them work with GraphQL – and introspection allows you to see exactly how we might have named your custom Class. 
 
 Much like normal queries, you would POST your introspection GraphQL query to `{{yourURL}}/containers/{{containerID}}/data` - and much like normal queries, your POST body should be a JSON body with the following two fields - `query` and `variables`. `query` is an escaped string containing your GraphQL query. `variables` is a JSON object containing any variables which were included in your query.  
 
@@ -28,7 +28,7 @@ Here is an example introspective query - this one simply returns a list of all p
 } 
 ``` 
 
-**Note:** *Not all types* that are returned by this query are Metatypes. Some might be native GraphQL types, or enumerable types needed by a Metatype. When in doubt, refer back to the container’s ontology to differentiate between what’s a standard GraphQL type and what’s a Metatype. 
+**Note:** *Not all types* that are returned by this query are Classes. Some might be native GraphQL types, or enumerable types needed by a Class. When in doubt, refer back to the container’s ontology to differentiate between what’s a standard GraphQL type and what’s a Class. 
 
 ## Writing Queries 
 
@@ -42,13 +42,13 @@ The **most important thing** to remember is that the endpoint to which you send 
 
 `{{yourURL}}/containers/{{yourContainerID}}/data`  
 
-### Querying for Nodes based on Metatype 
+### Querying for Nodes based on Class 
 
-The primary objective of our GraphQL endpoint and functionality is to allow a user to swiftly retrieve a list of all nodes of a given Metatype and which match a set of filters based on that Metatype’s properties, or keys.  
+The primary objective of our GraphQL endpoint and functionality is to allow a user to swiftly retrieve a list of all nodes of a given Class and which match a set of filters based on that Class’s properties.  
 
 The following steps will demonstrate how a user might query and receive nodes of the Requirement type.  
 
-A user must know the name of the GraphQL type for “Requirement”. This is done most easily by running the introspective query listed earlier in this page and searching for a type by, or close to, that name. In this case the name of the GraphQL type should be the exact same – “Requirement”. **Note: Metatype names that consist of more than one word will have their spaces replaced by the `_` character. So “Maintenance Entry” would become “Maintenance_Entry” in the GraphQL schema. A metatype whose name starts with a number will have `_` prepended to its name. So “1 Maintenance” would become “_1_Maintenance”.**  
+A user must know the name of the GraphQL type for “Requirement”. This is done most easily by running the introspective query listed earlier in this page and searching for a type by, or close to, that name. In this case the name of the GraphQL type should be the exact same – “Requirement”. **Note: Class names that consist of more than one word will have their spaces replaced by the `_` character. So “Maintenance Entry” would become “Maintenance_Entry” in the GraphQL schema. A Class whose name starts with a number will have `_` prepended to its name. So “1 Maintenance” would become “_1_Maintenance”.**  
 
 **Optional** - Just like on the main GraphQL schema, you can run an introspective query on the “Requirement” type to see what fields may exist for you to request and query against. The following query illustrates how to accomplish this.  The fields returned from this query represent all valid fields upon which you can filter or request, as well as their datatypes.
 
@@ -73,7 +73,7 @@ You might see the following response (explanation of fields are in comments next
 { 
     "data": { 
         "__type": { 
-            "name": "Requirement", # represents which Metatype you queried 
+            "name": "Requirement", # represents which Class you queried 
             "fields": [ 
                 { 
                     "name": "_record", # this is a special object which 
@@ -128,17 +128,17 @@ We can further interrogate the `_record` objects (and any other fields of the ki
 
 This will allow us to see which sub-fields may be queried in these `OBJECT`-typed fields.
 
-#### Metatype Field Names
+#### Class Field Names
 
-Note that the field names of the Requirement metatype will not appear the exact same as they do in the Jazz UI. Once a user knows all the possible Requirement data fields (found via introspection), they can then craft the query. Remember that GraphQL **only returns the data you explicitly request**. This means that if you leave a field off your request, the return value will also omit this field.
+Note that the field names of the Requirement class will not appear the exact same as they do in the Jazz UI. Once a user knows all the possible Requirement data fields (found via introspection), they can then craft the query. Remember that GraphQL **only returns the data you explicitly request**. This means that if you leave a field off your request, the return value will also omit this field.
 
-The query below will request **all** possible fields for the “Requirement” Metatype *as it currently stands*. As these fields may change based on a different ontology, it is good practice to query "Requirement" introspectively to see if the fields have changed.
-**NOTE: there is an extra `metatypes` wrapper around this query as compared to the original query structure. Adding this layer around your Metatype queries will specify to GraphQL that you are searching on metatype and not metatype relationship.**
+The query below will request **all** possible fields for the “Requirement” Class *as it currently stands*. As these fields may change based on a different ontology, it is good practice to query "Requirement" introspectively to see if the fields have changed.
+**NOTE: there is an extra `metatypes` wrapper around this query as compared to the original query structure. Adding this layer around your Class queries will specify to GraphQL that you are searching on class (aka metatype) and not relationship.**
 
 ```
 { 
-    metatypes{ # specify that we are querying metatypes
-        Requirement { # start the query with the GraphQL name of your metatype
+    metatypes{ # specify that we are querying classes, or metatypes
+        Requirement { # start the query with the GraphQL name of your class
             id                  # represents the artifact ID found in Jazz
             name                # artifact title
             basis  
@@ -159,8 +159,8 @@ The query below will request **all** possible fields for the “Requirement” M
                 data_source_id    # id corresponding with Jazz datasource
                 original_id 
                 import_id 
-                metatype_id
-                metatype_name 
+                metatype_id     # class ID
+                metatype_name   # class name
                 created_at 
                 created_by 
                 modified_at 
@@ -180,7 +180,7 @@ There are many cases where, instead of simply listing all the instances of Requi
 
 ```
 {
-    metatypes{
+    metatypes{ // classes are known as metatypes in graphQL
         Requirement(name: {operator: "eq", value: "M21 - Total Cesium Loading"}){
             id
             name
@@ -207,11 +207,11 @@ The object portion of the query actually consists of two parts: a search operato
 
 #### Filtering on Multiple Fields
 
-There will likely be situations in which you want to filter on multiple fields within a metatype. This is also possible through GraphQL. To filter on multiple fields, simply separate the fields with whitespace like so:
+There will likely be situations in which you want to filter on multiple fields within a class. This is also possible through GraphQL. To filter on multiple fields, simply separate the fields with whitespace like so:
 
 ```
 {
-    metatypes{
+    metatypes{ // classes are known as metatypes in graphQL
         Requirement(
             id: {operator: ">" value:"200"}
             name: {operator: "like" value: "%M21%"}
@@ -229,19 +229,19 @@ This query would return all requirements whose id matches the condition "> 200" 
 
 #### Filtering on Record Information
 
-As was covered in a previous section, each metatype node will contain metadata about the node record as stored in the `_record` field:
+As was covered in a previous section, each node of this class will contain metadata about the node record as stored in the `_record` field:
 
 ```
 { 
-    metatypes{ 
+    metatypes{ // classes are known as metatypes in graphQL
         Requirement { 
             _record {   # contains metadata about the node
                 id                # DeepLynx id
                 data_source_id    # id corresponding with Jazz datasource
                 original_id 
                 import_id 
-                metatype_id
-                metatype_name 
+                metatype_id     # class ID
+                metatype_name   # class name
                 created_at 
                 created_by 
                 modified_at 
@@ -261,7 +261,7 @@ To query on a sub-property of `_record`, the syntax is as follows:
 
 ```
 {
-    metatypes{
+    metatypes{ // classes are known as metatypes in graphQL
         Requirement(
             _record: {id: {operator: ">", value:"200"}}
         ){
@@ -281,7 +281,7 @@ The main difference here is that, because `_record` is an Object, its sub-proper
 
 ```
 {
-    metatypes{
+    metatypes{ // classes are known as metatypes in graphQL
         Requirement(
             _record: {
                 id: {operator:">" value: "200"} 

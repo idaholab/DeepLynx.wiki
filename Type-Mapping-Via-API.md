@@ -94,14 +94,14 @@ In order to properly create each type mapping, we must first know the shapes of 
 ]
 ```
 
-The important thing to note here is the `id` field which is returned (right under "active" in this example). That ID represents the mapping endpoint which we can send the type mapping information to. Based on the sample payload, you should be able to identify which metatype matches up with which mapping id.
+The important thing to note here is the `id` field which is returned (right under "active" in this example). That ID represents the mapping endpoint which we can send the type mapping information to. Based on the sample payload, you should be able to identify which class matches up with which mapping id.
 
 ### Creating a node transformation
 
-Using the mapping ID returned from the results of our previous request, we can POST to this endpoint: `{{baseUrl}}containers/:container_id/import/datasources/:data_source_id/mappings/:mapping_id/transformations` with a body that specifies which metatype to map to as well as how the keys from our object will align with metatype keys. The request body should contain the following top-level fields: 
+Using the mapping ID returned from the results of our previous request, we can POST to this endpoint: `{{baseUrl}}containers/:container_id/import/datasources/:data_source_id/mappings/:mapping_id/transformations` with a body that specifies which classes to map to as well as how the keys from our object will align with class properties. The request body should contain the following top-level fields: 
 
 - `config` - json config object: this object tells DeepLynx how to handle failures when attempting to run this transformation
-  - `on_conversion_error` - string: this value can be `fail`, `fail on required` and `ignore` - dictates what DeepLynx should do if it fails to convert a value from the payload to the correct value of a metatype 
+  - `on_conversion_error` - string: this value can be `fail`, `fail on required` and `ignore` - dictates what DeepLynx should do if it fails to convert a value from the payload to the correct value of a class 
   - `on_key_extraction_error` - string: this value can be `fail`, `fail on required` and `ignore` - dictates what DeepLynx should do if it fails to extra a key from the payload
 - `type` - string: The type of record to be generated - can be `node` or `edge`
 - `root_array` - string or `null`: This field can be pointed to an array within the payload, if filled the transformation will run for each entry in the specified array of the payload
@@ -109,7 +109,7 @@ Using the mapping ID returned from the results of our previous request, we can P
 - `metatype_id` - string: This can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes?name={{metatype_name}}`
 - `keys` - list of json objects: Each of these objects should contain a `key` corresponding to the original data key, and `metatype_key_id` which can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes/:metatype_id/keys`.
   - `key` - string: The JSON property key in the payload that should be extracted
-  - `metatype_key_id` - string : The ID of a Metatype Key associated with the Metatype chosen for the transformation
+  - `metatype_key_id` - string : The ID of a Class Property (aka metatype key) associated with the Class chosen for the transformation
   - `value` - any *Optional if Key is missing* : You can always specify a constant value vs. a key to extract for the mapping
 - `unique_identifier_key` - string: This should point to the original data key which uniquely identifies each entity in your dataset.
 
@@ -153,7 +153,7 @@ Multiple transformations can be created using the same type mapping ID. The use 
 
 
 - `config` - json config object: this object tells DeepLynx how to handle failures when attempting to run this transformation
-    - `on_conversion_error` - string: this value can be `fail`, `fail on required` and `ignore` - dictates what DeepLynx should do if it fails to convert a value from the payload to the correct value of a metatype
+    - `on_conversion_error` - string: this value can be `fail`, `fail on required` and `ignore` - dictates what DeepLynx should do if it fails to convert a value from the payload to the correct value of a class
     - `on_key_extraction_error` - string: this value can be `fail`, `fail on required` and `ignore` - dictates what DeepLynx should do if it fails to extra a key from the payload
 - `type` - string: The type of record to be generated - can be `node` or `edge`
 - `root_array` - string or `null`: This field can be pointed to an array within the payload, if filled the transformation will run for each entry in the specified array of the payload
@@ -167,7 +167,7 @@ Multiple transformations can be created using the same type mapping ID. The use 
 - `destination_metatype_id` - string: This ID can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes?name={{metatype_name}}`
 - `keys` - list of json objects: Each of these objects should contain a `key` corresponding to the original data key, and `metatype_key_id` which can be found by sending a GET request to `{{baseUrl}}/containers/:container_id/metatypes/:metatype_id/keys`.
   - `key` - string: The JSON property key in the payload that should be extracted
-  - `metatype_relationship_key_id` - string : The ID of a Metatype Relationship Key associated with the Metatype Relationship chosen as part of the pairing for the transformation
+  - `metatype_relationship_key_id` - string : The ID of a Relationship Property associated with the Relationship chosen as part of the pairing for the transformation
   - `value` - any *Optional if Key is missing* : You can always specify a constant value vs. a key to extract for the mapping
 
 To create an edge mapping like this:

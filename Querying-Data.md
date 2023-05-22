@@ -54,7 +54,7 @@ Note that the follow operators are acceptable on fetching with a filter
 Here are a few examples of using the filter type for the nodes resolver. Apart from this resolver, you can pass in a `where` filter on the `incoming_edges, outgoing_edges` fields of the return from the node query. 
 ______
 ```
-// filter by metatype name/id
+// filter by class name/id - note that classes are known as metatypes in graphQL
 {
     nodes(where: {AND: [ {metatype_name: "eq name"} ]
                   OR:  [ {metatype_id: "eq id"} ] }) {

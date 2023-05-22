@@ -33,8 +33,8 @@ In order to create a timeseries data source the `config` field in your creation 
 - `attachment_parameters` - array of json objects - Below is an explanation of each part of the objects. These objects dictate to DeepLynx which nodes this timeseries data source should be connected to. These filters are run together as an AND statement, meaning that a node must satisfy all requirements in order to be attached to this data source
   - `type` - string - This field indicates the type of filter being applied. The options are listed below:
     - `data_source` - string - DataSource ID
-    - `metatype_id` - string - Metatype ID
-    - `metatype_name` - string - Metatype Name
+    - `metatype_id` - string - Class ID
+    - `metatype_name` - string - Class Name
     - `original_id` - string - Node's original data id
     - `id` - string - Node's DeepLynx ID
     - `property` - string - A specific property on the Node - must additionally supply the `key` parameter dictating the name of the property to run the filter against

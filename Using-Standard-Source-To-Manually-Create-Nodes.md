@@ -9,7 +9,7 @@ To insert data there is a need to fill out a body like below which creates a nod
     "container_id": "previous created container's id",
     "original_data_id": "fk_01", // optional
     "data_source_id": "previously created Data Source ID",
-    "metatype_id": "Sensor Metatype ID",
+    "metatype_id": "Sensor Class ID",
     "properties": {}
 }
 ```
@@ -26,7 +26,7 @@ In order to do so there are a few steps:
 
 ![image](uploads/d9ccaf95b62421df58fc67720c4c225b/image.png)
 
-4. Metatype ID is how it will be mapped into the ontology. In this case I want a ElectricalMeter item. You can find the Metatype ID by navigating to Ontology -> Metatypes and searching for your desired Metatype. You can then copy the ID from the table for said Metatype. 
+4. Class ID (aka metatype_id) is how it will be mapped into the ontology. In this case I want a ElectricalMeter item. You can find the Class ID by navigating to Ontology -> Classes and searching for your desired Class. You can then copy the ID from the table for said Class. 
 
 ![image](uploads/c3c708340859d319630441eb9881e9df/image.png)
 

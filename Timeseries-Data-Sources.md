@@ -82,7 +82,7 @@ Timeseries data and storage is useful in and of itself, but where it this system
 
 This table allows you to add filters to indicate to DeepLynx what nodes should be matched up to this data source. You may have multiple filters, but they will be applied using AND - not OR (support for specifying complex conditions will eventually be added).
 
-Here is an example showing that our new data source should be associated with every node from a specific data source and matching a specific Metatype.
+Here is an example showing that our new data source should be associated with every node from a specific data source and matching a specific Class.
 
 ![image](https://user-images.githubusercontent.com/115493430/229586647-5166e32a-177a-4a53-bd1e-d4f04e8453f2.png)
 
@@ -292,7 +292,7 @@ You may use the `_record: { limit: n }` filter to limit the number of results th
 
 ```
 {
-    metatypes{
+    metatypes{ // classes are known as metatypes in GraphQL
         Requirement(
             _record: {
                 limit: 10

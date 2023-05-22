@@ -6,7 +6,7 @@ An edge is what relates two nodes together. In this Wiki page our goal will be r
 
 In this example there is not.
 
-The ontology itself can be modified in [Protege](https://protege.stanford.edu/), in this case updating DIAMOND, or a metatype relationship can be established in DeepLynx. In this case, the assumption will be that DeepLynx is the path we will take.
+The ontology itself can be modified in [Protege](https://protege.stanford.edu/), in this case updating DIAMOND, or a relationship can be established in DeepLynx. In this case, the assumption will be that DeepLynx is the path we will take.
 
 2. Second is to create a relationship type.
 
@@ -17,7 +17,7 @@ The ontology itself can be modified in [Protege](https://protege.stanford.edu/),
 ![image](uploads/8b9baca88e6dd69bec8a13d63cba8734/image.png)
 
 
-3. Third is relating that relation type to two metatypes
+3. Third is relating that relation type to two classes
 
 
 ![image](uploads/3fd959b47cd48bdd6f48509e0d9b315f/image.png)'

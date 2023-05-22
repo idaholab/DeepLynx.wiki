@@ -24,9 +24,9 @@ Upon navigating to the new Ontology Versioning section of Deep Lynx you should b
 
 The Ontology Versioning section consists of two main parts, a list of ontology versions and a list of changelists. Each section allows you to perform certain actions on a changelist or ontology version - if you are authorized to do so. Because explaining each section requires you to know exactly what a changelist and ontology version are, we will now provide definitions for each.
 
-**Ontology Version:** An ontology version is a collection of Metatypes and their keys, Metatype Relationships and their keys, and the relationships between them. Users are unable to edit an existing ontology version.
+**Ontology Version:** An ontology version is a collection of Classes and their properties, Relationship Types and their properties, and the relationships between classes. Users are unable to edit an existing ontology version.
 
-**Changelist:** A changelist is also a collection of Metatypes and their keys, Metatype Relationships and their keys, and the relationships between them. However, a changelist represents an ontology version that has not yet been approved or applied. Users are free to make any changes they see fit to a changelist prior to sending it out for approval.
+**Changelist:** A changelist is also a collection of Classes and their properties, Relationship Types and their properties, and the relationships between classes. However, a changelist represents an ontology version that has not yet been approved or applied. Users are free to make any changes they see fit to a changelist prior to sending it out for approval.
 
 ### Ontology Versions Section
 The Ontology Versions section consists of a simple list of the current and previously published ontology versions. This page allows users to see all versions immediately, or quickly start the rollback process. 
