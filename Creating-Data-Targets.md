@@ -7,7 +7,7 @@
 
 ## Usage
 Data Targets are used when a query result needs to be sent to an external endpoint on a regular interval.  
-To create a DataTarget the user specifies the query they want to use, their target endpoint and the interval and Deep Lynx will automatically run the configuration at the interval set.  
+To create a DataTarget the user specifies the query they want to use, their target endpoint and the interval and DeepLynx will automatically run the configuration at the interval set.  
 ** Currently this can only be done my manually by configuring the body of an http post request **  
 (future implementations will have an option for pushing to queue on interval or on button click)
 

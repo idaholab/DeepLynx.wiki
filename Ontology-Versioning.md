@@ -1,10 +1,10 @@
-# Ontology Versioning in Deep Lynx
+# Ontology Versioning in DeepLynx
 ## A History
-Deep Lynx is unique in its ability to store data in graph-like format and under a user-defined ontology. Data has been versioned in Deep Lynx since roughly version 0.0.5. Data ingested from sources have their changes tracked and theoretically a user could see what the data looked like at any given point in time. 
+DeepLynx is unique in its ability to store data in graph-like format and under a user-defined ontology. Data has been versioned in DeepLynx since roughly version 0.0.5. Data ingested from sources have their changes tracked and theoretically a user could see what the data looked like at any given point in time. 
 
 However, while data was versioned the ontology it was stored under was not. This led to problems when users might have edited the ontology - removing or requiring new fields for example. These changes would not be tracked and if a user accessed data stored under an old version of a class, they might see deprecated properties, or be lacking required data. There was no way to reprocess data that had come in to fit the new ontology and the type mapping process had to be manually updated to handle changes.
 
-To solve these problems and give users confidence in the accuracy of stored data, versioning was introduced to ontologies stored in Deep Lynx. Now when users query data they will always see the class and properties the way they existed when that data was stored. Changes to the ontology are now tracked and managed- and final approval of changes prior to application now falls to the container administrators, not all users. 
+To solve these problems and give users confidence in the accuracy of stored data, versioning was introduced to ontologies stored in DeepLynx. Now when users query data they will always see the class and properties the way they existed when that data was stored. Changes to the ontology are now tracked and managed- and final approval of changes prior to application now falls to the container administrators, not all users. 
 
 This document instructs as to the mechanics behind ontology versioning and how one would use the versioning systems via the included administration web application. 
 
@@ -19,7 +19,7 @@ You will also see a new entry on your menu bar to the left. Under Ontology you w
  ![image](uploads/350ef0aeca3cafb02ec8d504b6aee25d/image.png)
 
 ## Ontology Version Management and Changelists
-Upon navigating to the new Ontology Versioning section of Deep Lynx you should be greeted by the following screen.
+Upon navigating to the new Ontology Versioning section of DeepLynx you should be greeted by the following screen.
  ![image](uploads/9e73c8408ca37e7553c0db4184411f6e/image.png)
 
 The Ontology Versioning section consists of two main parts, a list of ontology versions and a list of changelists. Each section allows you to perform certain actions on a changelist or ontology version - if you are authorized to do so. Because explaining each section requires you to know exactly what a changelist and ontology version are, we will now provide definitions for each.
@@ -37,7 +37,7 @@ The rollback process for an ontology version is rather simple. Users find the on
 ![image](uploads/a71f11c5976c8f776f1a6faa0f6812cc/image.png)
  
 Keep in mind that this does not immediately rollback the ontology, rather this creates a changelist that would restore the current ontology version (no matter what it is) to the selected version. This changelist must still go through the same process of approval as all other changelists.
-**Note**: Users can browse the actual items in an ontology version by selecting it from the ontology version bar above each of the ontology management portions of Deep Lynx. This is explained above and a screenshot has been provided.
+**Note**: Users can browse the actual items in an ontology version by selecting it from the ontology version bar above each of the ontology management portions of DeepLynx. This is explained above and a screenshot has been provided.
 
 ### Changelists Section
 The Changelists section is more complicated than the Ontology Versions and contains more potential actions to be completed. For the following explanations, please refer to this screenshot of a single entry in the changelist table.
@@ -62,4 +62,4 @@ Once your changelist has been generated and you’ve selected it, you shouldn’
  
 
 ## Conclusion
-As of version 0.2.0 Deep Lynx will have Ontology Versioning as a possible feature for all new and previously created containers. This will allow users to more easily manage their ontology and maintain a historical record of changes without affecting the data that has been stored previously or will be stored in the future. 
+As of version 0.2.0 DeepLynx will have Ontology Versioning as a possible feature for all new and previously created containers. This will allow users to more easily manage their ontology and maintain a historical record of changes without affecting the data that has been stored previously or will be stored in the future. 

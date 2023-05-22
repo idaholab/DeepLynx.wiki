@@ -1,9 +1,9 @@
-The first step in running the administration web app is to create a Deep Lynx Application. Instructions for that are found [here](DeepLynx-Enabled-OAuth-Application). 
+The first step in running the administration web app is to create a DeepLynx Application. Instructions for that are found [here](DeepLynx-Enabled-OAuth-Application). 
 
 ## Setting up the UI
 1. If running in an IDE, create a new terminal as the Administration Web App is a separate app from the DeepLynx repository.
 
-2. Navigate to Admin Web App inside the main Deep Lynx repository.
+2. Navigate to Admin Web App inside the main DeepLynx repository.
 
 3. Rename the `.env-sample` file to `.env`.
 
@@ -14,10 +14,10 @@ The first step in running the administration web app is to create a Deep Lynx Ap
 
 | | |
 |-------| ------|
-|`VUE_APP_DEEP_LYNX_API_URL`| this is the URL for the Deep Lynx api itself, defaults to `http://localhost:8090` |
-| `VUE_APP_DEEP_LYNX_API_AUTH_METHOD` | either `token` or `basic`. If `basic`, include the additional parameters listed below this variable in the `.env-sample` file. **Note:** The admin UI DOES NOT FUNCTION without authentication being present on Deep Lynx.|
+|`VUE_APP_DEEP_LYNX_API_URL`| this is the URL for the DeepLynx api itself, defaults to `http://localhost:8090` |
+| `VUE_APP_DEEP_LYNX_API_AUTH_METHOD` | either `token` or `basic`. If `basic`, include the additional parameters listed below this variable in the `.env-sample` file. **Note:** The admin UI DOES NOT FUNCTION without authentication being present on DeepLynx.|
 |`VUE_APP_APP_URL` | the url of the UI application, defaults to `http://localhost:8080`|
-|`VUE_APP_DEEP_LYNX_APP_ID`| the application ID you received when registering the UI with your instance of Deep Lynx |
+|`VUE_APP_DEEP_LYNX_APP_ID`| the application ID you received when registering the UI with your instance of DeepLynx |
 
 
 6. Run `npm install` in the /Deep-Lynx/AdminWebApp directory

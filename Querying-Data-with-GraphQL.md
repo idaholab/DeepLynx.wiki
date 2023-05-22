@@ -1,6 +1,6 @@
 # Using GraphQL to query DeepLynx
 
-Deep Lynx ships with the ability to query data that you have ingested in previous steps. This capability is still actively under construction, so if you don't see a needed feature in this write up please reach out to the development team to discuss its absence and whether the feature could be something you add. 
+DeepLynx ships with the ability to query data that you have ingested in previous steps. This capability is still actively under construction, so if you don't see a needed feature in this write up please reach out to the development team to discuss its absence and whether the feature could be something you add. 
 
  
 
@@ -13,7 +13,7 @@ This guide assumes basic knowledge of querying using GraphQL. You can find a goo
 
  
 
-In GraphQL, schema is generally defined prior to running the application. The schema determines what kinds of queries can be made, how they're structured, and what functions they access in the program to populate the users results. The first iteration of this functionality followed this pattern, but we found the system to be unwieldy and hard to understand. Instead, Deep Lynx dynamically generates a schema each time you interact with the GraphQL endpoint for a given container. When you first start up an instance of DeepLynx, the first GraphQL query sent may take a few seconds due to this schema generation. However, after the first query the schema generation is cached for much faster response times.
+In GraphQL, schema is generally defined prior to running the application. The schema determines what kinds of queries can be made, how they're structured, and what functions they access in the program to populate the users results. The first iteration of this functionality followed this pattern, but we found the system to be unwieldy and hard to understand. Instead, DeepLynx dynamically generates a schema each time you interact with the GraphQL endpoint for a given container. When you first start up an instance of DeepLynx, the first GraphQL query sent may take a few seconds due to this schema generation. However, after the first query the schema generation is cached for much faster response times.
 
  
 
@@ -193,7 +193,7 @@ The query below will request **all** possible fields for the “Requirement” C
             id     # match those returned from the introspective query 
             name
             _record { # special object with metadata about the node
-                id    # itself, such as its Deep Lynx id, etc 
+                id    # itself, such as its DeepLynx id, etc 
                 data_source_id 
                 original_id 
                 import_id 
@@ -273,7 +273,7 @@ As was covered in a previous section, each node of a certain class will contain 
     metatypes{ // classes are known as metatypes in graphQL
         Requirement { 
             _record { # contains metadata about the node
-                id    # itself, such as its Deep Lynx id, etc 
+                id    # itself, such as its DeepLynx id, etc 
                 data_source_id 
                 original_id 
                 import_id 

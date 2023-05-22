@@ -148,7 +148,7 @@ When requesting that your query returns a node's incoming or outgoing edges you 
 
 
 #### Fetching files and files with filter
-Here are a few other examples, this time we're querying the file storage system of Deep Lynx, not the graph system. The change is subtle.
+Here are a few other examples, this time we're querying the file storage system of DeepLynx, not the graph system. The change is subtle.
 
 
 ______

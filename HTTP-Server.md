@@ -1,4 +1,4 @@
-The Deep Lynx HTTP Server provides users with front-facing API routes and middleware in order to perform various tasks as they pertain to the data warehouse. Everything related to the HTTP server can be found in `src->http_server`. The sections below describe the code resources available within the HTTP server.
+The DeepLynx HTTP Server provides users with front-facing API routes and middleware in order to perform various tasks as they pertain to the data warehouse. Everything related to the HTTP server can be found in `src->http_server`. The sections below describe the code resources available within the HTTP server.
 
 ## `assets` and `views`
 These sub-folders are used to build the UI for the frontend user's interactions with the server

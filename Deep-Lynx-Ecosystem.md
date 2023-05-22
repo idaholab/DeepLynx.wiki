@@ -1,4 +1,4 @@
-Here are a couple of simple diagrams representing the basic Deep Lynx ecosystem.
+Here are a couple of simple diagrams representing the basic DeepLynx ecosystem.
 
 ![ecosystem_diagram](uploads/850b3fe2b6ed0b9fbe1da7f6293db139/ecosystem_diagram.png)
 

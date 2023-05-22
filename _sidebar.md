@@ -6,7 +6,7 @@ Sections marked with ! are in progress.
 ### Building DeepLynx
 #### DeepLynx Overview
  * [How Data Warehouses Work](How-Data-Warehouses-Work)
- * [Deep Lynx Ecosystem](Deep-Lynx-Ecosystem)
+ * [DeepLynx Ecosystem](Deep-Lynx-Ecosystem)
 
 #### Getting Started
  * [Installing and Running DeepLynx](Installing-and-Running-Deep-Lynx)

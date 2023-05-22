@@ -40,7 +40,7 @@ In order to get DeepLynx set up in a local environment for development and testi
      - Run `npm run docker:postgres:run` to run the created docker image (For Mac users, there is an alternative command `npm run mac:docker:postgres:run`).  
 8. Run `npm run migrate` to create the database and schema within a PostgreSQL database configured in the `.env` file.  
 ![image](uploads/0689b5b57871b80c9480ad6f4177c34a/image.png)
-9. A private key file is required to start Deep Lynx. This file is used for various processes related to user management, data export, etc. A key file can be created by simply using the [OpenSSL](https://www.openssl.org/) library. A command such as `openssl genrsa -out private-key.key 2048` will create a private key that will be safely ignored by the `.gitignore`. After the private key file is created, please provide the path to it with the `ENCRYPTION_KEY_PATH` environment variable.  
+9. A private key file is required to start DeepLynx. This file is used for various processes related to user management, data export, etc. A key file can be created by simply using the [OpenSSL](https://www.openssl.org/) library. A command such as `openssl genrsa -out private-key.key 2048` will create a private key that will be safely ignored by the `.gitignore`. After the private key file is created, please provide the path to it with the `ENCRYPTION_KEY_PATH` environment variable.  
 10. Run `npm run watch` or `npm run start` to start the application. See the `readme` for additional details and available commands.  
 ![image](uploads/c04ddc5cfea2b77ffe47287d8c213700/image.png)
 
@@ -64,11 +64,11 @@ In order to get DeepLynx set up in a local environment for development and testi
 * When using the Dockerfile you must insure you update the environment variables inside the Dockerfile itself with the proper values.
 
 ### Verifying DeepLynx is working correctly
-Here are a few simple ways you can verify that your installation of Deep Lynx is working correctly. 
+Here are a few simple ways you can verify that your installation of DeepLynx is working correctly. 
 
 * Tools like [Postman](https://www.postman.com/) can be used for verifying HTTP response/requests and [TablePlus](https://tableplus.com/) or [PgAdmin](https://www.pgadmin.org/) can be used when verifying database structure or values.
 
-* Send a simple GET request to your DeepLynx instance's health check endpoint. This is located at `{host}/health` and should return a 200 OK HTTP status response if DeepLynx is up and running correctly. (You can find where Deep Lynx is exposing it's HTTP server by checking the `ROOT_ADDRESS` and `SERVER_PORT` environment variables - by default it should be `localhost:8090`). 
+* Send a simple GET request to your DeepLynx instance's health check endpoint. This is located at `{host}/health` and should return a 200 OK HTTP status response if DeepLynx is up and running correctly. (You can find where DeepLynx is exposing it's HTTP server by checking the `ROOT_ADDRESS` and `SERVER_PORT` environment variables - by default it should be `localhost:8090`). 
 ![image](uploads/99f70f0a7a69c5c1819cc4673ffc6159/image.png)
 
 
