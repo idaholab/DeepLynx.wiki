@@ -5,7 +5,7 @@ If each of the following numbered steps are completed, then DeepLynx will be ins
 
 2. Clone the DeepLynx [repository](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/tree/master).
 
-3. Change directories with `cd ../deeplynx-timeseries` and run `npm install` and then `npm run build` - this preps deeplynx-timeseries rust module for installation.
+3. Change directories with `cd ./NodeLibraries/deeplynx-timeseries` and run `npm install` and then `npm run build` - this preps deeplynx-timeseries rust module for installation.
 
 4. Return to the root DeepLynx directory with `cd ../../` and run `npm upgrade && npm ci`.
 
