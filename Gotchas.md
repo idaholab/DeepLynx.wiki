@@ -27,3 +27,11 @@ SMTP_CLIENT_SECRET=
 SMTP_REFRESH_TOKEN=
 SMTP_ACCESS_TOKEN=
 ```
+
+* If you are on some sort of encrypted network, you may encounter an error similar to the following when attempting to set up any rust libraries: `warning: spurious network error... SSL connect error... The revocation function was unable to check revocation for the certificate.` This can be solved by navigating to your `.cargo/config.toml` file and adding the following lines:
+
+```
+# in .cargo/config.toml
+[http]
+check-revoke = false
+```
