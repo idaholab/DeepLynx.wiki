@@ -1,11 +1,20 @@
 If each of the following numbered steps are completed, then DeepLynx will be installed correctly. Common installation gotchas are discussed [here](Gotchas.md). Installation can be verified [here](Verifying-Installation.md).
 
+#### Installation Requirements
+The following tools are required in order to successfully install DeepLynx.
+
+-   node.js 16.x, 17.x, 18.x, 19.x (untested)
+-   Typescript ^4.x.x
+-   npm ^6.x (comes pre-installed with node.js)
+-   Rust ^1.*.* (set to default stable)
+-   Docker ^18.x - _optional_ - for ease of use in development (see step 7a)
+
 ### **Steps**  
 1. NodeJS must be installed. You can find the download for your platform here: https://nodejs.org/en/download/ **note** - Newer versions of Node may be incompatible with some of the following commands. The most recent version tested that works fully is 16.13.0 - the latest LTS version.  
 
 2. Clone the DeepLynx [repository](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/tree/master).
 
-3. Change directories with `cd ./NodeLibraries/deeplynx-timeseries` and run `npm install` and then `npm run build` - this preps deeplynx-timeseries rust module for installation.
+3. Run `npm run timeseries-setup`. This command will prepare the deeplynx-timeseries library to be used as one of DeepLynx's dependencies.
 
 4. Return to the root DeepLynx directory with `cd ../../` and run `npm upgrade && npm ci`.
 
