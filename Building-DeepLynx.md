@@ -1,4 +1,4 @@
-If each of the following numbered steps are completed, then DeepLynx will be installed correctly. Common installation gotchas are discussed [here](Gotchas.md). Installation can be verified [here](Verifying-Installation.md).
+If each of the following numbered steps are completed, then DeepLynx will be installed correctly. Common installation gotchas are discussed [here](Gotchas). Installation can be verified [here](Verifying-Installation).
 
 #### Installation Requirements
 The following tools are required in order to successfully install DeepLynx.
