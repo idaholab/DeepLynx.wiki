@@ -10,17 +10,17 @@ This document instructs as to the mechanics behind ontology versioning and how o
 
 ## Accessing Ontology Versioning
 The first step to working with versioned ontologies is to ensure that versioning is enabled for your container. This can be done either at container creation, or via the Container Settings area of the admin web application. See the screenshot below for the exact location (though this may change as the application evolves and this document does not).
- ![image](uploads/022fca54e3334b31af7cd923e8a72399/image.png)
+ ![image](uploads/image-updates/Ontology-Versioning/ov1.png)
 
 Once versioning is enabled you will see a few changes. The first is the introduction of a new toolbar above each of the ontology management screens.  This toolbar allows users to toggle between “View Mode” and “Edit Mode” which will be discussed later. This also allows users to browse parts of the ontology from previous versions by selecting which previous version of the ontology they’d like to see on the far right. You’ll also notice that the icons next to entries have all changed to an eye – indicating users can only view the data in the current mode, not edit it.
- ![image](uploads/0b68a66c43c5a41a6044fa497962033e/image.png)
+ ![image](uploads/image-updates/Ontology-Versioning/ov2.png)
 
 You will also see a new entry on your menu bar to the left. Under Ontology you will find a new section titled “Ontology Versioning” or something similar. The next section deals with the page that you will navigate to upon clicking this menu item.
- ![image](uploads/350ef0aeca3cafb02ec8d504b6aee25d/image.png)
+ ![image](uploads/image-updates/Ontology-Versioning/ov3.png)
 
 ## Ontology Version Management and Changelists
 Upon navigating to the new Ontology Versioning section of DeepLynx you should be greeted by the following screen.
- ![image](uploads/9e73c8408ca37e7553c0db4184411f6e/image.png)
+ ![image](uploads/image-updates/Ontology-Versioning/ov4.png)
 
 The Ontology Versioning section consists of two main parts, a list of ontology versions and a list of changelists. Each section allows you to perform certain actions on a changelist or ontology version - if you are authorized to do so. Because explaining each section requires you to know exactly what a changelist and ontology version are, we will now provide definitions for each.
 
@@ -41,7 +41,7 @@ Keep in mind that this does not immediately rollback the ontology, rather this c
 
 ### Changelists Section
 The Changelists section is more complicated than the Ontology Versions and contains more potential actions to be completed. For the following explanations, please refer to this screenshot of a single entry in the changelist table.
- ![image](uploads/18c3d93c86717195c3388622659fa2c3/image.png)
+ ![image](uploads/image-updates/Ontology-Versioning/ov5.png)
 
 **Note**: Unless you are a container administrator, you will only ever see and be able to edit changelists you have created. You will also be unable to approve or reject your own changelist once you’ve sent it to the container administrator for approval. You will, however, be able to apply your changelist once it has been approved.
 
@@ -52,7 +52,7 @@ The actions list should be self-explanatory, but if you hover over an icon a hel
 
 ## Editing a Changelist
 Once you’ve decided to make changes to the existing ontology you must first select the current ontology and switch to “Edit Mode” using the ontology versioning toolbar on any of the ontology management pages.
- ![image](uploads/446ec58a85a36180710cabc7779d07b6/image.png)
+ ![image](uploads/image-updates/Ontology-Versioning/ov6.png)
 
 Once you’ve entered Edit Mode you will need to create a new Changelist. You do that by clicking the plus symbol next to the Active Changelist list. This will generate a changelist based on the current ontology. 
 

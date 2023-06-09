@@ -41,17 +41,17 @@ object. Using the most recent example above, you could create a new timeseries d
 
 Navigate first to the Data Sources page.
 
-![image](uploads/de6908868641bae71c5d25f16265e52f/image.png)
+![image](uploads/image-updates/Timeseries-Quick-Start-Guide/tq1.png)
 
 Click the "Timeseries Data Sources" tab and select "New Data Source". You should see the following dialog pop up.
 
-![img_2.png](uploads/timeseries%20article/img_2.png)
+![img_2.png](uploads/image-updates/Timeseries-Quick-Start-Guide/tq3.png)
 
 Select "Timeseries" as the data source type. Selecting this options will present you with the following screen. Don't let
 this overwhelm you, we will walk you through the whole process. You should see two distinct sections: Table Design and
 Node Attachment Parameters. We will explain both in detail.
 
-![image](uploads/4ed268a54e8250c14746dae8567628b2/image.png)
+![image](uploads/image-updates/Timeseries-Quick-Start-Guide/tq2.png)
 
 #### Table Design
 
@@ -68,7 +68,7 @@ Let's begin with the first column, "time". Clicking "Add Column" will result in 
 first column, the data type defaults to "date". This is because for your primary key (or primary timestamp), you can 
 only have a date or a time index.
 
-![img_6.png](uploads/timeseries%20article/img_6.png)
+![img_6.png](uploads/image-updates/Timeseries-Quick-Start-Guide/tq4.png)
 
 In our case, however, we want to use a number as our primary key. When you select a non-timestamp to serve as the primary 
 key in your table you must tell the program how it should decide to partition and chunk your data. For example, if the 
@@ -85,7 +85,7 @@ your JSON file. In our case, "time" is our SQL column name and Time is our CSV p
 changed later to account for similar data structures with different headers being imported into our data source, but
 column name will be set in stone once the source is created.
 
-![img_8.png](uploads/timeseries%20article/img_8.png)
+![img_8.png](uploads/image-updates/Timeseries-Quick-Start-Guide/tq5.png)
 
 Next, let's add the "start time" column and talk a bit about unique columns and timestamp formatting. Click the "add column"
 button. You can see from the screenshot below that, when you include a date column in your timeseries source, you need to
@@ -108,13 +108,13 @@ times in our data. This also makes it so that in future imports we don't need to
 but can instead re-use the time index but with different start times if we so choose, without potentially corrupting our
 data.
 
-![img_9.png](uploads/timeseries%20article/img_9.png)
+![img_9.png](uploads/image-updates/Timeseries-Quick-Start-Guide/tq7.png)
 
 We can also add the sensor and value columns as we see below. Note that "Sensor" is also marked unique so it can be used
 as part of our composite primary key to determine unique data records. Below is a screenshot of what the final "Table
 Design" section should look like.
 
-![image](https://user-images.githubusercontent.com/11288390/231221230-fd5cc044-772a-4fe1-8f76-4f32687ebeb3.png)
+![image](uploads/image-updates/Timeseries-Quick-Start-Guide/tq8.png)
 
 #### Attachment Parameters
 
@@ -130,7 +130,7 @@ eventually be added).
 Here is an example showing that our new data source should be associated with every node from a specific data source and
 matching a specific Class.
 
-![image](https://user-images.githubusercontent.com/115493430/229587082-c9f644c5-422c-4dec-a0ea-7218260b8bbc.png)
+![image](uploads/image-updates/Timeseries-Quick-Start-Guide/tq6.png)
 
 **Note:** Unlike the table design, you can edit these conditions at any point in time. The associations will then be
 updated automatically.
@@ -165,7 +165,10 @@ Data Sources" tab and click the eye icon on the row that has your desired data s
 all link to the same data source, whereas on the data sources page, each icon links to a separate data source, as seen in the
 screenshot below.
 
-<img width="1394" alt="Pasted Graphic 3" src="https://user-images.githubusercontent.com/115493430/230930356-50c64379-5e12-41d0-b257-6c1886afab45.png">
+<!-- <img width="1394" alt="Pasted Graphic 3" src="https://user-images.githubusercontent.com/115493430/230930356-50c64379-5e12-41d0-b257-6c1886afab45.png"> -->
+![image](uploads/image-updates/Timeseries-Quick-Start-Guide/tq10.png)
+
+
 
 ## Downloading Timeseries Data
 

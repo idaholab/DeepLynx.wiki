@@ -50,7 +50,7 @@ In order to demonstrate how this might be accomplished, below you will find an e
 ![img.png](uploads/timeseriestabledesign.png)
 
 ### Node Attachment Filters
-![img.png](uploads/timeseriesattachment.png)
+![img.png](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds10.png)
 
 ### Raw JSON Payload
 ```json
