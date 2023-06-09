@@ -8,6 +8,7 @@ Here are a few simple ways you can verify that your installation of DeepLynx is 
 
 
 * Navigate to your DeepLynx's login page (default is http://localhost:8090/oauth). If you had your environment variables instruct DeepLynx to create a default User, attempt to login with said User. The default email address and password are "admin@admin.com" and "admin".
-![image](uploads/14abd340c5c40c335b37ebdcdce2f83e/image.png)
+![image](uploads/image-updates/Universal/image1.png)
 
-* If you're using the bundled admin web gui navigate to `{{your base url}}` - you should see  the following screen ![image](uploads/6c041e1cf53ee7c7be9c610c30de878e/image.png)
+* If you're using the bundled admin web gui navigate to `{{your base url}}` - you should see  the following screen 
+![image](uploads/image-updates/Universal/image2.png)
