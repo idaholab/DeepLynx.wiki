@@ -3,18 +3,18 @@ A user may generate as many API Key/Secret pairs as they choose. These Key/Secre
 ## Generating API Key/Secret pairs
 ### Method 1
 1. Navigate to DeepLynx (default is `localhost:8090` if running locally).
-2. Select or create a new container - ![image](uploads/297c77485354794e8920df82118da3da/image.png)
-3. Once you've logged in and selected a container you should see an entry on the sidebar titled "Access Management" ![image](uploads/77499ce01fc183297e2320fd5e7920f4/image.png)
+2. Select or create a new container - ![image](uploads/image-updates/Generating-and-Using-API-Keys-Token/api1.png)
+3. Once you've logged in and selected a container you should see an entry on the sidebar titled "Access Management" ![image](uploads/image-updates/Generating-and-Using-API-Keys-Token/api2.png)
 4. Select "API Keys"
-5. In the upper-right hand corner click "Generate API Key" - ![image](uploads/0468e20a50db0f00eaddee9f1329d35b/image.png)
+5. In the upper-right hand corner click "Generate API Key" - ![image](uploads/image-updates/Generating-and-Using-API-Keys-Token/api3.png)
 
 
 ### Method 2
 1. Login to DeepLynx (go to `{yourDeepLynxUrl}/oauth` in your browser) and navigate to the Profile page (should be the page you see on login)
 2. Push the "Create New Key/Pair" button (**Note: these are currently different than application pairs**)
-![image](uploads/980ff47a5fb6db8b86838a90db0d00dd/image.png)
+![image](uploads/image-updates/Generating-and-Using-API-Keys-Token/api4.png)
 3. User is then redirected back to the profile page - if key/secret pair creation is successful a banner will appear on top with the new key and secret pair. WRITE THEM DOWN as this will be the only time you will see a key/secret pair's secret.
-![image](uploads/7c5171911659d8fc9d5d58dbdcd11392/image.png)
+![image](uploads/image-updates/Generating-and-Using-API-Keys-Token/api5.jpg)
 
 ## Using an API Key/Secret pair
 Now that you have a valid key/secret pair you can request an access token.
