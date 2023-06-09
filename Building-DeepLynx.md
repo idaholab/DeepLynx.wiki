@@ -15,6 +15,13 @@ The following tools are required in order to successfully install DeepLynx.
 2. Clone the DeepLynx [repository](https://gitlab.software.inl.gov/b650/Deep-Lynx/-/tree/master).
 
 3. Run `npm run timeseries-setup`. This command will prepare the deeplynx-timeseries library to be used as one of DeepLynx's dependencies.
+* NOTE: If you are on some sort of encrypted network, you may encounter an error similar to the following when attempting to set up any rust libraries: `warning: spurious network error... SSL connect error... The revocation function was unable to check revocation for the certificate.` This can be solved by navigating to your root cargo config file (`~/.cargo/config.toml`) file and adding the following lines. If you do not have an existing config.toml file at your root `.cargo` directory, you will need to make one:
+
+```
+# in ~/.cargo/config.toml
+[http]
+check-revoke = false
+```
 
 4. Return to the root DeepLynx directory with `cd ../../` and run `npm upgrade && npm ci`.
 
