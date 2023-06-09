@@ -23,11 +23,11 @@ The following tools are required in order to successfully install DeepLynx.
 check-revoke = false
 ```
 
-4. Return to the root DeepLynx directory with `cd ../../` and run `npm upgrade && npm ci`.
+4. Run `npm upgrade && npm ci` to set up all the node library dependencies.
 
 5. Copy and rename `.env-sample` to `.env`.
 
-6. Update `.env` file. See the `readme` or comments in the file itself for details. 
+6. Update `.env` file. See the `readme` or comments in the file itself for details. The main setting people usually change is setting `TIMESCALE_ENABLED=true` if they plan on ever working with timeseries data.
 
 7. To build the database using docker, follow step **a**. To use a dedicated PostgreSQL database, follow step **b**. Then continue to step 8.   
 
