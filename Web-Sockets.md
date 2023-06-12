@@ -96,7 +96,9 @@ Though the error is not super specific, the closing of the socket gives the user
 
 Timeseries data sources are very similar to standard sources, with the key difference that **timeseries sources expect specific payload keys.** For example, let's say I've created a timeseries datasource with the following columns:
 
-![Pasted_Graphic_2](uploads/9097e8ca1df1291fd91141605fbe129a/Pasted_Graphic_2.png)
+<!-- ![Pasted_Graphic_2](uploads/9097e8ca1df1291fd91141605fbe129a/Pasted_Graphic_2.png) Dark Version -->
+![Pasted_Graphic_2](uploads/image-updates//Web-Sockets/ws1.png)
+
 
 This datasource will only accept records containing at least one of the property names found in this table, where `timestamp` (used as the primary key) is not null. However, instead of sending errors upon receiving data that doesn't fit the table structure, the timeseries datasource will simply acknowledge the receipt of the data without inserting it into the database. Malformed data will still throw an error just like with a standard datasource.
 

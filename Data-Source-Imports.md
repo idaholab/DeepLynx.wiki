@@ -18,6 +18,6 @@ As long as your payload is considered valid and DeepLynx can work with it, you w
 ### Via the GUI
 
 1. Navigate to Data -> Import Data.
-2. Select your Data Source from the Dropdown![image](uploads/c5e25d569213de7df3612cb7d37debda/image.png)
-3. As long as it's enabled, you should see a button for uploading data ![image](uploads/dd5ebc06ae96d073536323d300b9e928/image.png)
-4. Follow the form and upload your csv, json or xml file.![image](uploads/e4345e0d8e70829d942124bc14105575/image.png)
+2. Select your Data Source from the Dropdown![image](uploads/image-updates//Data-Source-Imports/dsi1.png)
+3. As long as it's enabled, you should see a button for uploading data ![image](uploads/image-updates/Data-Source-Imports/dsi2.png)
+4. Follow the form and upload your csv, json or xml file. ![image](uploads/image-updates/Data-Source-Imports/dsi3.png)

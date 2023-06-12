@@ -25,6 +25,6 @@ The first step in running the administration web app is to create a DeepLynx App
 7. Either build with `npm run build` and manually open the resulting file or use the built-in web server by using `npm run serve` in the /Deep-Lynx/AdminWebApp directory
 
 8. Verify correct setup and deployment by going to `{{your_app_url}}` (defaults to `localhost:8080`). If everything was set up correctly, you will see this screen:
-![image](uploads/50390c2e2e0bcc21cb1eb7181f6b38a4/image.png)
+![image](uploads/image-updates/Universal/image3.png)
 
 9. Click "Authorize Access" and you should see the container selection screen that you would normally see on the 8090 port.

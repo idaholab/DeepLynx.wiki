@@ -11,19 +11,20 @@ The ontology itself can be modified in [Protege](https://protege.stanford.edu/),
 2. Second is to create a relationship type.
 
 
-![image](uploads/383a1d9ee659ca5d531604f92fedca87/image.png)
+![image](uploads/image-updates//Creating-an-Edge/ce1.jpg)
 
 
-![image](uploads/8b9baca88e6dd69bec8a13d63cba8734/image.png)
+![image](uploads/image-updates/Creating-an-Edge/ce2.png)
 
 
 3. Third is relating that relation type to two classes
 
 
-![image](uploads/3fd959b47cd48bdd6f48509e0d9b315f/image.png)'
+![image](uploads/image-updates/Creating-an-Edge/ce3.jpg)
 
 
-![image](uploads/1bb215b41070bf19e2556eb955839576/image.png)
+![image](uploads/image-updates/Creating-an-Edge/ce4.png)
+![image](uploads/image-updates/Creating-an-Edge/ce5.png)
 
 4. Now we create the edge between one of our Electric Meter nodes and one of our MeasurementEntry nodes
 

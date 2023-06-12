@@ -20,19 +20,19 @@ Above is a brief diagram outlining at least the basic changes to the Data Source
 
 In order to ingest timeseries data you must first create a Timeseries Data source. Navigate first to the Data Sources page.
 
-![image](uploads/de6908868641bae71c5d25f16265e52f/image.png)
+![image](uploads/image-updates/Timeseries-Quick-Start-Guide/tq1.png)
 
 Now you should see a screen similar to the one below. Click the button for "New Data Source"
 
-![image](uploads/7069860ad84b849330d6c70be0fed6d8/image.png)
+![image](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds1.png)
 
 In the following modal, select the Timeseries option to begin the process.
 
-![image](uploads/d6be2e162e4c491ed1fce80b64c27375/image.png)
+![image](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds11.png)
 
 Selecting this option will present you with the following screen. Don't let this overwhelm you, we will walk you through the whole process.
 
-![image](uploads/4ed268a54e8250c14746dae8567628b2/image.png)
+![image](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds3.png)
 
 You should see two distinct sections: Table Design and Node Attachment Parameters. We will explain both in detail.
 
@@ -47,13 +47,14 @@ You will notice that the first column's data type is selected for you and greyed
 **Date:** If you select this type you will see there is an additional field for columns with the date type in a drop down.
 
 ![image](uploads/09d9eacf411a4dce3b90a8d2958dba3b/image.png)
+<!-- ![image](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds4.png) -->
 
 This is the format value. You must tell DeepLynx how your time is formatted so that we can parse it correctly. If your timestamp is already in ISO format, you can safely ignore this. If it is not – you must provide a template string telling DeepLynx how your timestamp is formatted.
 
 For example – the timestamp "2022-03-30 08:39:40" can be represented as "YYYY-MM-DD HH:MI:SS". You can find more information on what consists of a valid time format string [here](https://www.postgresql.org/docs/current/functions-formatting.html#FUNCTIONS-FORMATTING-DATETIME-TABLE). **Note:** This is a valid format string for the Postgres database function for parsing time from a string.
 
 **Number/Number64:** If you select this option you will see that this field too has an additional value in a dropdown: Chunk Interval\
-![image](uploads/3b8eb04494b0a5287a1aa140dde73a91/image.png)We use TimescaleDB for our timeseries storage. As such, when you select a non-timestamp to serve as the primary key in your table you must tell the program how it should decide to partition and chunk your data. For example, if the data you have ranges between 1 and 1,000,000,000, and for each number there is only one value, you might decide to chunk it every 100,000 values. You need to think about how much data you'll have in each portion of your range and decide the value. Help can be found [here.](https://docs.timescale.com/timescaledb/latest/how-to-guides/hypertables/about-hypertables/#hypertable-partitioning)
+![image](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds5.png)We use TimescaleDB for our timeseries storage. As such, when you select a non-timestamp to serve as the primary key in your table you must tell the program how it should decide to partition and chunk your data. For example, if the data you have ranges between 1 and 1,000,000,000, and for each number there is only one value, you might decide to chunk it every 100,000 values. You need to think about how much data you'll have in each portion of your range and decide the value. Help can be found [here.](https://docs.timescale.com/timescaledb/latest/how-to-guides/hypertables/about-hypertables/#hypertable-partitioning)
 
 Now that you've completed the primary timestamp field, you can add as many additional columns to your table as you'd like. For each column you must specify a unique name, a data type, and which property name from the payload you will be sending. For example given a JSON object like:
 
@@ -71,6 +72,7 @@ timestamp,value
 You might design your table like this - note the difference between column and property name. Property name refers to where the value exists in your payload and how it's named - it acts like a mini mapping for DeepLynx to know what column in your table that value belongs to.
 
 ![image](uploads/ba9e0ec34cc440590fcb68657209349f/image.png)
+<!-- ![image](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds6.png) -->
 
 Once you've completed your table design, you may also add conditions and change configuration options – each of these functions identically to transformations that produce edges or nodes and are completely optional.
 
@@ -84,7 +86,7 @@ This table allows you to add filters to indicate to DeepLynx what nodes should b
 
 Here is an example showing that our new data source should be associated with every node from a specific data source and matching a specific Class.
 
-![image](https://user-images.githubusercontent.com/115493430/229586647-5166e32a-177a-4a53-bd1e-d4f04e8453f2.png)
+![image](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds7.png)
 
 **Note:** Unlike the table design, you can edit these conditions at any point in time. The associations will then be updated automatically.
 

@@ -48,6 +48,8 @@ In order to demonstrate how this might be accomplished, below you will find an e
 
 ### Timeseries table design
 ![img.png](uploads/timeseriestabledesign.png)
+<!-- ![img.png](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds8.png)
+![img.png](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds9.png) -->
 
 ### Node Attachment Filters
 ![img.png](uploads/image-updates/Timeseries-Data-Sources-and-Via-Api/tds10.png)

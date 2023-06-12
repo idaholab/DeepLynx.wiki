@@ -19,16 +19,17 @@ In order to do so there are a few steps:
 1. The container ID can be gathered by looking at the bottom left-hand corner in the Admin GUI.
 
 ![image](uploads/9c029b585d40b4eedbf38901eecb8336/image.png)
+<!-- ![image](uploads/image-updates/Creating-a-Node/cn1.png) -->
 
 2. The original data ID is simply whatever the key in your original system would be for the record. In this test case there is no originator system.
 
 3. Data Source ID is the id of the data source. In this case it is our Standard data source. This can be gathered by navigating to Data -> Data Sources in the DeepLynx Admin Webapp.
 
-![image](uploads/d9ccaf95b62421df58fc67720c4c225b/image.png)
+![image](uploads/image-updates/Creating-a-Node/cn2.png)
 
 4. Class ID (aka metatype_id) is how it will be mapped into the ontology. In this case I want a ElectricalMeter item. You can find the Class ID by navigating to Ontology -> Classes and searching for your desired Class. You can then copy the ID from the table for said Class. 
 
-![image](uploads/c3c708340859d319630441eb9881e9df/image.png)
+![image](uploads/image-updates/Creating-a-Node/cn3.png)
 
 5. Next it is time to actually create a node. POST a payload like this to `{{baseURL}}/containers/:container_id/graphs/nodes`:
 

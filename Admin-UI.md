@@ -34,9 +34,9 @@ Verify that your `.env` file contains valid settings. To help you achieve this h
 6. Attempt to log-in. Below demonstrates the screen you will see if using the token log-in.
 
 
-![image](uploads/839496d222824d7fc23752101d9a23ea/image.png)
+![image](uploads/image-updates/Universal/image5.png)
 
 
 7. Authorize Access
 
-![image](uploads/74f270dd6905a2fcb3208e0aaf93707f/image.png)
+![image](uploads/image-updates/Universal/image3.png)
