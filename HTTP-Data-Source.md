@@ -5,7 +5,7 @@ This data source type allows DeepLynx to play a more active role in ingesting da
 ### Creating a HTTP Poller Data Source
 
 1. Navigate to Data -> Data Sources. In the upper left-hand corner select the button that says "New Data Source"
-2. From the dropdown select HTTP  Poller![image](uploads/e5d70831d6c117b6d41810a60980380e/image.png)
+2. From the dropdown select HTTP  Poller![image](uploads/image-updates/HTTP-Data-Source/hds1.png)
 3. Fill out the values in the following screen to the best of your ability. The form is fairly self explanatory so please pay attention to each field and it's help information ![image](uploads/image-updates/HTTP-Data-Source/hds3.png) ![image](uploads/image-updates/HTTP-Data-Source/hds4.png)
 
 ### Running the HTTP Poller Data Source
