@@ -43,7 +43,6 @@ Sections marked with ! are in progress.
 #### Data Ingestion
  * [Standard Data Source](Create-a-Data-Source)
  * [P6 Data Source](P6-Data-Source)
- * [Jazz/DNG Data Source](Jazz-Data-Source)
  * [HTTP Data Source](HTTP-Data-Source)
  * [Web Sockets](Web-sockets)
 
