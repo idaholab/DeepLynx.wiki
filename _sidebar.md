@@ -39,6 +39,7 @@ Sections marked with ! are in progress.
  * [Creating an Ontology](Creating-an-Ontology)
  * [Creating Relationships and Relationship Pairs](Creating-Relationships-and-Relationship-Pairs)
  * [Ontology Versioning](Ontology-Versioning)
+ * [Ontology Inheritance](Ontology-Inheritance)
 
 #### Data Ingestion
  * [Standard Data Source](Create-a-Data-Source)
