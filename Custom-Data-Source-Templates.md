@@ -72,18 +72,7 @@ Via the API, the import can be performed by listing data templates (GET `{deepLy
 
 ## Removing Adapter Templates
 
-Data source templates can be deleted by sending a DELETE request to `{deepLynxURL}/containers/:containerID/data_source_templates`. **If you send a DELETE request with no body, it will delete ALL data source templates in the container.**. If you only want to delete one or a few templates, send the DELETE request with a body like the following:
-
-```
-{
-    "template_ids": [
-        "98eb71e9-2556-4309-824b-068be12650c9",
-        "87da60d8-1445-3298-713a-957ad01549b8"
-    ]
-}
-```
-
-Deleting data source templates from a container is an action that cannot be undone.
+Data source templates can be deleted by sending a DELETE request to `{deepLynxURL}/containers/:containerID/data_source_templates/:templateID`. Deleting data source templates from a container is an action that cannot be undone.
 
 ## Creating a "Custom" data source using a Data Source Template
 
