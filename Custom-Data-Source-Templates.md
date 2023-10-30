@@ -181,7 +181,7 @@ Creating a new template via the data source screen is the exact same as creating
 
 #### Existing Template
 
-Using an existing template to create your data source gives users built-in guidelines on what fields should look like or contain. Note that fields with the "encrypt" box checked are shown in this view in their encrypted form. Replace the template values with the actual values you will be using for this data source like so:
+Using an existing template to create your data source gives users built-in guidelines on what fields should look like or contain. Note that fields with the "encrypt" box checked are shown in this view in their encrypted form. Replace the template values with the actual values you will be using for this data source.
 
 ![Alt text](image-16.png)
 
