@@ -5,26 +5,26 @@ Historically, DeepLynx adapter development has been bottle-necked by the need to
 
 ## Quick Links
 
-- [Viewing and Managing Data Source Templates]()
-    - [via the GUI]()
-    - [via the API]()
-- [Creating and Updating Data Source Templates]()
-    - [via the GUI]()
-    - [via the API]()
-- [Importing Data Source Templates from another Container]()
-    - [via the GUI]()
-    - [via the API]()
-- [Authorizing Access to your Container (GUI only)]()
-- [Deleting Data Source Templates]()
-    - [via the GUI]()
-    - [via the API]()
-- [Creating Custom Data Sources using Data Source Templates]()
-    - [via the GUI]()
-    - [via the API]()
+- [Viewing and Managing Data Source Templates](#viewing-and-managing-data-source-templates)
+    - [via the GUI](#viewing-via-ui)
+    - [via the API](#listing-via-api)
+- [Creating and Updating Data Source Templates](#creating-and-updating-data-source-templates)
+    - [via the GUI](#creating-via-ui)
+    - [via the API](#creating-via-api)
+- [Importing Data Source Templates from another Container](#importing-data-source-templates-from-other-containers)
+    - [via the GUI](#importing-via-ui)
+    - [via the API](#importing-via-api)
+- [Authorizing Access to your Container (GUI only)](#authorizing-your-adapter-for-deeplynx-access)
+- [Deleting Data Source Templates](#removing-adapter-templates)
+    - [via the GUI](#deleting-via-ui)
+    - [via the API](#deleting-via-api)
+- [Creating Custom Data Sources using Data Source Templates](#creatingediting-a-custom-data-source-using-a-data-source-template)
+    - [via the GUI](#data-source-via-ui)
+    - [via the API](#data-source-via-api)
 
 ## Viewing and Managing Data Source Templates
 
-### UI option
+### Viewing via UI
 
 #### Enabling Custom Data Sources
 
@@ -54,13 +54,13 @@ Data Sources page with Template management tab
 
 This page lists all available Data Source Templates for your container. There are various actions that can be performed from this page, including [creating/editing templates](), [importing templates from other containers](), [authorizing templates for DeepLynx use](), and [deleting templates]().
 
-### API option
+### Listing via API
 
 To see the available data source templates stored on your container through the API, you can send a GET request to the adapter template endpoint, `{deepLynxURL}/containers/:containerID/data_source_templates`. This endpoint should return an array of Data Source Templates, or an empty array if there are no existing templates in the given container. Any fields that were specified with `"encrypt": true` will have their field value returned as a hash, while any fields specified with no encryption or `"encrypt": false` will return their plaintext values. The other actions found in the UI page have corresponding API instructions in the appropriate sections below.
 
 ## Creating and Updating Data Source Templates
 
-### UI option
+### Creating via UI
 
 To create a new Data Source Template, click the "Create Template" button. To edit a template, select the pencil icon for the appropriate template under "Actions". You will see a page like the one below:
 
@@ -68,7 +68,7 @@ To create a new Data Source Template, click the "Create Template" button. To edi
 
 **Template Name** is used to identify which template to begin from when using a Data Source Template to create a new Custom data source. **Redirect Address** indicates the web address where your adapter is located. Supplying this address allows DeepLynx to initiate the adapter authorization process, giving your adapter permission to access this DeepLynx container and send it data. The **CustomFields** are meant to encapsulate any additional information your adapter may need to function, such as target server, log-in credentials, project ID, etc. The *required* and *encrypt* fields are used to enforce user input and security rules once this template is used in a data source.
 
-### API option
+### Creating via API
 
 In order to create a new data source template through the API, send a POST request to this address: `{deepLynxURL}/containers/:containerID/data_source_templates`. The body of the POST request should be an array of Data Source Templates with the following fields:
 
@@ -129,7 +129,7 @@ Note that templates sent in with an existing ID will be interpreted as needing t
 
 If you have Data Source Templates that exist in other containers which you want to re-use in a new container, you can import them via the UI or the API. **NOTE**: any imported data source templates will overwrite exiting templates of the same name/id in the new container.
 
-### UI Option
+### Importing via UI
 
 Upon selecting the "Import Template(s)" button, you will see the following dialog. Select a container to import templates from:
 
@@ -139,7 +139,7 @@ Then check the boxes for whichever templates you want to use, and click "Import"
 
 ![Alt text](image-9.png)
 
-### API Option
+### Importing via API
 
 Via the API, the import can be performed by listing data templates (GET `{deepLynxURL}/containers/:containerID/data_source_templates`) from one container, copying the relevant templates, and pasting them into the body of a POST request to the new container (`{deepLynxURL}/containers/:containerID/data_source_templates`).
 
@@ -155,19 +155,19 @@ Based on the redirect address supplied in the data source template, you can prom
 
 ## Removing Adapter Templates
 
-### UI Option
+### Deleting via UI
 
 To delete a data source template from a container via the UI, simply select the trash can icon for the appropriate template. A warning like the one below will pop up. Click "Delete":
 
 ![Alt text](image-13.png)
 
-### API Option
+### Deleting via API
 
 Data source templates can be deleted by sending a DELETE request to `{deepLynxURL}/containers/:containerID/data_source_templates/:templateID`. Deleting data source templates from a container is an action that cannot be undone.
 
 ## Creating/Editing a "Custom" data source using a Data Source Template
 
-### UI Option
+### Data Source via UI
 
 To create a data source using your data source template, choose the "Custom" data source type from the dropdown, as shown below. This will showcase a secondary drop-down which allows you to choose a pre-existing data source template to start from, or to create a new template on the spot.
 
@@ -191,7 +191,7 @@ When editing a custom data source template, the values for **ALL** custom fields
 
 ![Alt text](image-17.png)
 
-### API Option
+### Data Source via API
 
 Creating a custom data source via the API is very similar to creating a data source of any other type. The primary difference is the inclusion of "template" in the config object. `template` stores a DataSourceTemplate which will dictate the structure of your data source- which fields should and should not be included. Note that custom data sources store a copy of the template instead of a reference to it. This is necessary due to the validation ramifications of changes to the initial template- if the data source template stored on the container were updated, all data sources with a reference to that template would need to be disabled and invalidated. Instead, custom source validation is determined on an individual basis using the data source's copy of the given template, and the source will not be invalidated if the container's copy of the template is changed. The UI will contain a drop-down of existing data source templates to save to the data source upon creation. Any subsequent edits to the data source template made on the data source will **NOT** be reflected on the container's copy of the template.
 
