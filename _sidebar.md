@@ -46,6 +46,7 @@ Sections marked with ! are in progress.
  * [P6 Data Source](P6-Data-Source)
  * [HTTP Data Source](HTTP-Data-Source)
  * [Web Sockets](Web-sockets)
+ * [Custom Data Sources](Custom-Data-Source-Templates)
 
 #### Timeseries Data
  * [Timeseries Quick Start](Timeseries-Quick-Start-Guide)
