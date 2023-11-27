@@ -38,7 +38,7 @@ Enabling Custom Data Sources upon container creation
 
 Enabling Custom Data Sources in the container settings page
 
-<img width="760" alt="image" src="https://github.com/idaholab/Deep-Lynx/assets/115493430/fe0d438d-6b3b-4f00-9542-fefe8834ac1f">
+<img width="760" alt="Pasted Graphic" src="https://github.com/idaholab/Deep-Lynx/assets/115493430/cf8d0cfe-0688-4b0f-a0d2-ea762cd2d896">
 
 #### The Data Source Template management page
 
