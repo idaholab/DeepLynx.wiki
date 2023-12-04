@@ -3,11 +3,12 @@ If each of the following numbered steps are completed, then DeepLynx will be ins
 #### Installation Requirements
 The following tools are required in order to successfully install DeepLynx.
 
--   node.js 16.x, 17.x, 18.x, 19.x (untested)
--   Typescript ^4.x.x
--   npm ^6.x (comes pre-installed with node.js)
--   Rust ^1.*.* (set to default stable)
--   Docker ^18.x - _optional_ - for ease of use in development (see step 7a)
+-   [node.js](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) ^16.x
+-   [Typescript](https://www.typescriptlang.org/download) ^4.x.x
+-   [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) ^6.x
+-   [yarn](https://classic.yarnpkg.com/lang/en/docs/install/) ^3.6.x
+-   [Rust](https://www.rust-lang.org/tools/install) ^1.x.x (set to default stable)
+-   [Docker](https://docs.docker.com/engine/install/) ^18.x - _optional_ - for ease of use in development (see step 6a)
 
 ### **Steps**  
 1. NodeJS must be installed. You can find the download for your platform here: https://nodejs.org/en/download/ **note** - Newer versions of Node may be incompatible with some of the following commands. The most recent version tested that works fully is 16.13.0 - the latest LTS version.  
