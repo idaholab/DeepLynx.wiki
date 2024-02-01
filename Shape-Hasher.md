@@ -61,7 +61,11 @@ In the example above, can you guess how many shapes will be returned? The correc
 
 ## Ignoring Properties and Type vs Value 
 
-We can also have specials cases utilizing the stop or value node functionality, also known as the “ignored properties” and “type vs value” property on the user interface. These properties are provided in the advanced options when creating or editing a data source or can be specified through the user interface when creating a data souce by supplying “stop_nodes:” and “value_nodes:” configurations. The value node notifies the hasher to treat the value in a key-value pair as the contents of the value rather than using the data type as the value. The user usually passes in a path to a specific key-value pair as input in order to identify a key as a value node.  
+We can also have specials cases utilizing the stop or value node functionality, also known as the “ignored properties” and “type vs value” property on the user interface. These properties are provided in the advanced options when creating or editing a data source or can be specified through the user interface when creating a data source by supplying “stop_nodes:” and “value_nodes:” configurations.
+
+<img width="1667" alt="Wiki Photo ADD" src="https://github.com/idaholab/Deep-Lynx/assets/156716546/cfc5902e-735b-44a6-8868-f390a6af7ca2">
+
+The value node notifies the hasher to treat the value in a key-value pair as the contents of the value rather than using the data type as the value. The user usually passes in a path to a specific key-value pair as input in order to identify a key as a value node.  
 
  
 
@@ -210,7 +214,7 @@ The stop node case on the other hand, notifies the hasher to ignore a certain ke
 
  
 
-In the above example, three shapes would be formed, as “nickname” and “days” are unique keys in two of the shapes respectively. However, if a user were to pass the stop nodes of “days” and “nickname” into DeepLynx, the shapehasher would then ignore those two key-value pairs, resulting in one shape being returned with the keys and value types of objectId, name and creationDate only.  
+In the above example, three shapes would be formed, as “nickname” and “days” are unique keys in two of the shapes respectively. However, if a user were to pass the stop nodes of “days” and “nickname” into DeepLynx, the shape-hasher would then ignore those two key-value pairs, resulting in one shape being returned with the keys and value types of objectId, name and creationDate only.  
 
 
 ## Simplifier Functionality 
