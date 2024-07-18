@@ -14,8 +14,6 @@ Please note these are recommended for your first deployment. We highly recommend
 | DeepLynx Worker                            | 2gb        | 4        | 10gb                                                                    | Only if main server cannot keep up with data ingestion workloads, you will see that happen when RabbitMQ's queues back up significantly |
 | PostgreSQL(TimescaleDB Extension Optional) | 8gb        | 4        | 100gb                                                                   | Scale this up significantly if you're hitting CPU limits, can cluster out - see PostgreSQL/TimescaleDB section                          |
 | Redis                                      | 4gb        | 2        | 30gb                                                                    |                                                                                                                                         |
-| MinIO Main Node (See MinIO Instructions)   | 4gb        | 2        | 10-1000gb (depending on MinIO deployment and blob storage requirements) | Can drive a single node with multiple volumes, or multiple nodes and multiple volumes. See MinIO section                                |
-| RabbitMQ                                   | 4gb        | 4        | 10gb                                                                    |                                                                                                                                         |
 
 
 ## Cluster Preparation
@@ -272,14 +270,3 @@ https://ralph.blog.imixs.com/2021/06/25/postgresql-ha-kubernetes/
 DeepLynx uses Redis to manage its cache and some data operations. When operating in a non-clustered environment, and without a worker, DeepLynx is able to function without Redis. However, as soon as you run multiple DeepLynx instances, or you run DeepLynx core and a worker instance, **you must use Redis**. We highly recommend you start with Redis out of the box in order to avoid having to set it up later. 
 
 We recommend starting with the Bitnami [redis Helm chart](https://artifacthub.io/packages/helm/bitnami/redis). This Helm chart's readme goes into how to set up and deploy it in great detail, so we will not seek to copy that data here.
-
-## RabbitMQ
-DeepLynx uses RabbitMQ to process ingested data and power the creation of information in the graph database, as well as perform maintenance tasks. RabbitMQ is a messaging system and is extremely integral to DeepLynx running correctly. 
-
-We again recommend starting with the Bitnami [RabbitMQ Helm chart](https://github.com/bitnami/charts/tree/main/bitnami/rabbitmq). This Helm chart's readme goes into how to set up and deploy it in great detail, so we will not seek to copy that data here.
-
-
-## MinIO
-The last service you will need to run DeepLynx in kubernetes successfully is MinIO. MinIO is a distributed storage system with an AWS S3 compatible API. Its role is to act as blob storage for DeepLynx, handling user file uploads and storage of those uploads. It is a necessary part of DeepLynx, even if users decide not to upload files as many internal processes which return files use MinIO to drive their interaction.
-
-MinIO's [website](https://min.io/docs/minio/kubernetes/upstream/index.html) has an excellent Kubernetes [deployment guide](https://min.io/docs/minio/kubernetes/upstream/index.html). We strongly recommend that you follow this guide when setting up your MinIO cluster.
