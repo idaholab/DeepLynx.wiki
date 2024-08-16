@@ -1,5 +1,3 @@
-# Grouping and Ungrouping Mappings Wiki Page 
-
 This grouping and ungrouping feature allows a user to combine mappings and their associated transformations as well as separate them. This feature gives a user the capability to create a new mapping that not only obtains the greatest common payload among the two mappings, but also inherits all transformations from mappings used in the grouping. Below we will observe an example of grouping and ungrouping mappings. 
 
 ## Grouping Mappings 
