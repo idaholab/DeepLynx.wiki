@@ -21,10 +21,13 @@ Azure blob storage leverages Microsoft Azure's blob storage capabilities. If you
 
 If you want to follow along with this tutorial, please download the attached files from this [zip file](https://github.com/idaholab/Deep-Lynx/issues/326):
 - 1million.csv
+![alt text](image-27.png)
     - this file contains a million rows and will be used to demonstrate data interpolation/data thinning. Being 1 million rows, it will also be used to illustrate TS2's performance with high-volume files.
 - device_a_temperature.csv
+![alt text](image-28.png)
     - this file contains timeseries data including a timestamp and temperature readings.
 - device_b_humidity.csv
+![alt text](image-29.png)
     - this file contains timeseries data including a timestamp and humidity readings. This file will be joined to the `device_a_temperature` file to demonstrate TS2's join capabilities.
 
 In order to upload files to TS2, send a POST request to `{{baseUrl}}/containers/:container_id/import/datasources/:data_source_id/files/timeseries` with a multipart-form body to DeepLynx, like so:
@@ -35,6 +38,91 @@ Additionally, you can request a schema description as a part of the file upload 
 
 ### Schema Description
 
+One of the features of the new timeseries system is schema description. There may be several instances in which a user would want to get a description of their file(s) before quering. For example, a user may not be the original uploader of a given file and therefore may be unfamiliar with its contents. Or there could be multiple files or a file from long ago and the user may want to familiarize themselves with the column names and datatypes before querying. There are a few different ways to initiate a describe request.
+
+One such method was previously mentioned- adding the `?describe=true` query param to a file upload. This comes in handy when you want the schema description to be available immediately after file upload. There may be other instances when you want to initiate a describe retroactively- in that case, you can POST to the following endpoint: `{{baseUrl}}/containers/:container_id/import/datasources/:data_source_id/reports/query?describe=true` with an array of `file_ids` in the json body, like so:
+
+![alt text](image-30.png)
+![alt text](image-31.png)
+
+This will return a report_id (provided there is no error), like the one shown in the screenshot above, which you can use to [check on the status of your request](#report-statuses), or you can try querying the file description directly as shown below.
+
+To see the description results, simply send a GET to the following endpoint: `{{baseUrl}}/containers/:container_id/import/datasources/:data_source_id/files/:file_id/description`. If a describe has not occurred or has not completed, you will get a 404, and you should probably check the report status. Otherwise, you will see something like this (this is the schema description for the `device_a_temperature` file):
+
+![alt text](image-36.png)
+
 ### Querying
 
+Queries can be sent using by POSTing to the `{{baseUrl}}/containers/:container_id/import/datasources/:data_source_id/reports/query` endpoint with a body structure like this:
+
+```
+{
+    "query": "SELECT * FROM table_123",
+    "file_ids": ["123"]
+}
+```
+
+Table names will always be in the format `table_<fileID>` (as long as it the file registered as a timeseries-compatible file; [see this section](#file-upload) for more info). However, in many cases you're going to want a more complex query than a simple `SELECT *`. Below we illustrate a few example usecase queries:
+
+#### Example 1: Record Interpolation
+
+One use case users may be interested in is selecting a subset of their records in order to thin out results for a graph while still capturing trends. Here is an example of one such query (using `1million.csv`). Say we want to select only every 100th record. The following would go into the `query` field:
+
+```
+{
+    SELECT * 
+    FROM (
+        SELECT *, ROW_NUMBER() OVER (ORDER BY \"Timestamp\") AS rownum FROM table_182
+    ) AS t 
+    WHERE t.rownum % 100 = 0 
+    ORDER BY t.\"Timestamp\"",
+}
+```
+
+Note that column names are encased within escaped double quotes (`\"`). This enables the csv's initial labels to be maintained, even if they contain illegal characters or spaces. Once the query is requested, you can [request the status](#report-statuses) and [download the results](#downloading-results) and you will see something like this:
+
+![alt text](image-37.png)
+
+Notice that all the values end with "99", indicating that every 100th record has successfully been returned.
+
+#### Example 2: File Joins
+
+There will be many cases in which it would be useful to query information from multiple files- like in our `device_x` files. One file contains sensor readings of the temperature, while the other contains information about humidity. We can join on timestamp like so in order to see both sets of readings side by side:
+
+```
+    SELECT temp.\"Timestamp\", temp.\"Temperature (°F)\", hum.\"Humidity (%)\" 
+    FROM table_184 temp 
+        JOIN table_185 hum 
+            ON temp.\"Timestamp\" = hum.\"Timestamp\"
+```
+
+This query would yield the following results, with temp and humidity side by side:
+
+![alt text](image-38.png)
+
+### Report Statuses
+
+To check the status of your describe or query request, send a GET request to the following address: `{{baseUrl}}/containers/:container_id/import/datasources/:data_source_id/reports/:report_id` using the report ID returned from your initial request. If it is still processing, you will see something like this:
+![alt text](image-34.png)
+
+If there was an error, you will see an `error` status with the corresponding error message, for example:
+
+![alt text](image-33.png)
+
+However, in most cases should see that the request has already been completed, like so (for describe):
+
+![alt text](image-32.png)
+
+or like so with the path to [download your results](#downloading-results) (for queries):
+
+![alt text](image-35.png)
+
 ### Downloading Results
+
+One of the benefits of the new TS2 system is that result files will be uploaded directly to file storage. The rust module handling TS2 requests then returns file metadata to DeepLynx so users can access the results. Result files can be downloaded and viewed using the same endpoint that is used for all other downloads. This can be done by sending a GET to this address: `{{baseUrl}}/containers/:container_id/files/:file_id/download`. The file ID for a given report will be captured in the return of [GET report status](#report-statuses). Results files currently are all in CSV format, meaning you can download them and access the raw result CSV directly on download:
+
+![alt text](image-39.png)
+
+Files can also be downloaded in blob format from the GUI under "Data"/"File Viewer":
+
+![alt text](image-40.png)
