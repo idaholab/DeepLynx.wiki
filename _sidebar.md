@@ -49,6 +49,7 @@ Sections marked with ! are in progress.
  * [Custom Data Sources](Custom-Data-Source-Templates)
 
 #### Timeseries Data
+ * [Querying Tabular (Timeseries) Data](Querying-Tabular-Data-in-DeepLynx)
  * [Timeseries Quick Start](Timeseries-Quick-Start-Guide)
  * [Timeseries Data Source](Timeseries-Data-Sources)
  * [Timeseries Data Source via API](TimeseriesCreationViaApi)
@@ -71,6 +72,7 @@ Sections marked with ! are in progress.
  * [Querying Timeseries Data](Timeseries-Data-Sources)
  * [Querying Jazz Data](Querying-Jazz-Data)
  * [Querying Data - Legacy](Querying-Data)
+ * [Querying Tabular Data](Querying-Tabular-Data-in-DeepLynx)
 
 #### Event System
  * [Creating and Listening to Events](Creating-and-Listening-to-Events)
