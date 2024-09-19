@@ -2,7 +2,7 @@
 
 DeepLynx's "Timeseries 2 (TS2)" feature was recently implemented in DeepLynx. TS2 allows users to upload and query tabular data. In the past, special data sources were required for DeepLynx to be able to ingest and process timeseries data within DeepLynx. There were several limitations to this approach, including a steep learning curve for creating these special data sources and difficulties related to large datasets- those with high dimensionality (lots of columns) and/or high volume (lots of rows). TS2 aims to solve both of these issues by providing **a simple means for uploading and querying files** as well as **querying files directly within object storage** which will cut down on latency and enable higher throughput for tabular querying and processing.
 
-This wiki page aims to illustrate the process by which users can perform various actions using TS2, including **file uploads**, **schema description**, and **querying**. Currently there is no User Interface for TS2, but there are plans to include a TS2 UI as part of the new DeepLynx GUI in 2025. As such, this guide will use screenshots from a graphical API client to illustrate these processes.
+This wiki page aims to illustrate the process by which users can perform various actions using TS2, including **file uploads**, **schema description**, and **querying**. Currently there is no User Interface for TS2, but there are plans to include a TS2 UI as part of the new DeepLynx GUI in coming months. As such, this guide will use screenshots from a graphical API client to illustrate these processes.
 
 ### Storage Options
 
