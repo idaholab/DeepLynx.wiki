@@ -123,6 +123,6 @@ One of the benefits of the new TS2 system is that result files will be uploaded 
 
 ![alt text](image-39.png)
 
-Files can also be downloaded in blob format from the GUI under "Data"/"File Viewer":
+Files can also be downloaded in blob format from the GUI under "Data"/"File Viewer". The file name will always be in the format `report_<reportID>_<timestampInMS>`:
 
-![alt text](image-40.png)
+<img width="1325" alt="image" src="https://github.com/user-attachments/assets/d506e81a-26b4-4fcb-af77-c7594b91c27b">
