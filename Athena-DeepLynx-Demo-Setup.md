@@ -14,3 +14,5 @@ To import the Athena DeepLynx container:
 3. Under "Container Administration"/"Import Container", check the "Data Sources" and "Type Mapping and Transformations" box and import the Athena DT_Container_Export.json file
 4. Enable the Data Source ("Data Management"/"Data Sources") and all the mapping checkboxes ("Data Management"/"Type Mappings")
 5. Under the "Data Management"/"Import Data" page, upload bt_equipment 1.csv
+6. Navigate to "Data"/"Data Viewer". You should see a graph like this:
+<img width="1380" alt="image" src="https://github.com/user-attachments/assets/d04cc06d-c3be-439e-a8f1-da0f315e64a2">
