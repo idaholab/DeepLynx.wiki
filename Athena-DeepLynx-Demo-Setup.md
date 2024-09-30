@@ -21,7 +21,8 @@ To set up the Athena DeepLynx container:
 3. Under "Container Administration"/"Import Container", check the "Data Sources" and "Type Mapping and Transformations" box and import the `Athena DT_Container_Export.json` file
 4. Enable the Data Source ("Data Management"/"Data Sources") and all the mapping checkboxes ("Data Management"/"Type Mappings")
 5. Under the "Data Management"/"Import Data" page, upload `bt_equipment 1.csv`
-6. Navigate to "Data"/"Data Viewer". You should see a graph like this: <img width="1380" alt="image" src="https://github.com/user-attachments/assets/d04cc06d-c3be-439e-a8f1-da0f315e64a2">
+6. Navigate to "Data"/"Data Viewer". You should see a graph like this:
+  - <img width="1380" alt="image" src="https://github.com/user-attachments/assets/d04cc06d-c3be-439e-a8f1-da0f315e64a2">
 7. Under "Data"/"File Viewer", upload each of the `AMUSE_scenarion_#` files.
 8. In order for the Python script to operate correctly, you will need two pieces of information- an API auth token and a container ID.
   1. To get the API auth token, view this [wiki article](https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys-Token). 
@@ -29,8 +30,8 @@ To set up the Athena DeepLynx container:
     2. Use steps 1-3 of [this section](https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys-Token#using-an-api-keysecret-pair) to generate your auth token.
   2. Container ID is visible in the bottom left corner of the UI. For example, the container from the screenshot above is container 2.
 9. Once you have your auth token and container ID, put them into the TODO lines from the Python code:
-    <img width="355" alt="image" src="https://github.com/user-attachments/assets/162747df-56c6-45f1-8c55-4765cca74f18">
+  - <img width="355" alt="image" src="https://github.com/user-attachments/assets/162747df-56c6-45f1-8c55-4765cca74f18">
 10. Run the Python code. You should see an output like this (there may be some SSL warnings before this output; you can safely ignore those):
-    <img width="273" alt="image" src="https://github.com/user-attachments/assets/5d96f88e-b73e-4d0c-ae31-0f61cccc6cf0">
+  - <img width="273" alt="image" src="https://github.com/user-attachments/assets/5d96f88e-b73e-4d0c-ae31-0f61cccc6cf0">
 
 ### Relevant DeepLynx endpoints (for querying from Unity)
