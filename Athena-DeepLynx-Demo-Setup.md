@@ -35,3 +35,10 @@ To set up the Athena DeepLynx container:
   - <img width="273" alt="image" src="https://github.com/user-attachments/assets/5d96f88e-b73e-4d0c-ae31-0f61cccc6cf0">
 
 ### Relevant DeepLynx endpoints (for querying from Unity)
+
+- List Tags: GET localhost:8090/containers/:container_id/graphs/tags
+  - you want to retrieve `id` (tag_id) for future queries
+- List Files for a tag: GET localhost:8090/containers/:container_id/graphs/tags/:tag_id/files
+  - you want to retrieve `id` (file_id) for future queries
+- Download file (used for AMUSE data): GET localhost:8090/containers/:container_id/files
+- List Nodes for a tag (used for flashing instrumentation): GET localhost:8090/containers/:container_id/graphs/tags/:tag_id/nodes
