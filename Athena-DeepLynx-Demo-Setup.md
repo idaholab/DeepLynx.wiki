@@ -12,11 +12,11 @@ To set up a dockerized DeepLynx instance:
 To set up the Athena DeepLynx container:
 
 1. Download the files found [here](https://github.com/user-attachments/files/17192043/AthenaDemoFiles.zip). The files are as follows:
-    - `AthenaDT.owl`: ontology file
-    - `Athena DT_Container_Export.json`: data source/type mapping file
-    - `bt_equipment 1.csv`: graph data file
-    - `AMUSE_scenario_0.xlsx`, `AMUSE_scenario_1.xlsx`, and `AMUSE_scenario_2.xlsx`: amuse output files
-    - `tag_athena.py`: a python file to properly tag the nodes and files for the demo
+  - `AthenaDT.owl`: ontology file
+  - `Athena DT_Container_Export.json`: data source/type mapping file
+  - `bt_equipment 1.csv`: graph data file
+  - `AMUSE_scenario_0.xlsx`, `AMUSE_scenario_1.xlsx`, and `AMUSE_scenario_2.xlsx`: amuse output files
+  - `tag_athena.py`: a python file to properly tag the nodes and files for the demo
 2. Create a new DL container with the `AthenaDT.owl` ontology
 3. Under "Container Administration"/"Import Container", check the "Data Sources" and "Type Mapping and Transformations" box and import the `Athena DT_Container_Export.json` file
 4. Enable the Data Source ("Data Management"/"Data Sources") and all the mapping checkboxes ("Data Management"/"Type Mappings")
