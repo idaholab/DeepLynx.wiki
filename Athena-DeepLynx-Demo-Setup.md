@@ -27,8 +27,8 @@ To set up the Athena DeepLynx container:
   1. To get the API auth token, view this [wiki article](https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys-Token). 
     1. Use [method 1](https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys-Token#method-1) to generate your key/secret
     2. Use steps 1-3 of [this section](https://github.com/idaholab/Deep-Lynx/wiki/Generating-and-Using-API-Keys-Token#using-an-api-keysecret-pair) to generate your auth token.
-  2. Container ID is visible in the bottom left corner of the UI: <img width="250" alt="image" src="https://github.com/user-attachments/assets/114bf497-aed1-492e-8ee7-6978e17ac143">
-9. Once you have your auth token and container ID, put them into the TODO lines of code in the Python code: <img width="355" alt="image" src="https://github.com/user-attachments/assets/162747df-56c6-45f1-8c55-4765cca74f18">
+  2. Container ID is visible in the bottom left corner of the UI. For example, the container from the screenshot above is container 2.
+9. Once you have your auth token and container ID, put them into the TODO lines from the Python code: <img width="355" alt="image" src="https://github.com/user-attachments/assets/162747df-56c6-45f1-8c55-4765cca74f18">
 10. Run the Python code. You should see an output like this (there may be some SSL warnings before this output; you can safely ignore those): <img width="273" alt="image" src="https://github.com/user-attachments/assets/5d96f88e-b73e-4d0c-ae31-0f61cccc6cf0">
 
 ### Relevant DeepLynx endpoints (for querying from Unity)
