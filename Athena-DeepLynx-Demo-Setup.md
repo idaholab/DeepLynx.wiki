@@ -7,7 +7,7 @@ To set up a dockerized DeepLynx instance:
 5. Type `docker compose up --attach deep-lynx` and hit enter
 6. To terminate hit Cntrl-C or Cntrl-D
 
-To import the Athena DeepLynx container:
+To set up the Athena DeepLynx container:
 
 1. Download the files found [here](https://github.com/user-attachments/files/17168824/Athena.Demo.Files.zip)
 2. Create a new DL container with the AthenaDT.owl ontology
