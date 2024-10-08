@@ -8,14 +8,22 @@ This wiki page aims to illustrate the process by which users can perform various
 
 There are two storage options currently available in DeepLynx: `filesystem` and `azure_blob`. You can configure your storage type by adjusting the `FILE_STORAGE_METHOD` variable in your `.env` file.
 
+#### `filesystem`
+
 Filesystem uses a directory on your local machine as your large object store for DeepLynx. By default, this directory is set to the `storage` directory in the DeepLynx codebase, which is ignored by git. You can change where your files are stored by adjusting the `FILESYSTEM_STORAGE_DIRECTORY` variable in your `.env` file.
 
-Azure blob storage leverages Microsoft Azure's blob storage capabilities. If you wish to emulate Azure locally instead of using filesystem, you will need to do the following:
+#### `azure_blob`
+
+Azure blob storage leverages Microsoft Azure's blob storage capabilities. To use either `azure_blob` option, set `FILE_STORAGE_METHOD` to `azure_blob`. By default, the Azure Blob "container name" is set to `deep-lynx`. If you for some reason wish to change this, you can do so by setting the `AZURE_BLOB_CONTAINER_NAME` variable in your `.env` file.
+
+##### `azurite`
+
+If you wish to emulate Azure locally (using Microsoft Azurite), you will need to do the following:
 1. Download azurite docker image: `docker pull mcr.microsoft.com/azure-storage/azurite`
 2. Run the container: `docker run -p 10000:10000 mcr.microsoft.com/azure-storage/azurite azurite-blob --blobHost 0.0.0.0 --blobPort 10000`
-3. Azurite ships with a default connection string. Paste the following string into the `AZURE_BLOB_CONNECTION_STRING` variable in your `.env` file:
-    - `"DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;"`
-4. By default, the Azure Blob "container name" is set to `deep-lynx`. If you for some reason wish to change this, you can do so by setting the `AZURE_BLOB_CONTAINER_NAME` variable in your `.env` file.
+3. Azurite ships with a default connection string. Paste the following string into the `AZURE_BLOB_CONNECTION_STRING` variable in your `.env` file: `"DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;"`
+
+#### `azure cloud`
 
 ### File Upload
 
