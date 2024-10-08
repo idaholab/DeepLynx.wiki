@@ -1,12 +1,12 @@
 # Querying Timeseries and Tabular Data in DeepLynx
 
-DeepLynx's "Timeseries 2 (TS2)" feature was recently implemented in DeepLynx. TS2 allows users to upload and query tabular data. In the past, special data sources were required for DeepLynx to be able to ingest and process timeseries data within DeepLynx. There were several limitations to this approach, including a steep learning curve for creating these special data sources and difficulties related to large datasets- those with high dimensionality (lots of columns) and/or high volume (lots of rows). TS2 aims to solve both of these issues by providing **a simple means for uploading and querying files** as well as **querying files directly within object storage** which will cut down on latency and enable higher throughput for tabular querying and processing. Unlike previous iterations of timeseries processing in DeepLynx, TS2 enables users to use, process and query tiemseries data using **standard datasources**, reducing complexity and flattening the learning curve.
+DeepLynx's "Timeseries 2" feature was recently implemented in DeepLynx. This feature allows users to upload and query tabular data. In the past, special data sources were required for DeepLynx to be able to ingest and process timeseries data within DeepLynx. There were several limitations to this approach, including a steep learning curve for creating these special data sources and difficulties related to large datasets- those with high dimensionality (lots of columns) and/or high volume (lots of rows). Timeseries 2 aims to solve both of these issues by providing **a simple means for uploading and querying files** as well as **querying files directly within object storage** which will cut down on latency and enable higher throughput for tabular querying and processing. Unlike previous iterations of timeseries processing in DeepLynx, Timeseries 2 enables users to use, process and query timeseries data using **standard datasources**, reducing complexity and flattening the learning curve.
 
-This wiki page aims to illustrate the process by which users can perform various actions using TS2, including **file uploads**, **schema description**, and **querying**. Currently there is no User Interface for TS2, but there are plans to include a TS2 UI as part of the new DeepLynx GUI in coming months. As such, this guide will use screenshots from a graphical API client to illustrate these processes.
+This wiki page aims to illustrate the process by which users can perform various actions using Timeseries 2, including **file uploads**, **schema description**, and **querying**. Currently there is no User Interface for Timeseries 2, but there are plans to include a UI as part of a larger effort to re-vamp the DeepLynx GUI in coming months. As such, this guide will instead use screenshots from a graphical API client to illustrate these processes.
 
 ### Storage Options
 
-There are two storage options currently available in DeepLynx: `filesystem` and `azure_blob`. You can configure your storage type by adjusting the `FILE_STORAGE_METHOD` variable in your `.env` file. NOTE that if you are using a dockerized instance of DeepLynx (run using `docker compose up`, your storage method will be pre-configured for you. Additionally, on local development instances of DeepLynx, `FILE_STORAGE_METHOD` is automatically defaulted to use `filesystem`; this section simply aims to educate and inform on other storage options for testing and development purposes.
+There are two storage options currently available for timeseries use in DeepLynx: `filesystem` and `azure_blob`. You can configure your storage type by adjusting the `FILE_STORAGE_METHOD` variable in your `.env` file. NOTE that if you are using a dockerized instance of DeepLynx (run using `docker compose up`, your storage method will be pre-configured for you. Additionally, on local development instances of DeepLynx, `FILE_STORAGE_METHOD` is automatically defaulted to use `filesystem`; this section simply aims to educate and inform on other storage options for testing and development purposes.
 
 #### `filesystem`
 
@@ -34,18 +34,18 @@ Unlike for azurite, you should use `yarn run build` to build DeepLynx for this c
 ### File Upload
 
 If you want to follow along with this tutorial, please download the attached files from this [zip file](https://github.com/idaholab/Deep-Lynx/issues/326):
-`1million.csv`: this file contains a million rows and will be used to demonstrate data interpolation/data thinning. Being 1 million rows, it will also be used to illustrate TS2's performance with high-volume files.
+`1million.csv`: this file contains a million rows and will be used to demonstrate data interpolation/data thinning. Being 1 million rows, it will also be used to illustrate Timeseries 2's performance with high-volume files.
 ![alt text](image-27.png)
 
 `device_a_temperature.csv`: this file contains timeseries data including a timestamp and temperature readings.
 ![alt text](image-28.png)
 
-`device_b_humidity.csv`: this file contains timeseries data including a timestamp and humidity readings. This file will be joined to the `device_a_temperature` file to demonstrate TS2's join capabilities.
+`device_b_humidity.csv`: this file contains timeseries data including a timestamp and humidity readings. This file will be joined to the `device_a_temperature` file to demonstrate Timeseries 2's join capabilities.
 ![alt text](image-29.png)
 
 Note that the **data source you upload to can be a standard datasource**, not a timeseries-specific source. This will enable you to ingest data using a similar path as your graph-based data. This also allows you to upload a wide variety of timeseries data structures using the same source instead of needing to create a new source for each new timeseries structure.
 
-In order to upload files to TS2, send a POST request to `{{baseUrl}}/containers/:container_id/import/datasources/:data_source_id/files/timeseries` with a multipart-form body to DeepLynx, like so:
+In order to upload files to Timeseries 2, send a POST request to `{{baseUrl}}/containers/:container_id/import/datasources/:data_source_id/files/timeseries` with a multipart-form body to DeepLynx, like so:
 
 ![alt text](image-26.png)
 
@@ -134,7 +134,7 @@ or like so with the path to [download your results](#downloading-results) (for q
 
 ### Downloading Results
 
-One of the benefits of the new TS2 system is that result files will be uploaded directly to file storage. The rust module handling TS2 requests then returns file metadata to DeepLynx so users can access the results. Result files can be downloaded and viewed using the same endpoint that is used for all other downloads. This can be done by sending a GET to this address: `{{baseUrl}}/containers/:container_id/files/:file_id/download`. The file ID for a given report will be captured in the return of [GET report status](#report-statuses). Results files currently are all in CSV format, meaning you can download them and access the raw result CSV directly on download:
+One of the benefits of the new Timeseries 2 system is that result files will be uploaded directly to file storage. The rust module handling Timeseries 2 requests then returns file metadata to DeepLynx so users can access the results. Result files can be downloaded and viewed using the same endpoint that is used for all other downloads. This can be done by sending a GET to this address: `{{baseUrl}}/containers/:container_id/files/:file_id/download`. The file ID for a given report will be captured in the return of [GET report status](#report-statuses). Results files currently are all in CSV format, meaning you can download them and access the raw result CSV directly on download:
 
 ![alt text](image-39.png)
 
