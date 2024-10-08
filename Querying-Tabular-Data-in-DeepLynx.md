@@ -6,7 +6,7 @@ This wiki page aims to illustrate the process by which users can perform various
 
 ### Storage Options
 
-There are two storage options currently available in DeepLynx: `filesystem` and `azure_blob`. You can configure your storage type by adjusting the `FILE_STORAGE_METHOD` variable in your `.env` file.
+There are two storage options currently available in DeepLynx: `filesystem` and `azure_blob`. You can configure your storage type by adjusting the `FILE_STORAGE_METHOD` variable in your `.env` file. NOTE that if you are using a dockerized instance of DeepLynx (run using `docker compose up`, your storage method will be pre-configured for you. Additionally, on local development instances of DeepLynx, `FILE_STORAGE_METHOD` is automatically defaulted to use `filesystem`; this section simply aims to educate and inform on other storage options for testing and development purposes.
 
 #### `filesystem`
 
