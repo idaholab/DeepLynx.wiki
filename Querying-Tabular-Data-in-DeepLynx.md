@@ -43,7 +43,7 @@ If you want to follow along with this tutorial, please download the attached fil
 `device_b_humidity.csv`: this file contains timeseries data including a timestamp and humidity readings. This file will be joined to the `device_a_temperature` file to demonstrate TS2's join capabilities.
 ![alt text](image-29.png)
 
-Note that the **data source can be a standard datasource**, not a timeseries-specific source. This will enable you to ingest data using a similar path as your graph-based data. This also allows you to upload a wide variety of timeseries data structures using the same source instead of needing to create a new source for each new timeseries structure.
+Note that the **data source you upload to can be a standard datasource**, not a timeseries-specific source. This will enable you to ingest data using a similar path as your graph-based data. This also allows you to upload a wide variety of timeseries data structures using the same source instead of needing to create a new source for each new timeseries structure.
 
 In order to upload files to TS2, send a POST request to `{{baseUrl}}/containers/:container_id/import/datasources/:data_source_id/files/timeseries` with a multipart-form body to DeepLynx, like so:
 
