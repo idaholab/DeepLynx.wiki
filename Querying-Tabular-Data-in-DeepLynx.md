@@ -22,8 +22,14 @@ If you wish to emulate Azure locally (using Microsoft Azurite), you will need to
 1. Download azurite docker image: `docker pull mcr.microsoft.com/azure-storage/azurite`
 2. Run the container: `docker run -p 10000:10000 mcr.microsoft.com/azure-storage/azurite azurite-blob --blobHost 0.0.0.0 --blobPort 10000`
 3. Azurite ships with a default connection string. Paste the following string into the `AZURE_BLOB_CONNECTION_STRING` variable in your `.env` file: `"DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;"`
+4. You will need to run `yarn run build:dev` to get the underlying Rust code to work with the azurite environment, as there are certain policies (such as using http) which are exclusively used for azurite and therefore exclusively available in the non-production build.
 
-#### `azure cloud`
+##### `azure cloud`
+
+Alternatively, you can connect to an actual cloud instance of azure- this is how many deployed instances of DeepLynx operate. If you do so, ensure your connection string looks something like this:
+`"DefaultEndpointsProtocol=https;AccountName=12345;AccountKey={REDACTED};EndpointSuffix=suffix.website.com"`
+
+Unlike for azurite, you should use `yarn run build` to build DeepLynx for this configuration.
 
 ### File Upload
 
