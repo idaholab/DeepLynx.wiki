@@ -2,6 +2,8 @@
 
 Welcome to the DeepLynx wiki!
 
+# This is the wiki for DeepLynx 1, which is DEPRECATED. Please visit `[our new documentation](https://deeplynx.inl.gov/docs)` for information about DeepLynx Nexus.
+
 This wiki endeavors to be a comprehensive look at DeepLynx. If after reading you have additional questions, spot an error, or simply wish to clarify something already written please don't hesitate to reach out to our development team at GRP-deeplynx-team@inl.gov
 
 ## What is DeepLynx?
